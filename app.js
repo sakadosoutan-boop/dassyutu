@@ -20,7 +20,7 @@
   let chapter=Math.min(state.solved,3),after=null;
   function page(section,name){
     score.pause();setTimeout(syncSound,0);
-    app.replaceChildren();document.title=name+"｜"+title;
+    app.replaceChildren();document.title=name+"｜"+title;document.body.dataset.screen=section;
     document.querySelectorAll("[data-section]").forEach(b=>{if(b.dataset.section===section)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
     window.scrollTo(0,0);
   }
@@ -46,7 +46,7 @@
   dialog.addEventListener("close",syncSound);
   function movie(kind,done){
     const op=kind==="op";modal(op?"引渡し前日　澪からの録画":"引渡し後　訂正受付",done);
-    const video=el("video");video.src=kind+".mp4?deposit17";video.poster=kind+"-poster.jpg?deposit17";video.controls=true;video.playsInline=true;
+    const video=el("video");video.src=kind+".mp4?handset2";video.poster=kind+"-poster.jpg?handset2";video.controls=true;video.playsInline=true;
     const transcript=el("details","transcript");transcript.append(el("summary","","全文を読む"));
     (op?opening:ending).forEach(t=>transcript.append(el("p","",t)));video.onerror=()=>{transcript.open=true;};
     body.append(video,transcript,button(done?(op?"照会を引き受ける":"受理票を開く"):"閉じる","primary",close));
@@ -58,15 +58,40 @@
     if(state.started)return chat();
     state.started=true;save();movie("op",chat);
   }
-  function home(){
-    page("home",title);const cover=el("section","opening-cover"),copy=el("div","cover-copy"),art=el("div","portrait"),img=el("img");img.src="mio-portrait.webp?deposit17";img.alt="デジタル化作業室でカセットのラベルを確認する澪";art.append(img);
-    copy.append(el("p","cover-location","録音資料移管　受入番号 17"),el("h1","","原本照会"),el("p","tagline","「連続録音」。そう書いたのは誰だろう。"),el("p","synopsis","引き渡しを明日に控えた北坂戸の録音資料室。箱のラベルと、テープの中の音が食い違う。デジタル化を請け負った澪が、あなたに台帳の照合を依頼した。"));
-    const b=button(state.ended?"受理票を見る":state.started?"照会の続きへ":"澪の録画を見る","primary start",start);b.id="start";copy.append(b);
-    if(state.started)copy.append(button("序章を再生","help-link",()=>movie("op")));else copy.append(button("遊び方","help-link",help));
-    cover.append(copy,art);app.append(cover);if(storageWarning)app.append(el("p","","この環境では進行を保存できない場合があります。"));
+  function deviceClock() {
+    const value = new Intl.DateTimeFormat("ja-JP",{hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
+    const clock = $(".device-time");
+    if(clock) clock.textContent = value;
+    const homeClock = $(".launcher-clock");
+    if(homeClock) homeClock.textContent = value;
   }
-  function avatar(){const img=el("img","avatar");img.src="mio-avatar.webp?deposit17";img.alt="";return img;}
-  function msg(t,mine=false){const row=el("div","line "+(mine?"mine":"mio"));if(!mine)row.append(avatar());row.append(el("p","bubble",t));return row;}
+  function home(){
+    page("home","作業端末");
+    const launcher=el("section","launcher");
+    const banner=el("div","launcher-wall"),clock=el("div","launcher-clock");
+    banner.append(clock,el("h1","","資料室の作業端末"),el("p","","録音資料移管　17号箱"));
+    launcher.append(banner);
+    const note=button("","device-notice",start);note.id="start";
+    const desc=el("span","device-notice-text");
+    desc.append(el("small","",state.ended?"照会受付":state.started?"澪とのトーク":"澪からの着信"),el("strong","",state.ended?"訂正票が受理されました":state.started?cases[Math.min(state.solved,3)].title:"録画を送ります。箱書きのことで。"),el("span","",state.ended?"受理票を開く　›":state.started?"続きを開く　›":"録画を見る　›"));
+    note.append(avatar(),desc);launcher.append(note);
+    const grid=el("div","launcher-apps");
+    const apps=[
+      ["talk-icon","トーク","澪との連絡",start],
+      ["book-icon","資料目録","保存資料の検索",()=>catalog()],
+      ["log-icon","照会履歴","提出した根拠",journal],
+      ["field-icon","外部照合",window.FieldLinks?.hasItem?.()?"控え紙の読取票":"持ち物・照合先",()=>{location.href="field.html";}]
+    ];
+    for(const [icon,name,detail,launch] of apps){
+      const b=button("","launcher-app",launch), tile=el("span","launcher-tile");
+      tile.append(el("i","nav-icon "+icon));b.append(tile,el("strong","",name),el("small","",detail));grid.append(b);
+    }
+    launcher.append(grid);
+    if(state.started)launcher.append(button("最初の録画を再生","launcher-replay",()=>movie("op")));
+    if(storageWarning)launcher.append(el("p","warning","この環境では進行を保存できない場合があります。"));
+    app.append(launcher);deviceClock();
+  }  function avatar(){const img=el("img","avatar");img.src="mio-avatar.webp?handset2";img.alt="";return img;}
+  function msg(t,mine=false){const row=el("div","line "+(mine?"mine":"mio"));if(!mine)row.append(avatar());const text=el("p","bubble",t);text.setAttribute("aria-label",(mine?"あなた":"澪")+"　"+t);row.append(text);if(mine)row.append(el("small","read-receipt","既読"));return row;}
   function audio(i){const a=el("audio");a.controls=true;a.preload="none";a.src="tape-"+["a","b","c"][i]+".mp3?deposit17";a.setAttribute("aria-label",["断片A","断片C","編集見本・40秒"][i]);return a;}
   function heading(label,name){const h=el("header","heading");h.append(el("p","crumb",label),el("h1","",name));return h;}
   function attachment(item){
@@ -88,7 +113,7 @@
       results.append(el("p","count",hits.length+"件"));
       hits.forEach(r=>{const b=button("","result",()=>record(r));b.append(el("small","",r[0]),el("strong","",r[1]),el("span","",r[3]));results.append(b);});
       if(!hits.length)results.append(el("p","","資料名を短くして検索してください。空欄で全件を表示できます。"));
-    }f.onsubmit=e=>{e.preventDefault();filter();};filter();
+    }f.onsubmit=e=>{e.preventDefault();if(window.FieldLinks?.onQuery(field.value.trim())===true)return;filter();};filter();const margin=el("details","margin-slip");margin.append(el("summary","","欄外の追記"),el("p","","索引のない紙は「裏棚:」の後ろに表題を入れる。この箱の表題は「挟み紙」。"));app.append(margin);
   }
   function record(r){
     if(r[0]==="J1"){state.seat=true;save();}
@@ -106,7 +131,7 @@
     const work=el("div","chat-layout"),nav=el("aside","thread-nav");nav.append(el("p","side-label","受入番号 17　照会履歴"));
     for(let i=0;i<=Math.min(state.solved,3);i++)nav.append(button((i+1)+"　"+cases[i].title,"thread-link",()=>{chapter=i;chat();}));
     nav.append(button("提出済みの根拠を見る","shelf-link",journal));work.append(nav);
-    const room=el("section","room"),hdr=el("header","chat-head"),who=el("div");who.append(el("h1","","澪"),el("p","","デジタル化担当・業務連絡"));hdr.append(avatar(),who,button("照会履歴","mini-link",journal));room.append(hdr);
+    const room=el("section","room"),hdr=el("header","chat-head"),who=el("div");who.append(el("h1","","澪"),el("p","","デジタル化担当・業務連絡"));hdr.append(button("‹","chat-back",home),avatar(),who,button("照会履歴","mini-link",journal));hdr.firstChild.setAttribute("aria-label","端末ホームに戻る");room.append(hdr);
     const stream=el("div","stream");stream.append(el("p","date-divider","照会 "+(chapter+1)+" / 4　"+c.title),msg(c.letter));
     const att=button("","attachment",()=>attachment(c));att.append(el("span","paper-sign","写"),el("span","attach-desc",c.file+"　↗"));stream.append(att);
     if(state.asks[chapter])stream.append(msg(c.follow[0],true),msg(c.follow[1]));
@@ -118,8 +143,8 @@
     room.append(stream);const actions=el("div","composer");if(!done){
       const links=el("div","composer-actions");links.append(button(state.pins[chapter]?"根拠を変更　"+state.pins[chapter]:"目録で根拠を探す","pill",()=>catalog()),button("ヒント","pill",()=>hints(c)));
       if(!state.asks[chapter])links.append(button("澪に質問","pill",()=>{modal("澪に質問");body.append(button(c.follow[0],"question-btn",()=>{state.asks[chapter]=true;save();after=chat;close();}));}));actions.append(links);
-      const f=el("form","reply-form"),label=el("label","prompt",c.prompt+(c.extraCite?"　根拠を2件添付してください。":""));label.htmlFor="answer";const input=el("input");input.id="answer";input.autocomplete="off";input.required=true;input.value=state.drafts[chapter]||"";input.oninput=()=>{state.drafts[chapter]=input.value;save();};
-      const row=el("div","answer-row"),submit=el("button","primary","報告");row.append(input,submit);const status=el("p","feedback");status.setAttribute("role","status");f.append(label,row,status);
+      const f=el("form","reply-form"),label=el("label","prompt",c.prompt+(c.extraCite?"　根拠を2件添付してください。":""));label.htmlFor="answer";const input=el("input");input.id="answer";input.placeholder="照会の答えを入力";input.autocomplete="off";input.required=true;input.value=state.drafts[chapter]||"";input.oninput=()=>{state.drafts[chapter]=input.value;save();};
+      const row=el("div","answer-row"),submit=el("button","primary","報告");submit.setAttribute("aria-label","回答と根拠を報告");row.append(input,submit);const status=el("p","feedback");status.setAttribute("role","status");f.append(label,row,status);
       f.onsubmit=e=>{e.preventDefault();
         if(!pinned(chapter).length){status.textContent="裏付けを添えてください。「目録で根拠を探す」から資料を選べます。";return;}
         if(c.extraCite && pinned(chapter).length<2){status.textContent="この照会には独立した根拠が二件必要です。もう一件を目録から添えてください。";return;}
@@ -142,7 +167,8 @@
   $("#brand").onclick=e=>{e.preventDefault();home();};$("#help").onclick=help;
   document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>({home,catalog:()=>catalog(),mail:start,log:journal})[b.dataset.section]());
   home();
+  deviceClock();setInterval(deviceClock,30000);
   const direct=new URLSearchParams(location.search).get("record");
   const entry=[...records,extraRecord].find(r=>r[0]===direct);
-  if(entry){catalog();record(entry);}
+  if(entry){catalog();record(entry);}else{const view=new URLSearchParams(location.search).get("app");if(view==="catalog")catalog();if(view==="log")journal();if(view==="mail")start();}
 })();

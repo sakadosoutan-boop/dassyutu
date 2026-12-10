@@ -3,7 +3,7 @@
   const { title, opening, ending, records, cases } = window.ARCHIVE;
   const $ = s => document.querySelector(s);
   const app = $("#app"), dialog = $("#modal"), body = $("#modal-body");
-  const storageKey = "kitasakado-yayoi3-broadcast-v1";
+  const storageKey = "kitasakado-yayoi3-invitation-v1";
   const fresh = () => ({started:false, solved:0, ended:false, pins:{}, asks:{}, hints:{}, drafts:{}});
   let state = fresh(), storageWarning = false;
   try {
@@ -46,10 +46,10 @@
   dialog.addEventListener("close",syncSound);
   function movie(kind,done){
     const op=kind==="op";modal(op?"開場前　澪からの動画":"開場の放送　音の道案内",done);
-    const video=el("video");video.src=kind+".mp4?yayoi3";video.poster=kind+"-poster.jpg?yayoi3";video.controls=true;video.playsInline=true;
+    const video=el("video");video.src=kind+".mp4?visitor3";video.poster=kind+"-poster.jpg?visitor3";video.controls=true;video.playsInline=true;
     const transcript=el("details","transcript");transcript.append(el("summary","","動画の内容を文字で読む"));
     (op?opening:ending).forEach(t=>transcript.append(el("p","",t)));video.onerror=()=>{transcript.open=true;};
-    body.append(video,transcript,button(done?(op?"澪とのトークを開く":"完成した放送を聴く"):"閉じる","primary",close));
+    body.append(video,transcript,button(done?(op?"封筒の中を見る":"招待状に返事を書く"):"閉じる","primary",close));
     video.play().catch(()=>{});
   }
   function start(){
@@ -66,14 +66,14 @@
     if(homeClock) homeClock.textContent = value;
   }
   function home(){
-    page("home","放送係の端末");
+    page("home","来場者用ページ");
     const launcher=el("section","launcher");
     const banner=el("div","launcher-wall"),clock=el("div","launcher-clock");
-    banner.append(clock,el("h1","","弥生祭 放送係"),el("p","",state.ended?"第3回弥生祭　放送終了":"第3回弥生祭　開場前"));
+    banner.append(clock,el("h1","","弥生祭の招待状"),el("p","",state.ended?"第3回弥生祭　放送終了":"第3回弥生祭　開場前"));
     launcher.append(banner);
     const note=button("","device-notice",start);note.id="start";
     const desc=el("span","device-notice-text");
-    desc.append(el("small","",state.started&&!state.ended?"澪とのトーク":"澪からのメッセージ"),el("strong","",state.ended?"「音の道案内」、聴いてみて！":state.started?cases[Math.min(state.solved,3)].title:"開場前の放送、一緒に作ってくれる？"),el("span","",state.ended?"完成した放送を聴く　›":state.started?"続きを開く　›":"動画を見る　›"));
+    desc.append(el("small","",state.started&&!state.ended?"澪とのトーク":"澪からのメッセージ"),el("strong","",state.ended?"「音の道案内」、聴いてみて！":state.started?cases[Math.min(state.solved,3)].title:"今日、弥生祭に来てくれた方へ"),el("span","",state.ended?"招待状を読み返す　›":state.started?"続きを開く　›":"動画を見る　›"));
     note.append(avatar(),desc);launcher.append(note);
     const grid=el("div","launcher-apps");
     const apps=[
@@ -128,7 +128,7 @@
   function chat(){
     if(!state.started)return start();
     page("mail",cases[chapter].title);const c=cases[chapter],done=chapter<state.solved;
-    const work=el("div","chat-layout"),nav=el("aside","thread-nav");nav.append(el("p","side-label","音の道案内　制作メモ"));
+    const work=el("div","chat-layout"),nav=el("aside","thread-nav");nav.append(el("p","side-label","音の招待状"));
     for(let i=0;i<=Math.min(state.solved,3);i++)nav.append(button((i+1)+"　"+cases[i].title,"thread-link",()=>{chapter=i;chat();}));
     nav.append(button("これまでの調査を見る","shelf-link",journal));work.append(nav);
     const room=el("section","room"),hdr=el("header","chat-head"),who=el("div");who.append(el("h1","","澪"),el("p","","弥生祭の放送係"));hdr.append(button("‹","chat-back",home),avatar(),who,button("調査メモ","mini-link",journal));hdr.firstChild.setAttribute("aria-label","端末ホームに戻る");room.append(hdr);
@@ -138,7 +138,7 @@
     if(done){
       stream.append(msg(c.answers[0]+"　〔"+state.pins[chapter]+"〕",true),msg(c.success));
       const note=el("div","audio-card");note.append(el("p","",c.memo));if(chapter<3)note.append(el("small","",["試聴　断片A","試聴　断片C","試聴　つなぎ合わせた録音（40秒）"][chapter]),audio(chapter));stream.append(note);
-      stream.append(button(chapter<3?"澪の次のメッセージへ":"放送案を澪に渡す","primary next-msg",()=>{if(chapter<3){chapter++;chat();}else movie("ed",()=>{state.ended=true;save();receipt();});}));
+      stream.append(button(chapter<3?"澪の次のメッセージへ":"招待状の音を聴く","primary next-msg",()=>{if(chapter<3){chapter++;chat();}else movie("ed",()=>{state.ended=true;save();receipt();});}));
     }
     room.append(stream);const actions=el("div","composer");if(!done){
       const links=el("div","composer-actions");links.append(button(state.pins[chapter]?"添付資料　"+pinned(chapter).join("・"):"目録で資料を選ぶ","pill",()=>catalog()),button("ヒント","pill",()=>hints(c)));
@@ -165,10 +165,30 @@
   function journal(){page("log","調査メモ");app.append(heading("音の道案内","調査メモ"));
     cases.slice(0,state.solved).forEach((c,i)=>{const s=el("section","entry");s.append(el("strong","",c.title),el("p","",c.memo),...pinned(i).map(id=>button("参照した資料 "+id,"text-btn",()=>record(records.find(r=>r[0]===id)))),button("トークを見る","text-btn",()=>{chapter=i;chat();}));app.append(s);});
     if(state.seat)app.append(button("付箋 J1　受付の椅子","text-btn",()=>record(extraRecord)));
-    if(!state.solved)app.append(el("p","","澪に答えを送ると、ここに調べたことが残ります。"));app.append(button(state.ended?"完成した放送を聴く":"調査を開く","primary",start));
+    if(!state.solved)app.append(el("p","","澪に答えを送ると、ここに調べたことが残ります。"));app.append(button(state.ended?"招待状を読み返す":"調査を開く","primary",start));
     if(state.started)app.append(button("最初から遊び直す","subtle",()=>{modal("本編の進み具合を消して、最初から遊びますか？");body.append(button("戻る","quiet-button",close),button("消して最初から遊ぶ","primary",()=>{state=fresh();save();after=home;close();}));}));
   }
-  function receipt(){page("log","完成した放送");app.append(heading("第3回弥生祭　放送係","音の道案内"));const player=el("section","audio-card");player.append(el("h2","","北坂戸駅西口から、北坂戸団地商店街へ"),el("p","","完成した音を聴く（40秒）"),audio(2));app.append(player);ending.forEach(t=>app.append(el("p","letter-body",t)));if(state.seat)app.append(el("p","pencil","澪「受付の子から『持ち場にいたまま、駅まで迎えに行けた気がした』って。あの付箋、先輩にも見せたいね」"));app.append(button("返信に添えた資料を読む","primary",journal),button("澪の最後の動画をもう一度見る","text-btn",()=>movie("ed")));}
+  const guestReplies = [
+    ["拍手が聞こえたとき","駅で待っていた人の手、あなたにちゃんと届いたんですね。"],
+    ["戸の鈴が鳴ったとき","戸を開けてくれた人に聞かせたいな。あの鈴で、お客さんが一人着きましたよって。"],
+    ["誰かの足音が重なったとき","一人で歩いていたのが、いつのまにか二人になったみたいでしたね。"]
+  ];
+  function guestPostcard(){
+    const card=el("section","audio-card");
+    card.append(el("small","","返信はがき"),el("h2","","どの音で、お祭りに着いたと思いましたか？"));
+    const reply=guestReplies.find(([sound])=>sound===state.guestReply);
+    if(reply){
+      card.append(msg(reply[0],true),msg(reply[1]),el("p","crumb","この端末の招待状に、あなたの返事が残りました。"));
+    }else{
+      card.append(el("p","","耳に残ったものをひとつ。あなたの感じたままでどうぞ。"));
+      for(const [sound] of guestReplies){
+        card.append(button(sound,"quiet-button",()=>{state.guestReply=sound;save();receipt();const confirmation=document.querySelector(".guest-confirmation");confirmation.focus();}));
+      }
+    }
+    if(reply){card.classList.add("guest-confirmation");card.tabIndex=-1;}
+    return card;
+  }
+  function receipt(){page("log","完成した放送");app.append(heading("第3回弥生祭　今日来てくれた方へ","あなたへの招待状"));const player=el("section","audio-card");player.append(el("h2","","北坂戸駅西口から、北坂戸団地商店街へ"),el("p","","完成した音を聴く（40秒）"),audio(2));app.append(player,guestPostcard());if(state.seat)app.append(el("p","pencil","澪「受付の子から『持ち場にいたまま、駅まで迎えに行けた気がした』って。あの付箋、先輩にも見せたいね」"));app.append(button("返信に添えた資料を読む","primary",journal),button("澪の最後の動画をもう一度見る","text-btn",()=>movie("ed")));}
   function help(){modal("調査のしかた");body.append(el("p","","トークに届いた資料を開き、澪が知りたいことを確かめます。次に「目録」で当時の記録を探し、「この資料を返信に添える」を押してください。トークに戻ったら、答えを入力して「返信」を押します。"),el("p","","困ったらトークの「ヒント」を開いてください。返信した内容は「調査メモ」で読み返せます。録音の内容は文字でも確認できます。"));const a=el("a","","制作クレジット");a.href="credits.html";body.append(a);}
   $("#brand").onclick=e=>{e.preventDefault();home();};$("#help").onclick=help;
   document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>({home,catalog:()=>catalog(),mail:start,log:journal})[b.dataset.section]());

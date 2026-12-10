@@ -34,9 +34,39 @@
   const norm=value=>String(value).normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/\s+/g,"");
   const el=(tag,cls="",text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
   const btn=(label,cls,fn)=>{const b=el("button",cls,label);b.type="button";b.addEventListener("click",fn);return b;};
-  let section="",view=0,tab="chat",modalDone=null,query="",filter="すべて",seeking=null;
+  let section="",view=0,modalDone=null,query="",filter="すべて",seeking=null;
   const current=()=>Math.min(state.solved,chapters.length-1);
-  function page(name,title) {
+  let restoring = false;
+  function restoreLocation() {
+    const route = history.state?.harumachi;
+    restoring = true;
+    try {
+      if (dialog.open) { modalDone = null; close(); }
+      if (route?.screen === "catalog") {
+        seeking = Number.isInteger(route.letter) && state.started && route.letter >= 0 && route.letter <= current() ? route.letter : null;
+        query = route.query || "";
+        filter = route.filter || "すべて";
+        catalog();
+      } else if (route?.screen === "letter" && state.started && Number.isInteger(route.letter) && route.letter >= 0 && route.letter <= current()) {
+        openLetter(route.letter);
+      } else if (route?.screen === "ending" && state.ended) {
+        ending();
+      } else if (route?.screen === "mail") {
+        inbox();
+      } else if (route?.screen === "log") {
+        journal();
+      } else {
+        home();
+      }
+    } finally { restoring = false; }
+  }
+  function page(name,title,route={screen:name}) {
+    if (!history.state?.harumachi || restoring) {
+      history.replaceState({harumachi:route},"");
+    } else if (JSON.stringify(history.state.harumachi) !== JSON.stringify(route)) {
+      history.pushState({harumachi:route},"");
+    }
+    if (section) app.focus({preventScroll:true});
     section=name;app.replaceChildren();document.title=title+"｜北坂戸・まちの録音資料室";
     document.querySelectorAll("[data-section]").forEach(b=>{if(b.dataset.section===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
     window.scrollTo(0,0);
@@ -58,35 +88,70 @@
   }
   function help(){
     modal("利用案内");
-    const steps=el("ol");["資料室に届いた澪の照会を開きます。添付映像は途中でも閉じられます。","手紙の記述を頼りに資料目録を検索し、該当する資料カードを照会に添付してください。","添付した資料を読み、見つけた言葉を返信します。澪に質問したり、手がかりを一つずつ読んだりできます。","届いた録音や資料は作業台帳から再訪できます。進行はこの端末のブラウザーに保存されます。"].forEach(t=>steps.append(el("li","",t)));
+    const steps=el("ol");["受付で澪からの手紙を開きます。添付の映像は手紙から見られます。","手紙の記述を頼りに資料目録を検索し、該当する資料カードを照会に添付してください。","添付した資料を読み、見つけた言葉を返信します。澪に質問したり、手がかりを一つずつ読んだりできます。","届いた録音や資料は閲覧記録から再訪できます。進行はこの端末のブラウザーに保存されます。"].forEach(t=>steps.append(el("li","",t)));
     body.append(steps,el("p","quiet","画面内の資料だけで最後まで遊べます。現地では歩行者空間で立ち止まって操作してください。住宅、車道、店舗内部、立入禁止区域は探索の対象外です。"),btn("閉じる","quiet-button",close));
   }
   $("#help").onclick=help;$("#brand").onclick=e=>{e.preventDefault();home();};
   document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>({home,catalog:()=>openCatalog(null),mail:inbox,log:journal})[b.dataset.section]());
   function openLetter(i){
-    view=i;tab="chat";
-    if(!state.started){state.started=true;save();movie("op",casePage);}
-    else casePage();
+    view=i;
+    if (!state.started) { state.started = true; save(); }
+    casePage();
   }
   function mailButton(i){
     const b=btn("","mail-row",()=>openLetter(i));
-    b.append(el("span","mail-meta","記録係・澪"),el("strong","",letters[i].subject),el("span","mail-status",i<state.solved?"返信済み":"返事を書く →"));
+    b.append(el("span","mail-meta","記録係・澪"),el("strong","",letters[i].subject),el("span","mail-status",i<state.solved?"返信済み":"手紙を読む →"));
     return b;
   }
   function home(){
-    page("home","資料室から");const layout=el("div","home-grid"),core=el("section","home-core"),side=el("aside","home-side");
-    core.append(heading("資料室から","整理机の上"));
-    const intro=el("p","intro","駅前で録った音と、一緒に残された紙を整理しています。");core.append(intro);
-    const letter=el("article","letter-preview");letter.append(el("div","date-line","記録係　澪より"),el("h2","",state.ended?"放送を受け取ってくれた方へ":letters[current()].subject),el("p","",state.ended?data.ending[1]:letters[current()].text));
-    const mail=btn(state.ended?"最後の返事を読む →":state.started?"照会の続きを開く →":"封筒を開く →","primary",()=>state.ended?ending():openLetter(current()));mail.id="start";letter.append(mail);core.append(letter);
-    const cat=el("section","shortcuts");cat.append(el("h2","","目録を引く"),searchForm("",q=>openCatalog(null,q)));
-    if(notes)cat.append(btn("整理係の書き置き","text-btn",()=>{modal("整理係の書き置き");body.append(el("p","",String(notes.intro)),btn("目録を開く","primary",()=>{modalDone=()=>openCatalog(null);close();}));}));
-    core.append(cat);
-    const photo=btn("","file-photo",()=>card(4));const pic=el("img");pic.src="shiryo-drawer.jpg";pic.alt="録音資料を収めた引き出しの創作資料写真";photo.append(pic,el("span","","室–02　機材棚の記録写真　↗"));side.append(photo,el("h2","","資料室の覚書"),el("p","","ケースと中身が入れ替わっているものがあります。棚番号のほか、紙に書かれた地名や物の名前からも引けます。"),el("p","signature","録音資料整理係"));
-    layout.append(core,side);app.append(layout);if(storageIssue)app.append(el("p","warning","この環境では進行を保存できない場合があります。"));
+    page("home","春待ち通信");
+    const hero = el("header","program-hero");
+    const lead = el("div","program-lead");
+    lead.append(el("p","program-station","北坂戸・まちの録音資料室 制作"),el("h1","","春待ち通信"),
+      el("p","program-intro","まちの音を、もう一度。記録係の澪と、ラベルを失った録音テープをたどる番組です。"),
+      btn("▷　番組紹介映像を見る","program-trailer",()=>movie("op")));
+    const cover = el("img");
+    cover.src = "cover.webp";
+    cover.alt = "夕日に照らされたラジカセとカセットテープ";
+    hero.append(lead,cover);
+
+    const columns = el("div","program-columns");
+    const mainColumn = el("div","program-main");
+    const feature = el("section","program-feature");
+    feature.append(el("h2","program-label","放送室からのおたより"),
+      el("h3","",state.ended ? "放送を受け取ってくれた方へ" : letters[current()].subject),
+      el("p","",state.ended ? data.ending[1] : letters[current()].text));
+    const mail = btn(state.ended ? "最後の返事を読む" : state.started ? "照会を再開する" : "手紙を開く","primary",()=>state.ended ? ending() : openLetter(current()));
+    mail.id = "start";
+    feature.append(mail);
+    const archive = el("section","broadcast-archive");
+    archive.append(el("h2","program-label","放送アーカイブ"));
+    if (!state.solved) archive.append(el("p","","澪に最初の返信を送ると、復元した録音がここに届きます。"));
+    for (let i = 0; i < Math.min(state.solved,3); i++) {
+      const entry = el("article","broadcast-track");
+      entry.append(el("h3","",shelf[i].title),recording(i));
+      archive.append(entry);
+    }
+    if (state.ended) archive.append(btn("復元した放送を見る","quiet-button",()=>movie("ed")));
+    mainColumn.append(feature,archive);
+    const side = el("aside","program-side");
+    side.append(el("h2","program-label","番組資料"));
+    const photo = btn("","file-photo",()=>card(4));
+    const pic = el("img");
+    pic.src = "shiryo-drawer.jpg";
+    pic.alt = "カセットや紙箱を収めた機材棚";
+    photo.append(pic,el("span","","機材棚の記録写真"));
+    side.append(photo,searchForm("",q=>openCatalog(null,q)));
+    if (notes) side.append(btn("整理係の書き置き","text-btn",()=>{
+      modal("整理係の書き置き");
+      body.append(el("p","",String(notes.intro)),btn("目録を開く","primary",()=>{modalDone=()=>openCatalog(null);close();}));
+    }));
+    columns.append(mainColumn,side);
+    app.append(hero,columns);
+    if (storageIssue) app.append(el("p","warning","この環境では進行を保存できない場合があります。"));
   }
   function inbox(){
-    page("mail","澪との往復便");app.append(heading("連絡綴り","澪との往復便"));
+    page("mail","往復書簡");app.append(el("h1","","往復書簡"));
     const list=el("div","mail-list");for(let i=current();i>=0;i--)list.append(mailButton(i));app.append(list);
     if(state.ended)app.append(btn("澪からの最後の返事","text-btn",ending));
   }
@@ -96,7 +161,7 @@
   }
   function openCatalog(caseIndex,q=""){seeking=caseIndex;query=q;filter="すべて";catalog();}
   function catalog(){
-    page("catalog","資料目録");app.append(heading("収蔵資料","資料目録"));
+    page("catalog","資料目録",{screen:"catalog",letter:seeking,query,filter});app.append(heading("収蔵資料","資料目録"));
     if(seeking!==null){const context=el("aside","pencil");context.append(el("b","","照会中　"+letters[seeking].subject),el("p","",letters[seeking].text),btn("手紙に戻る","text-btn",()=>openLetter(seeking)));app.append(context);}
     const panel=el("section","catalog");panel.append(searchForm(query,q=>{query=q;catalog();}));
     const filters=el("div","filters");["すべて","採録紙","日誌","写真","覚書"].forEach(kind=>{const b=btn(kind,"filter",()=>{filter=kind;catalog();});b.setAttribute("aria-pressed",String(filter===kind));filters.append(b);});panel.append(filters);
@@ -121,7 +186,7 @@
   function card(i){
     const r=shelf[i];modal(r.title);body.append(el("p","crumb","棚番号 "+r.id+"　／　"+r.kind),el("p","card-memo",r.memo));
     if(r.photo){const photo=el("img","record-photo");photo.src="shiryo-drawer.jpg";photo.alt="カセットと紙箱を収めた引き出しの創作資料写真";body.append(photo);}
-    const target=state.started?(seeking??current()):null;
+    const target=state.started?(section==="catalog" ? seeking??current() : current()):null;
     if(target!==null&&target===current()&&state.solved<=target){
       const feedback=el("p","feedback");feedback.setAttribute("role","status");
       body.append(btn("澪の照会に添付する","primary",()=>{
@@ -150,28 +215,42 @@
     return d;
   }
   function casePage(){
-    const c=chapters[view],l=letters[view],i=view;page("mail",l.subject);
-    app.append(heading("往復便　／　澪からあなたへ",l.subject),el("p","letter-body",l.text));
+    const c=chapters[view],l=letters[view],i=view;page("mail",l.subject,{screen:"letter",letter:i});
+    const letter = el("article","incoming-letter");
+    letter.append(heading("差出人　記録係・澪",l.subject),el("p","letter-body",l.text));
+    if (i === 0) letter.append(btn("添付映像を見る","quiet-button",()=>movie("op")));
+    app.append(letter);
     const grid=el("div","case-grid"),doc=el("article","file"),side=el("aside");
     if(!state.attached.includes(i)){
       doc.append(el("h2","","該当資料を照会中"),el("p","","手紙に書かれた場所や物の名前で目録を引き、該当する一枚を添付してください。"),btn("資料目録で探す","primary",()=>openCatalog(i)));
     }else{
       doc.append(el("span","crumb","添付　"+shelf[i].id),el("h2","",shelf[i].title),el("p","",c.brief));
       const fig=el("figure");fig.innerHTML=c.figure;fig.append(el("figcaption","",c.caption));doc.append(fig);
+      doc.append(btn("資料を拡大する","quiet-button",()=>{
+        modal(shelf[i].title);
+        const sheet = el("div","sheet-zoom");
+        sheet.tabIndex = 0;
+        sheet.setAttribute("role","region");
+        sheet.setAttribute("aria-label","拡大した資料。横にスクロールできます");
+        sheet.append(fig.firstElementChild.cloneNode(true));
+        body.append(sheet,el("p","quiet",c.caption));
+      }));
       if(i<state.solved){
         doc.append(el("h3","","澪からの返信"),el("p","",c.success),el("p","pencil",c.fragment));
         if(i<3)doc.append(recording(i));
         doc.append(btn(i<3?"次の手紙を開く":"復元した放送を再生","primary",()=>i<3?openLetter(i+1):movie("ed",()=>{state.ended=true;save();ending();})));
       }else{
         const f=el("form","response"),label=el("label","",c.prompt),input=el("input");label.htmlFor=input.id="answer";input.placeholder=c.placeholder;input.required=true;input.autocomplete="off";
+        input.value = typeof state.replyDraft === "string" ? state.replyDraft : "";
+        input.addEventListener("input",()=>{state.replyDraft=input.value;save();});
         const go=el("button","primary","澪に返信する");go.type="submit";const feedback=el("p","feedback");feedback.setAttribute("role","status");f.append(label,input,go,feedback);
-        f.onsubmit=e=>{e.preventDefault();if(!c.answers.some(a=>norm(a)===norm(input.value))){feedback.textContent="澪「テープと合わなかった。もう一度、一緒に見てみよう」";input.select();return;}state.solved=i+1;save();casePage();const h=app.querySelector(".file h3");h.tabIndex=-1;h.focus();};doc.append(f,hints(c));
+        f.onsubmit=e=>{e.preventDefault();if(!c.answers.some(a=>norm(a)===norm(input.value))){feedback.textContent="澪「テープと合わなかった。もう一度、一緒に見てみよう」";input.select();return;}state.solved=i+1;delete state.replyDraft;save();casePage();const h=app.querySelector(".file h3");h.tabIndex=-1;h.focus();};doc.append(f,hints(c));
       }
     }
     side.append(correspondence(c));grid.append(doc,side);app.append(grid);
   }
   function journal(){
-    page("log","作業台帳");app.append(heading("録音整理係","作業台帳"));
+    page("log","閲覧記録");app.append(heading("録音整理係","閲覧記録"));
     if(!state.solved&&!state.found.length)app.append(el("p","","まだ整理した資料はありません。澪から最初の封筒が届いています。"),mailButton(0));
     chapters.slice(0,state.solved).forEach((c,i)=>{const row=el("section","ledger");row.append(btn(shelf[i].title,"text-btn",()=>openLetter(i)),el("p","",c.fragment));if(i<3)row.append(recording(i));app.append(row);});
     notes?.notes.filter(n=>state.found.includes(n.id)).forEach(r=>app.append(result("追録",r.title,r.medium,()=>noteCard(r))));
@@ -180,7 +259,8 @@
     if(state.started||state.found.length)app.append(btn("作業記録を初期化","subtle",()=>{modal("作業記録を消しますか");body.append(el("p","","返信と目録の発見履歴が消えます。"),btn("記録を残す","quiet-button",close),btn("消して最初から読む","primary",()=>{state=fresh();seeking=null;save();modalDone=home;close();}));}));
   }
   function ending(){
-    page("mail","澪からの最後の返事");app.append(heading("差出人　澪","放送を受け取ってくれた方へ"));const letter=el("article","letter-preview");data.ending.forEach(t=>letter.append(el("p","",t)));letter.append(el("p","signature","春待ち放送室　澪"));app.append(letter,btn("添付映像をもう一度見る","primary",()=>movie("ed")),btn("作業台帳へ","text-btn",journal));
+    page("mail","澪からの最後の返事",{screen:"ending"});app.append(heading("差出人　澪","放送を受け取ってくれた方へ"));const letter=el("article","letter-preview");data.ending.forEach(t=>letter.append(el("p","",t)));letter.append(el("p","signature","春待ち放送室　澪"));app.append(letter,btn("添付映像をもう一度見る","primary",()=>movie("ed")),btn("閲覧記録へ","text-btn",journal));
   }
-  home();
+  window.addEventListener("popstate",restoreLocation);
+  restoreLocation();
 })();

@@ -11,7 +11,7 @@
     $("closed").hidden = open;
     $("extra").hidden = !item;
     $("get").hidden = item;
-    const reveal = () => {$("photo-result").textContent="写真係の付箋を保存。澪「同じ場所の写真でも、今日撮ったものを当時の箱に紛れ込ませたくない。出典と撮影日は別の欄に書きます」";};
+    const reveal = () => {$("photo-result").textContent="アカウント名を保存しました。澪「ありがとう。今の風景だと分かるように、写真を載せるときは撮影日も書いておきます」";};
     if(state.marked("photo"))reveal();
     $("photo-form").onsubmit=e=>{e.preventDefault();const handle=$("photo-handle").value.normalize("NFKC").trim().toLowerCase().replace(/^@/,"");
       if(handle!=="sakadocity_official"){$("photo-result").textContent="広報広聴課が風景やイベントを紹介するInstagramの名前を確認してください。";return;}
@@ -54,7 +54,7 @@
   }
   $("miss").hidden = args.get("lookup") !== "miss";
   if (state.marked("verified") || state.marked("reverse")) {
-    $("verdict").textContent = "照合済み。挟み紙の綴じ代を読めます。";
+    $("verdict").textContent = "北坂戸の資料だと確認できました。紙の端にメモがあります。";
     reverse();
   }
   $("match").addEventListener("submit",event=>{
@@ -65,16 +65,16 @@
       return;
     }
     if (!dateOk(data.get("date"))) {
-      $("verdict").textContent = "市の花は一致。駅の開設月日を月・日の順に記入してください。";
+      $("verdict").textContent = "花の名前は合っています。北坂戸駅が開設された月と日を、もう一度確認してください。";
       return;
     }
     state.mark("verified");
-    $("verdict").textContent = "二件とも一致。綴じ代に鉛筆の跡があります。";
+    $("verdict").textContent = "二つとも合っています。紙の端に鉛筆書きが見つかりました。";
     reverse();
     $("stamp").focus();
   });
   $("stamp").onclick = () => stamp(1);
   $("flat").onclick = () => stamp(3);
-  $("desk").onclick = () => receipt("卓上カード");
+  $("desk").onclick = () => receipt("自宅用のカード");
   receipt(args.get("tag") === "KS17" ? "配布カード" : "");
 })();

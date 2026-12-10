@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const local = new Set();
-  const prefix = "kitask.archive.field.v1.";
+  const prefix = "kitasakado.yayoi3.field.v1.";
   function marked(name) {
     if (local.has(name)) return true;
     try { return localStorage.getItem(prefix + name) === "1"; }

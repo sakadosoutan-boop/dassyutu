@@ -11,7 +11,7 @@
     $("closed").hidden = open;
     $("extra").hidden = !item;
     $("get").hidden = item;
-    const reveal = () => {$("photo-result").textContent="アカウント名を保存しました。澪「ありがとう。今の風景だと分かるように、写真を載せるときは撮影日も書いておきます」";};
+    const reveal = () => {$("photo-result").textContent="アカウント名を保存しました。澪「ありがとう。あとで駅前の写真、探してみるね」";};
     if(state.marked("photo"))reveal();
     $("photo-form").onsubmit=e=>{e.preventDefault();const handle=$("photo-handle").value.normalize("NFKC").trim().toLowerCase().replace(/^@/,"");
       if(handle!=="sakadocity_official"){$("photo-result").textContent="広報広聴課が風景やイベントを紹介するInstagramの名前を確認してください。";return;}
@@ -54,7 +54,7 @@
   }
   $("miss").hidden = args.get("lookup") !== "miss";
   if (state.marked("verified") || state.marked("reverse")) {
-    $("verdict").textContent = "北坂戸の資料だと確認できました。紙の端にメモがあります。";
+    $("verdict").textContent = "クイズは二問とも正解です。紙の端にメモがあります。";
     reverse();
   }
   $("match").addEventListener("submit",event=>{

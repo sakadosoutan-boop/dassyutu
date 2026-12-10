@@ -3,7 +3,7 @@
   const { title, opening, ending, records, cases } = window.ARCHIVE;
   const $ = s => document.querySelector(s);
   const app = $("#app"), dialog = $("#modal"), body = $("#modal-body");
-  const storageKey = "kitasakado-deposit-17-v1";
+  const storageKey = "kitasakado-yayoi3-broadcast-v1";
   const fresh = () => ({started:false, solved:0, ended:false, pins:{}, asks:{}, hints:{}, drafts:{}});
   let state = fresh(), storageWarning = false;
   try {
@@ -45,11 +45,11 @@
   for(const event of ["pause","ended"])document.addEventListener(event,()=>setTimeout(syncSound,0),true);
   dialog.addEventListener("close",syncSound);
   function movie(kind,done){
-    const op=kind==="op";modal(op?"引き渡し前日　澪からの動画":"引き渡しを終えて　澪からの動画",done);
-    const video=el("video");video.src=kind+".mp4?clarity";video.poster=kind+"-poster.jpg?clarity";video.controls=true;video.playsInline=true;
+    const op=kind==="op";modal(op?"開場前　澪からの動画":"開場の放送　音の道案内",done);
+    const video=el("video");video.src=kind+".mp4?yayoi3";video.poster=kind+"-poster.jpg?yayoi3";video.controls=true;video.playsInline=true;
     const transcript=el("details","transcript");transcript.append(el("summary","","動画の内容を文字で読む"));
-    (op?opening:[...ending,"澪の音声メッセージ「覚えてないことまで、埋めなくてよかったです。」"]).forEach(t=>transcript.append(el("p","",t)));video.onerror=()=>{transcript.open=true;};
-    body.append(video,transcript,button(done?(op?"澪とのトークを開く":"調査結果を見る"):"閉じる","primary",close));
+    (op?opening:ending).forEach(t=>transcript.append(el("p","",t)));video.onerror=()=>{transcript.open=true;};
+    body.append(video,transcript,button(done?(op?"澪とのトークを開く":"完成した放送を聴く"):"閉じる","primary",close));
     video.play().catch(()=>{});
   }
   function start(){
@@ -66,19 +66,19 @@
     if(homeClock) homeClock.textContent = value;
   }
   function home(){
-    page("home","作業端末");
+    page("home","放送係の端末");
     const launcher=el("section","launcher");
     const banner=el("div","launcher-wall"),clock=el("div","launcher-clock");
-    banner.append(clock,el("h1","","資料室の作業端末"),el("p","","引き渡し準備中　テープ番号17"));
+    banner.append(clock,el("h1","","弥生祭 放送係"),el("p","",state.ended?"第3回弥生祭　放送終了":"第3回弥生祭　開場前"));
     launcher.append(banner);
     const note=button("","device-notice",start);note.id="start";
     const desc=el("span","device-notice-text");
-    desc.append(el("small","",state.ended?"資料室からのお知らせ":state.started?"澪とのトーク":"澪からのメッセージ"),el("strong","",state.ended?"台帳の訂正が完了しました":state.started?cases[Math.min(state.solved,3)].title:"17番のテープ、少し聞いてもらえますか？"),el("span","",state.ended?"調査結果を見る　›":state.started?"続きを開く　›":"動画を見る　›"));
+    desc.append(el("small","",state.started&&!state.ended?"澪とのトーク":"澪からのメッセージ"),el("strong","",state.ended?"「音の道案内」、聴いてみて！":state.started?cases[Math.min(state.solved,3)].title:"開場前の放送、一緒に作ってくれる？"),el("span","",state.ended?"完成した放送を聴く　›":state.started?"続きを開く　›":"動画を見る　›"));
     note.append(avatar(),desc);launcher.append(note);
     const grid=el("div","launcher-apps");
     const apps=[
       ["talk-icon","トーク","澪との連絡",start],
-      ["book-icon","資料目録","当時の記録を探す",()=>catalog()],
+      ["book-icon","資料目録","先輩たちの記録",()=>catalog()],
       ["log-icon","調査メモ","返信に添えた資料",journal],
       ["field-icon","地域資料",window.FieldLinks?.hasItem?.()?"控え紙の読取票":"市と駅の資料",()=>{location.href="field.html";}]
     ];
@@ -96,24 +96,24 @@
   function heading(label,name){const h=el("header","heading");h.append(el("p","crumb",label),el("h1","",name));return h;}
   function attachment(item){
     switchSound();
-    modal(item.file);const sheet=el("article","folio");sheet.append(el("small","","テープ番号17　資料の写し"),el("h3","",item.file));
+    modal(item.file);const sheet=el("article","folio");sheet.append(el("small","","放送係の共有ファイル"),el("h3","",item.file));
     for(const [label,value] of item.rows){const row=el("div","folio-row");row.append(el("b","",label),el("p","",value));sheet.append(row);}
     body.append(sheet,el("p","prompt",item.prompt),button("トークへ戻る","quiet-button",close),button("目録で資料を探す","primary",()=>{after=()=>catalog();close();}));
   }
-  const extraRecord=["J1","控え椅子／試聴会への要望","控え椅子","無記名のアンケート","「長く歩けないので、前回は途中で帰りました。今度は椅子に座って、みんなと駅から商店街まで歩いていく音を聞けたらうれしいです」。その下に別の筆跡で「道順どおりにつなぐ。録った日は袋に書く」とある。署名はない。"];
+  const extraRecord=["J1","受付の椅子","控え椅子 受付の椅子","先輩が放送ノートに挟んだ付箋","「去年は私、ずっと受付だった。駅前がどんな感じだったのか、帰ってからみんなに聞いた。今度の放送は、持ち場を離れられない人にも聴いてほしい」。端に、小さく椅子の絵がある。"];
   function catalog(query=""){
-    page("catalog","資料目録");app.append(heading("機材室と受付に残っていた記録","資料目録"));
+    page("catalog","資料目録");app.append(heading("前の二回の放送係が残したノートと資料","資料目録"));
     const back=button(state.started?"← トークに戻る":"← 端末ホームに戻る","text-btn",()=>state.started?chat():home());app.append(back);
     const f=el("form","find"),field=el("input");field.type="search";field.value=query;field.placeholder="資料名・キーワード・番号";field.setAttribute("aria-label","資料を検索");
     const go=el("button","primary","検索");f.append(field,go);app.append(f);
     const results=el("div","results");app.append(results);
     function filter(){results.replaceChildren();const ts=field.value.trim().split(/\s+/).map(norm);
       const hits=records.filter(r=>ts.every(t=>norm(r.slice(0,4).join(" ")).includes(t)));
-      if(norm(field.value.trim())===norm("控え椅子") || (state.seat && !field.value.trim()))hits.push(extraRecord);
+      if(["控え椅子","受付の椅子"].includes(norm(field.value.trim())) || (state.seat && !field.value.trim()))hits.push(extraRecord);
       results.append(el("p","count",hits.length+"件"));
       hits.forEach(r=>{const b=button("","result",()=>record(r));b.append(el("small","",r[0]),el("strong","",r[1]),el("span","",r[3]));results.append(b);});
       if(!hits.length)results.append(el("p","","見つかりませんでした。短い言葉で検索してみてください。検索欄を空にすると全件表示に戻ります。"));
-    }f.onsubmit=e=>{e.preventDefault();if(window.FieldLinks?.onQuery(field.value.trim())===true)return;filter();};filter();const margin=el("details","margin-slip");margin.append(el("summary","","欄外の追記"),el("p","","一覧に載っていない紙を探すときは、検索欄に「裏棚:」と書いてから紙の名前を続けること。17番の箱に入れた紙は「挟み紙」。"));app.append(margin);
+    }f.onsubmit=e=>{e.preventDefault();if(window.FieldLinks?.onQuery(field.value.trim())===true)return;filter();};filter();const margin=el("details","margin-slip");margin.append(el("summary","","欄外の追記"),el("p","","一覧に載っていない紙を探すときは、検索欄に「裏棚:」と書いてから紙の名前を続けること。放送ノートに挟んだ紙の名前は「挟み紙」。"));app.append(margin);
   }
   function record(r){
     if(r[0]==="J1"){state.seat=true;save();}
@@ -128,41 +128,47 @@
   function chat(){
     if(!state.started)return start();
     page("mail",cases[chapter].title);const c=cases[chapter],done=chapter<state.solved;
-    const work=el("div","chat-layout"),nav=el("aside","thread-nav");nav.append(el("p","side-label","テープ番号17　調査メモ"));
+    const work=el("div","chat-layout"),nav=el("aside","thread-nav");nav.append(el("p","side-label","音の道案内　制作メモ"));
     for(let i=0;i<=Math.min(state.solved,3);i++)nav.append(button((i+1)+"　"+cases[i].title,"thread-link",()=>{chapter=i;chat();}));
     nav.append(button("これまでの調査を見る","shelf-link",journal));work.append(nav);
-    const room=el("section","room"),hdr=el("header","chat-head"),who=el("div");who.append(el("h1","","澪"),el("p","","資料室のデジタル化担当"));hdr.append(button("‹","chat-back",home),avatar(),who,button("調査メモ","mini-link",journal));hdr.firstChild.setAttribute("aria-label","端末ホームに戻る");room.append(hdr);
+    const room=el("section","room"),hdr=el("header","chat-head"),who=el("div");who.append(el("h1","","澪"),el("p","","弥生祭の放送係"));hdr.append(button("‹","chat-back",home),avatar(),who,button("調査メモ","mini-link",journal));hdr.firstChild.setAttribute("aria-label","端末ホームに戻る");room.append(hdr);
     const stream=el("div","stream");stream.append(el("p","date-divider","調査 "+(chapter+1)+" / 4　"+c.title),msg(c.letter));
     const att=button("","attachment",()=>attachment(c));att.append(el("span","paper-sign","写"),el("span","attach-desc",c.file+"　↗"));stream.append(att);
     if(state.asks[chapter])stream.append(msg(c.follow[0],true),msg(c.follow[1]));
     if(done){
       stream.append(msg(c.answers[0]+"　〔"+state.pins[chapter]+"〕",true),msg(c.success));
       const note=el("div","audio-card");note.append(el("p","",c.memo));if(chapter<3)note.append(el("small","",["試聴　断片A","試聴　断片C","試聴　つなぎ合わせた録音（40秒）"][chapter]),audio(chapter));stream.append(note);
-      stream.append(button(chapter<3?"澪の次のメッセージへ":"台帳の訂正を届ける","primary next-msg",()=>{if(chapter<3){chapter++;chat();}else movie("ed",()=>{state.ended=true;save();receipt();});}));
+      stream.append(button(chapter<3?"澪の次のメッセージへ":"放送案を澪に渡す","primary next-msg",()=>{if(chapter<3){chapter++;chat();}else movie("ed",()=>{state.ended=true;save();receipt();});}));
     }
     room.append(stream);const actions=el("div","composer");if(!done){
       const links=el("div","composer-actions");links.append(button(state.pins[chapter]?"添付資料　"+pinned(chapter).join("・"):"目録で資料を選ぶ","pill",()=>catalog()),button("ヒント","pill",()=>hints(c)));
       if(!state.asks[chapter])links.append(button("澪に質問","pill",()=>{modal("澪に質問");body.append(button(c.follow[0],"question-btn",()=>{state.asks[chapter]=true;save();after=chat;close();}));}));actions.append(links);
-      const f=el("form","reply-form"),label=el("label","prompt",c.prompt+(c.extraCite?"　返信には資料を2件添えてください。":""));label.htmlFor="answer";const input=el("input");input.id="answer";input.placeholder="答えを入力";input.autocomplete="off";input.required=true;input.value=state.drafts[chapter]||"";input.oninput=()=>{state.drafts[chapter]=input.value;save();};
+      const f=el("form","reply-form"),label=el("label","prompt",c.prompt+(c.extraCite?"　返信には資料を2件添えてください。":""));label.htmlFor="answer";const input=el(c.choices?"select":"input");input.id="answer";input.required=true;
+      if(c.choices){
+        const placeholder=el("option","","紹介文を選ぶ");placeholder.value="";input.append(placeholder);
+        for(const [code,text] of c.choices){const opt=el("option","",code+"　"+text);opt.value=code;input.append(opt);}
+        input.style.cssText="min-width:0;width:100%;font:inherit;padding:.55em;border-radius:.5em";
+      }else{input.placeholder="答えを入力";input.autocomplete="off";}
+      input.value=state.drafts[chapter]||"";input.oninput=()=>{state.drafts[chapter]=input.value;save();};
       const row=el("div","answer-row"),submit=el("button","primary","返信");submit.setAttribute("aria-label","答えと資料を澪に送る");row.append(input,submit);const status=el("p","feedback");status.setAttribute("role","status");f.append(label,row,status);
       f.onsubmit=e=>{e.preventDefault();
         if(!pinned(chapter).length){status.textContent="どの資料をもとに考えましたか？　「目録で資料を選ぶ」から資料を選んでください。";return;}
         if(c.extraCite && pinned(chapter).length<2){status.textContent="この質問には資料が2件必要です。「添付資料」から目録を開いて、もう1件選んでください。";return;}
-        if(!pinned(chapter).includes(c.cite)||(c.extraCite&&!pinned(chapter).includes(c.extraCite))){status.textContent="添付した資料だけでは答えを確かめられません。資料の日付や、何を記録したものかを確認してみてください。";return;}
-        if(!c.answers.some(a=>norm(a)===norm(input.value))){status.textContent="資料は合っています。澪の質問をもう一度読んで、数字や記号の順番を確認してみてください。";input.select();return;}
+        if(!pinned(chapter).includes(c.cite)||(c.extraCite&&!pinned(chapter).includes(c.extraCite))){status.textContent="添付した資料だけでは答えを確かめられません。誰が何を記録した資料か、もう一度読んでみてください。";return;}
+        if(!c.answers.some(a=>norm(a)===norm(input.value))){status.textContent="資料は合っています。澪の質問をもう一度読んで、手がかりと答えが合っているか確かめてください。";if(input.select)input.select();return;}
         switchSound();state.solved=chapter+1;save();chat();$(".next-msg").focus();};
       actions.append(f);
     }
     room.append(actions);work.append(room);app.append(work);
   }
   function hints(c){modal("調査のヒント");const n=state.hints[chapter]||0;c.hints.slice(0,n).forEach(t=>body.append(el("p","pencil",t)));if(n<3)body.append(button(n===2?"答えを見る":"ヒントを一つ読む","hint-btn",()=>{state.hints[chapter]=n+1;save();hints(c);}));body.append(button("閉じる","quiet-button",close));}
-  function journal(){page("log","調査メモ");app.append(heading("テープ番号17","調査メモ"));
+  function journal(){page("log","調査メモ");app.append(heading("音の道案内","調査メモ"));
     cases.slice(0,state.solved).forEach((c,i)=>{const s=el("section","entry");s.append(el("strong","",c.title),el("p","",c.memo),...pinned(i).map(id=>button("参照した資料 "+id,"text-btn",()=>record(records.find(r=>r[0]===id)))),button("トークを見る","text-btn",()=>{chapter=i;chat();}));app.append(s);});
-    if(state.seat)app.append(button("追録 J1　控え椅子","text-btn",()=>record(extraRecord)));
-    if(!state.solved)app.append(el("p","","澪に答えを送ると、ここに調べたことが残ります。"));app.append(button(state.ended?"調査結果を見る":"調査を開く","primary",start));
+    if(state.seat)app.append(button("付箋 J1　受付の椅子","text-btn",()=>record(extraRecord)));
+    if(!state.solved)app.append(el("p","","澪に答えを送ると、ここに調べたことが残ります。"));app.append(button(state.ended?"完成した放送を聴く":"調査を開く","primary",start));
     if(state.started)app.append(button("最初から遊び直す","subtle",()=>{modal("本編の進み具合を消して、最初から遊びますか？");body.append(button("戻る","quiet-button",close),button("消して最初から遊ぶ","primary",()=>{state=fresh();save();after=home;close();}));}));
   }
-  function receipt(){page("log","調査結果");app.append(heading("テープ番号17　引き渡しの記録","台帳に新しい説明が加わりました"));ending.forEach(t=>app.append(el("p","letter-body",t)));if(state.seat)app.append(el("p","pencil","試聴会のアンケートも一緒に保管した。椅子に座ったまま、みんなと同じ道を歩く音を聞きたい。そう書いた人がいたことも、テープと一緒に残る。"));app.append(button("返信に添えた資料を読む","primary",journal),button("澪の最後の動画をもう一度見る","text-btn",()=>movie("ed")));}
+  function receipt(){page("log","完成した放送");app.append(heading("第3回弥生祭　放送係","音の道案内"));const player=el("section","audio-card");player.append(el("h2","","北坂戸駅西口から、北坂戸団地商店街へ"),el("p","","完成した音を聴く（40秒）"),audio(2));app.append(player);ending.forEach(t=>app.append(el("p","letter-body",t)));if(state.seat)app.append(el("p","pencil","澪「受付の子から『持ち場にいたまま、駅まで迎えに行けた気がした』って。あの付箋、先輩にも見せたいね」"));app.append(button("返信に添えた資料を読む","primary",journal),button("澪の最後の動画をもう一度見る","text-btn",()=>movie("ed")));}
   function help(){modal("調査のしかた");body.append(el("p","","トークに届いた資料を開き、澪が知りたいことを確かめます。次に「目録」で当時の記録を探し、「この資料を返信に添える」を押してください。トークに戻ったら、答えを入力して「返信」を押します。"),el("p","","困ったらトークの「ヒント」を開いてください。返信した内容は「調査メモ」で読み返せます。録音の内容は文字でも確認できます。"));const a=el("a","","制作クレジット");a.href="credits.html";body.append(a);}
   $("#brand").onclick=e=>{e.preventDefault();home();};$("#help").onclick=help;
   document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>({home,catalog:()=>catalog(),mail:start,log:journal})[b.dataset.section]());

@@ -15,3 +15,9 @@
 QRとNDEF対応のNFCタグで同じ手がかりを開けます。設置場所は運営側で決定してください。
 
 [受付で配る招待状を印刷する](https://sakadosoutan-boop.github.io/dassyutu/invitation.html)
+
+## 宛名のない商店街
+
+[周遊謎解きの試遊版](https://sakadosoutan-boop.github.io/dassyutu/postcard/) ／ [印刷用ポスター](https://sakadosoutan-boop.github.io/dassyutu/postcard/poster.html) ／ [プレイヤー用キット](https://sakadosoutan-boop.github.io/dassyutu/postcard/kit.html)
+
+卓上版の掲示は演出用の仮データです。現地版の掲示と立ち位置は下見後に確定します。

@@ -1,75 +1,28 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#143b3d">
-<title>宛名のない商店街｜第3回弥生祭 謎解き</title>
-<link rel="stylesheet" href="postcard.css?v=1">
-<script src="postcard.js?v=1" defer></script>
-</head>
-<body>
-<header class="mast"><a href="./">北坂戸・弥生祭</a><a href="poster.html">ポスター</a></header>
-<main>
-<section class="hero">
-  <div class="hero-copy"><p class="eyebrow">第3回弥生祭　周遊謎解き 試作版</p>
-  <h1>宛名のない<br>商店街</h1>
-  <p class="catch">店はもう開いている。<br>なのに、手紙は届いていない。</p>
-  <p>受付で渡された絵はがきには、時計塔と赤い庇。<br>そして宛名を書くところだけが、空いていた。</p>
-  <div class="actions"><button id="start">アプリで試遊する</button><a href="kit.html">紙のキットを見る</a></div></div>
-  <img src="key-visual.webp" alt="時計塔と、明かりのついた商店街の店先が描かれた架空の絵はがき">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b3b"><title>北坂戸 店先資料室</title>
+<link rel="stylesheet" href="archive.css?v=2">
+</head><body>
+<header class="top"><div class="wrap masthead"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span><b>北坂戸 店先資料室</b><small>北坂戸団地商店街の展示と引継ぎの記録</small></span></a><form class="search" action="lookup.html"><label for="q">記録を検索</label><input id="q" name="q" type="search" required placeholder="件名・資料番号"><button>検索</button></form></div></header>
+<nav class="primary"><div class="wrap"><a aria-current="page" href="./">トップ</a><a href="records.html">公開資料</a><a href="access.html">会場周辺</a></div></nav>
+<main class="wrap">
+<div class="front">
+<section class="introduction"><p class="section-label">第3回弥生祭にあわせた店先展示</p><h1>駅から店先まで、<br>二枚の絵で。</h1><p>北坂戸駅西口から商店街へ続く道を、違う年に描いた二枚の絵から紹介します。</p><a class="text-arrow" href="notice.html">展示のお知らせ</a></section>
+<figure class="collection"><img src="key-visual.webp" alt="西口と商店街を描いた展示の絵はがき"><figcaption>展示資料　絵はがき（複製） <span>店先資料室蔵</span></figcaption></figure>
+</div>
+<div class="homepage-columns">
+<section>
+<h2>お知らせ</h2>
+<ul class="record-list">
+<li><span class="tag">当日</span><a href="notice.html">第3回弥生祭　店先展示のご案内</a><small>受付の場所と配布物について</small></li>
+<li><span class="tag">前日</span><a href="notice.html#revision">配布する絵はがきについての訂正</a><small>展示担当から受付への申し送り</small></li>
+<li><span class="tag">資料</span><a href="records.html">展示に使った巡回票を公開しました</a><small>西口デッキ・広場側・協力区画の記録</small></li>
+</ul>
 </section>
-<article id="play" hidden>
-<nav class="game-nav" aria-label="ゲーム画面">
-<button data-tab="route" aria-pressed="true">小謎</button><button data-tab="cross" aria-pressed="false">盤面</button><button data-tab="card" aria-pressed="false">絵はがき</button><button data-tab="archive" aria-pressed="false">受付台帳</button>
-</nav>
-<section class="game-panel" data-screen="route">
-  <div class="message"><img src="../mio-avatar.webp" alt=""><div><strong>澪 · 弥生祭の受付</strong><p>去年から受付に預かっている手紙です。「三回目に来た人に渡して」とだけ書いてあって。誰宛てか、よければ一緒に確かめてください。</p></div></div>
-  <p class="trial-note">卓上試遊用の掲示は作中資料です。現地版ではスタッフが指定した歩行スペースから見比べます。</p>
-  <div id="route-list"></div>
-  <button data-tab="cross">クロスワードを開く</button>
-</section>
-<section class="game-panel" data-screen="cross" hidden>
-  <h2>発送控え</h2>
-  <p>小謎の答えを、番号のマスからひらがなで入れます。小さい「ょ」も一マス。紙で解いている場合は、下の確認だけ使えます。</p>
-  <div id="grid"></div><p>タテ 1・5 ／ ヨコ 2・3・4・6</p>
-  <button id="check-grid" class="secondary">盤面を確認</button><p id="grid-feedback" role="status"></p>
-  <form id="submit-stage"><label id="stage-label" for="phrase">配達の合図</label><p id="stage-instruction">はがきの宛名面を見て、①から順に読んでください。</p>
-    <div class="entry"><input id="phrase" required placeholder="合図を入力" autocomplete="off"><button>澪に伝える</button></div>
-  </form>
-  <p id="stage-feedback" role="status"></p>
-  <section id="delivered" class="chapter-end" hidden>
-    <p class="eyebrow">配達完了</p><h2>第3回弥生祭へ、ようこそ。</h2>
-    <p>店先の展示に、あなたが見つけた絵はがきの控えが飾られました。</p>
-    <details id="notice"><summary>開いている店先の札を読む</summary>
-      <blockquote>開店済　／　配達済　／　受取欄だけ空欄<br>照会番号 K-03</blockquote>
-      <p>澪「受け取った人がまだいない。でも、この絵はがき、最初に誰が渡したんだっけ」</p>
-    </details>
-  </section>
-  <section id="ending" class="chapter-end" hidden>
-    <p class="eyebrow">受取完了</p><h2>お待ちしていました。</h2>
-    <p>澪「一回目に駅で絵を描いた先輩は、準備で商店街を見る時間がなかった。二回目に戸口を描き足した人は、店番で駅まで迎えに行けなかった。二人とも、お客さんが来るところを見たかったんだと思います」</p>
-    <p>二人が見られなかった道を、今日、あなたが歩いた。宛名欄に、澪は「三回目に来てくれた方」と書き込んだ。</p>
-    <label for="guest">持ち帰るはがきに添える名前（任意）</label>
-    <div class="entry"><input id="guest" maxlength="30" autocomplete="off"><button type="button" id="sign">書き添える</button></div>
-    <p id="guest-note" role="status"></p>
-  </section>
-</section>
-<section class="game-panel" data-screen="card" hidden>
-  <h2>受付でもらった絵はがき</h2>
-  <div id="postcard-front" class="postcard"><img src="key-visual.webp" alt="時計塔と赤い庇を描いた絵はがき"><p>今日、弥生祭に来てくれた方へ。<br>届いたら、受け取ったところまで教えてください。</p></div>
-  <div id="postcard-address" class="postcard address" hidden><p>発送控えに角印を合わせる。①から順に。<br>表書きの①〜③は、差出人が確認するマス。</p><div id="address-grid"></div></div>
-  <div id="postcard-receipt" class="postcard address" hidden><p>受取控え　／　四つの丸の中を小さい番号から読む</p><div id="receipt-grid"></div></div>
-  <div class="actions"><button type="button" id="card-side" class="secondary">宛名面へ返す</button><button type="button" id="card-overlay" class="secondary" hidden>受取控えを盤面に重ねる</button></div>
-</section>
-<section class="game-panel" data-screen="archive" hidden>
-  <h2>受付台帳</h2><p>紙に書いてある照会番号で、預かり物を検索できます。</p>
-  <form id="lookup"><label for="archive-code">照会番号</label><div class="entry"><input id="archive-code" placeholder="例 A-01" autocomplete="off" required><button>検索</button></div></form>
-  <div id="archive-result" aria-live="polite"></div>
-</section>
-<footer class="play-foot"><a href="kit.html">紙のキット</a><button id="reset" class="secondary">最初から遊ぶ</button></footer>
-</article>
+<aside class="info-card"><h2>店先資料室について</h2><p>展示で使った紙や写真を、準備した人が代わっても参照できるようまとめています。</p><p>弥生祭の記録は、各回の開催報告にも残っています。</p><a href="access.html#sources">会場と過去の開催報告</a></aside>
+</div>
 </main>
-<footer class="site-foot">北坂戸駅西口と北坂戸団地商店街を舞台にしたフィクション。</footer>
-</body>
-</html>
+<footer class="wrap foot"><span>北坂戸 店先資料室</span><a href="about.html">作品情報・フィクションについて</a></footer>
+</body></html>

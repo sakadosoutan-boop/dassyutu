@@ -2,13 +2,13 @@
 const stations = [
   {
     title:"西口デッキの待ち合わせ", place:"時計塔とデッキ",
-    instruction:"地上へ下りる前に待ち合わせた。駅を出た人は、まず塔に向かい、次に階段へ。掲示の断片をその順でつなげよう。", hint:"「駅」「塔」「階段」の順。塔が何の塔かが答えです。",
-    board:"【塔】いと　【階段】う　【駅】とけ", answer:"とけいとう", row:0, col:2, vertical:true,
+    instruction:"「改札を出てから、地面に降りるまで」。受付の配布図に載っていた目印を、歩いた順にたどります。地上に着いた後に見えるものは欄から外します。", hint:"「駅」「塔」「階段」の順。塔が何の塔かが答えです。",
+    board:"◆　改札の外　　　とけ\n○　時計のある塔　いと\n△　階段の入口　　う\n□　地上の店先　　まち\n配布順　□　○　◆　△", answer:"とけいとう", row:0, col:2, vertical:true,
   },
   {
     title:"ひとつの柱、いくつもの灯り", place:"デッキの多灯式街灯",
-    instruction:"同じ柱の先に灯りが複数ある絵だけ残す。掲示の上から順に、それぞれの札を読もう。", hint:"「●」は灯りです。柱の本数のことではありません。",
-    board:"●─柱─●　がい\n　　柱─●　まど\n●─柱─●　とう\n　　柱─●　いし", answer:"がいとう", row:0, col:0,
+    instruction:"デッキで見たのは、一本の柱に複数の灯りがついたもの。別の係が、同じ灯りを左右から見ています。柱の左右を入れ替えても一致する二枚を探し、控え番号の小さい順に読みます。", hint:"「●」は灯りです。左に二つ・右に一つの絵は、反対から見ると左に一つ・右に二つになります。",
+    board:"04　●●｜●　がい\n09　　●｜　　まど\n12　　●｜●● とう\n21　　　｜●● いし", answer:"がいとう", row:0, col:0,
   },
   {
     title:"下から見えた屋根", place:"階段の曲面屋根",
@@ -23,8 +23,8 @@ const stations = [
   },
   {
     title:"色を取り戻す", place:"商店街の赤い庇",
-    instruction:"塗り直し案には庇と柱の色がメモされている。掲示の見出しと商店街の庇を見比べ、色と描いた場所の両方が合う校正片をつなぐ。", hint:"既往調査の写真にあるのは、赤い庇。柱ではありません。",
-    board:"校正片　青／庇「あおい」　赤／庇「あかい」\n部材札　下に人が通る張り出し「ひさし」　屋根を支える縦材「はしら」",
+    instruction:"店先を描いた二人の下書きを照合します。「水平に続いて途中で折れる、頭上の部分」に当てはまる記号を拾い、対応する校正片を札番号順につなげます。", hint:"柱は縦。広場に沿って水平に続く同じ部材の○を二枚から拾います。",
+    board:"観察図　○ ━━━┓　△ ┃\n20　店先の下書き　○ひさし　｜△はしら\n07　広場の下書き　△しろい　〜○あかい",
     answer:"あかいひさし", row:2, col:6, vertical:true,
   },
   {
@@ -48,7 +48,7 @@ stations.forEach(({answer,row,col,vertical}, index) => {
   });
 });
 const $ = selector => document.querySelector(selector);
-const key = "yayoi-postcard-demo-v1";
+const key = "yayoi-postcard-archive-v2";
 function persist() {
   try { localStorage.setItem(key,JSON.stringify(state)); } catch { /* trial remains usable */ }
 }
@@ -122,12 +122,37 @@ if (route || printed || signs) stations.forEach((s,i) => {
 if($("#paper-grid")) $("#paper-grid").append(makeGrid("paper"));
 if($("#paper-address")) $("#paper-address").append(makeGrid("stencil"));
 if($("#paper-receipt")) $("#paper-receipt").append(makeGrid("receipt-paper"));
+const survey = $("#survey-document");
+if(survey) {
+  const index = Number(new URLSearchParams(location.search).get("n")) - 1;
+  const station = stations[index];
+  if(!station) {
+    survey.append(create("h1","巡回票が見つかりません"));
+  } else {
+    const number = String(index + 1).padStart(2,"0");
+    document.title = `巡回票 ${number}｜北坂戸 店先資料室`;
+    survey.append(create("p",`展示資料　／　巡回票 ${number}`,"kicker"),create("h1",station.title));
+    survey.append(create("p",`観察地点　${station.place}`,"meta-line"));
+    const sheet = create("div","","sheet");
+    sheet.append(create("p",station.instruction),create("pre",station.board,"survey-board"));
+    survey.append(sheet);
+    const hint = create("details");
+    hint.append(create("summary","補足のメモ"),create("p",station.hint));
+    survey.append(hint);
+    [index-1,index+1].filter(i => stations[i]).forEach(i => {
+      const link=create("a",`${String(i+1).padStart(2,"0")}　${stations[i].title}`);
+      link.href=`?n=${i+1}`;
+      $("#survey-nav").append(link);
+    });
+  }
+}
 const play = $("#play");
 if(play) {
   function showTab(tab) {
     document.querySelectorAll("[data-screen]").forEach(section => section.hidden = section.dataset.screen !== tab);
     document.querySelectorAll(".game-nav button").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.tab===tab)));
     if(tab==="card") updateCard();
+    if(location.hash !== "#" + tab) history.replaceState(null,"","#" + tab);
     play.scrollIntoView({block:"start"});
   }
   function normalize(value) {
@@ -158,7 +183,7 @@ if(play) {
   }
   $("#grid").append(makeGrid("play"));
   $("#check-grid").onclick=() => { $("#grid-feedback").textContent=correctEntries() ? "全部埋まりました。絵はがきの出番です。" : "空欄か、違う文字があります。小さい「ょ」も一マスです。"; };
-  $("#start").onclick=() => { play.hidden=false;showTab(state.stage ? "cross" : "route"); };
+
   document.querySelectorAll("[data-tab]").forEach(button => button.onclick=() => showTab(button.dataset.tab));
   $("#card-side").onclick=() => { side=side==="front" ? "address" : "front";updateCard(); };
   $("#card-overlay").onclick=() => { side="receipt";updateCard(); };
@@ -175,22 +200,6 @@ if(play) {
     $("#phrase").value="";$("#stage-feedback").textContent="";
     (phase ? $("#ending") : $("#delivered")).scrollIntoView({block:"start"});
   };
-  $("#lookup").onsubmit=event => {
-    event.preventDefault();
-    const result=$("#archive-result");
-    result.replaceChildren();
-    const query=normalize($("#archive-code").value).replace(/[ －-]/g,"");
-    if(query!=="k03" || state.stage<1) {
-      result.append(create("p","その番号の預かり物は見つかりませんでした。"));
-      return;
-    }
-    state.receipt=true;persist();updateProgress();
-    result.append(create("h3","K-03　受取控え"),create("p","配達した人の印は三つ。受け取る人は、元の絵はがきの角印を合わせ、四つの丸を使う。差出人の欄で止めずに、受取欄まで。"));
-    const reflect=create("button","受取控えを重ねる","secondary");
-    reflect.type="button";
-    reflect.onclick=() => { side="receipt";showTab("card"); };
-    result.append(reflect);
-  };
   $("#sign").onclick=() => {
     state.guest=$("#guest").value.trim();
     persist();updateProgress();
@@ -201,4 +210,11 @@ if(play) {
     state=createState();persist();location.reload();
   };
   updateProgress();
+  const initialTab = location.hash.slice(1);
+  if(initialTab==="reverse" && state.receipt){
+    side="receipt";
+    showTab("card");
+  } else if(["route","cross","card","archive"].includes(initialTab)){
+    showTab(initialTab);
+  }
 }

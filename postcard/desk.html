@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#143b3d">
+<title>宛名のない商店街｜第3回弥生祭 謎解き</title>
+<link rel="stylesheet" href="postcard.css?v=1"><link rel="stylesheet" href="archive.css?v=2">
+<script src="postcard.js?v=arg2" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap masthead"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span><b>北坂戸 店先資料室</b><small>店先展示　参加者用の記録</small></span></a><form class="search" action="lookup.html"><label for="global-query">記録を検索</label><input id="global-query" name="q" type="search" required placeholder="件名・資料番号"><button>検索</button></form></div></header>
+<nav class="primary"><div class="wrap"><a href="./">トップ</a><a href="records.html">公開資料</a><a href="access.html">会場周辺</a></div></nav>
+<main>
+<article id="play" class="desk">
+<nav class="game-nav" aria-label="ゲーム画面">
+<button data-tab="route" aria-pressed="true">巡回票</button><button data-tab="cross" aria-pressed="false">発送控え</button><button data-tab="card" aria-pressed="false">絵はがき</button><button data-tab="archive" aria-pressed="false">台帳</button>
+</nav>
+<section class="game-panel" data-screen="route">
+  <div class="message"><img src="../mio-avatar.webp" alt=""><div><strong>澪 · 弥生祭の受付</strong><p>去年の片付けで預かった封筒です。巡回票が六枚、絵はがきが一枚。絵はがきだけ、宛名が抜けています。</p></div></div>
+  <p><a href="records.html">一枚ずつ別ページで読む</a></p>
+  <div id="route-list"></div>
+  <button data-tab="cross">クロスワードを開く</button>
+</section>
+<section class="game-panel" data-screen="cross" hidden>
+  <h2>発送控え</h2>
+  <p>小謎の答えを、番号のマスからひらがなで入れます。小さい「ょ」も一マス。紙で解いている場合は、下の確認だけ使えます。</p>
+  <div id="grid"></div><p>タテ 1・5 ／ ヨコ 2・3・4・6</p>
+  <button id="check-grid" class="secondary">記入内容を確認</button><p id="grid-feedback" role="status"></p>
+  <form id="submit-stage"><label id="stage-label" for="phrase">配達の合図</label><p id="stage-instruction">はがきの宛名面を見て、①から順に読んでください。</p>
+    <div class="entry"><input id="phrase" required placeholder="合図を入力" autocomplete="off"><button>受付に届ける</button></div>
+  </form>
+  <p id="stage-feedback" role="status"></p>
+  <section id="delivered" class="chapter-end" hidden>
+    <p class="eyebrow">設営簿　展示物の搬入を確認</p><h2>配達完了</h2>
+    <p>届け先に記載された展示区画へ、絵はがきの控えが置かれました。</p>
+    <details id="notice"><summary>開いている店先の札を読む</summary>
+      <div class="sheet"><p class="kicker">店先に掛かっていた札</p><dl><div><dt>展示区画</dt><dd>開店済</dd></div><div><dt>配達</dt><dd>済</dd></div><div><dt>受取</dt><dd>＿＿＿＿　<span class="stamp">記入なし</span></dd></div><div><dt>照会番号</dt><dd>K-03</dd></div></dl></div>
+      <div class="message"><img src="../mio-avatar.webp" alt=""><div><strong>受付　澪</strong><p>札を出した人に聞いたら、「置いてくれた人と、受け取る人は別に数えて」と。K-03の控え、台帳に残ってませんか。</p></div></div>
+    </details>
+  </section>
+  <section id="ending" class="chapter-end" hidden>
+    <p class="eyebrow">受付控　受取欄に記入済み</p><h2>受取記録</h2>
+    <div class="sheet"><p class="kicker">原本の裏から　／　別々の筆跡</p>
+    <p>「駅まで迎えに出たら、店の開いてるところを見られませんでした。来年の人、戸口から見えたものを描き足してくれませんか」</p><p class="signed">第1回　西口の係</p>
+    <hr>
+    <p>「店先は描きました。私は一日店番で、駅の方は見ていません。二枚とも見られるのは、たぶん次に来るお客さんです」</p><p class="signed">第2回　店先の係</p></div>
+    <div class="message"><img src="../mio-avatar.webp" alt=""><div><strong>受付　澪</strong><p>広場まで来た人に、駅の様子を聞いてた理由がやっと分かりました。二人の絵をつなぐ道は、あなたが歩いてきた道なんですね。この一枚は、どうぞお持ち帰りください。</p></div></div>
+    <label for="guest">持ち帰るはがきに添える名前（任意）</label>
+    <div class="entry"><input id="guest" maxlength="30" autocomplete="off"><button type="button" id="sign">書き添える</button></div>
+    <p id="guest-note" role="status"></p>
+  </section>
+</section>
+<section class="game-panel" data-screen="card" hidden>
+  <h2>受付でもらった絵はがき</h2>
+  <div id="postcard-front" class="postcard"><img src="key-visual.webp" alt="時計塔と赤い庇を描いた絵はがき"><p>宛名　＿＿＿＿＿＿＿＿＿＿ 様<br>届いたら、受け取ったところまで教えてください。</p></div>
+  <div id="postcard-address" class="postcard address" hidden><p>発送控えに角印を合わせる。①から順に。<br>表書きの①〜③は、差出人が確認するマス。</p><div id="address-grid"></div></div>
+  <div id="postcard-receipt" class="postcard address" hidden><p>受取控え　／　四つの丸の中を小さい番号から読む</p><div id="receipt-grid"></div></div>
+  <div class="actions"><button type="button" id="card-side" class="secondary">宛名面へ返す</button><button type="button" id="card-overlay" class="secondary" hidden>受取控えを盤面に重ねる</button></div>
+</section>
+<section class="game-panel" data-screen="archive" hidden>
+  <h2>記録を検索</h2><p>受付や店先の札に記載された照会番号で、台帳を検索できます。</p>
+  <form action="lookup.html"><label for="archive-code">件名・資料番号</label><div class="entry"><input id="archive-code" name="q" placeholder="件名・資料番号" autocomplete="off" required><button>検索</button></div></form>
+</section>
+<footer class="play-foot"><a href="kit.html">紙のキット</a><button id="reset" class="secondary">最初から遊ぶ</button></footer>
+</article>
+</main>
+<footer class="wrap foot"><span>北坂戸 店先資料室</span><a href="about.html">作品情報・フィクションについて</a></footer>
+</body>
+</html>

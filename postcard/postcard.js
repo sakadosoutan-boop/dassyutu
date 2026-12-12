@@ -48,11 +48,20 @@ stations.forEach(({answer,row,col,vertical}, index) => {
   });
 });
 const $ = selector => document.querySelector(selector);
-const key = "yayoi-postcard-archive-v2";
+const stats = window.PlayStats;
+const requestMode = new URLSearchParams(location.search).get("mode");
+let mode = requestMode === "venue" ? "venue" : "home";
+try {
+  const savedMode = localStorage.getItem("yayoi-postcard-mode");
+  if(!requestMode && savedMode==="venue") mode="venue";
+  if(requestMode==="venue" || requestMode==="home") localStorage.setItem("yayoi-postcard-mode",mode);
+} catch { /* use the mode on the current link */ }
+const venue = mode==="venue";
+const key = venue ? "yayoi-postcard-venue-v1" : "yayoi-postcard-archive-v2";
 function persist() {
   try { localStorage.setItem(key,JSON.stringify(state)); } catch { /* trial remains usable */ }
 }
-function createState() { return {entries:{},stage:0,receipt:false,guest:""}; }
+function createState() { return {entries:{},stage:0,receipt:false,guest:"",checkpoint:false}; }
 let state = createState();
 try {
   const old = JSON.parse(localStorage.getItem(key));
@@ -105,11 +114,19 @@ function stationContent(s, index, printMode) {
   if(!printMode) {
     const hint = create("details");
     hint.append(create("summary","ヒント"),create("p",s.hint));
+    trackHint(hint,index);
     content.append(hint);
   }
   if(printMode==="kit") content.append(create("p", `答え（${s.answer.length}文字）　${"□".repeat(s.answer.length)}`));
   wrapper.append(content);
   return wrapper;
+}
+function trackHint(details,index) {
+  details.addEventListener("toggle",() => {
+    if(!details.open || state.stage===2 || !stats) return;
+    stats.hint(state,"station-"+index);
+    persist();
+  });
 }
 const route = $("#route-list");
 const printed = $("#paper-stations");
@@ -123,6 +140,10 @@ if($("#paper-grid")) $("#paper-grid").append(makeGrid("paper"));
 if($("#paper-address")) $("#paper-address").append(makeGrid("stencil"));
 if($("#paper-receipt")) $("#paper-receipt").append(makeGrid("receipt-paper"));
 const survey = $("#survey-document");
+if((survey || $("#play")) && state.stage<2 && !state.stats && !state.stage && !Object.keys(state.entries).length && stats) {
+  stats.start(state);
+  persist();
+}
 if(survey) {
   const index = Number(new URLSearchParams(location.search).get("n")) - 1;
   const station = stations[index];
@@ -138,6 +159,7 @@ if(survey) {
     survey.append(sheet);
     const hint = create("details");
     hint.append(create("summary","補足のメモ"),create("p",station.hint));
+    trackHint(hint,index);
     survey.append(hint);
     [index-1,index+1].filter(i => stations[i]).forEach(i => {
       const link=create("a",`${String(i+1).padStart(2,"0")}　${stations[i].title}`);
@@ -172,7 +194,25 @@ if(play) {
     $("#card-side").textContent=side==="front" ? "宛名面へ返す" : "絵の面へ返す";
     $("#card-overlay").hidden=!state.receipt || side==="receipt";
   }
+  const checkpoint=$("#venue-checkpoint");
+  async function acceptCheckpoint(value) {
+    const normalized=value.normalize("NFKC").toUpperCase().replace(/[\s-]/g,"");
+    if(!/^[A-Z0-9]{10}$/.test(normalized)) return false;
+    const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(normalized));
+    const fingerprint=Array.from(new Uint8Array(bytes),byte=>byte.toString(16).padStart(2,"0")).join("");
+    if(fingerprint!=="9e874465232c72bfa127a1d749b5ff43b8942795f3946063254853100d0ded71") return false;
+    const latest=JSON.parse(localStorage.getItem(key));
+    state={...state,...latest,checkpoint:true};
+    persist();
+    updateProgress();
+    return true;
+  }
   function updateProgress() {
+    checkpoint.hidden=!venue;
+    $("#checkpoint-form").hidden=state.checkpoint;
+    $("#checkpoint-status").textContent=state.checkpoint ? "店先の通過印を確認しました。" : "展示区画の店先で、掲示のQRを読むか、掲示された文字を入力してください。";
+    $("#venue-status").textContent=venue ? "会場モード" : "卓上モード";
+    if(state.stage===2 && stats) $("#result-stats").replaceChildren(stats.render(state));
     $("#delivered").hidden=state.stage<1;
     $("#ending").hidden=state.stage<2;
     $("#submit-stage").hidden=state.stage===2 || (state.stage===1 && !state.receipt);
@@ -182,7 +222,33 @@ if(play) {
     $("#guest-note").textContent=state.guest ? `${state.guest}さんへ。北坂戸でお待ちしています。` : "";
   }
   $("#grid").append(makeGrid("play"));
-  $("#check-grid").onclick=() => { $("#grid-feedback").textContent=correctEntries() ? "全部埋まりました。絵はがきの出番です。" : "空欄か、違う文字があります。小さい「ょ」も一マスです。"; };
+  $("#check-grid").onclick=() => {
+    if(state.stage<2 && stats && [...cells.keys()].every(i=>state.entries[i]?.trim()) && !correctEntries()) {
+      stats.wrong(state);
+      persist();
+    }
+    $("#grid-feedback").textContent=correctEntries() ? "全部埋まりました。絵はがきの出番です。" : "空欄か、違う文字があります。小さい「ょ」も一マスです。";
+  };
+  async function verifyCheckpoint(value) {
+    try {
+      if(!await acceptCheckpoint(value)) $("#checkpoint-status").textContent="通過印を確認できません。掲示と入力を見比べてください。";
+    } catch {
+      $("#checkpoint-status").textContent="通過印を確認できません。公開ページをブラウザーで開き直してください。";
+    }
+  }
+  $("#checkpoint-form").onsubmit=event=>{
+    event.preventDefault();
+    verifyCheckpoint($("#checkpoint-code").value);
+  };
+  window.addEventListener("storage",event=>{
+    if(!venue || event.key!==key || state.checkpoint || !event.newValue) return;
+    try {
+      if(JSON.parse(event.newValue).checkpoint){
+        state.checkpoint=true;
+        updateProgress();
+      }
+    } catch { /* a later valid read can still apply */ }
+  });
 
   document.querySelectorAll("[data-tab]").forEach(button => button.onclick=() => showTab(button.dataset.tab));
   $("#card-side").onclick=() => { side=side==="front" ? "address" : "front";updateCard(); };
@@ -190,13 +256,22 @@ if(play) {
   $("#submit-stage").onsubmit=event => {
     event.preventDefault();
     const phase=state.stage;
+    if(venue && !state.checkpoint){
+      $("#stage-feedback").textContent="発送には店先の通過印が必要です。";
+      checkpoint.scrollIntoView({block:"center"});
+      $("#checkpoint-code").focus({preventScroll:true});
+      return;
+    }
     const marks=phase===0 ? sender : recipient;
     const expected=marks.map(([r,c])=>cells.get(r*size+c)).join("");
     if(state.stage===2 || normalize($("#phrase").value)!==expected) {
+      if(state.stage<2 && stats){stats.wrong(state);persist();}
       $("#stage-feedback").textContent="その合図では届きません。窓の位置と番号の順を確かめてください。";
       return;
     }
-    state.stage=phase+1;persist();updateProgress();
+    state.stage=phase+1;
+    if(phase && stats) stats.finish(state);
+    persist();updateProgress();
     $("#phrase").value="";$("#stage-feedback").textContent="";
     (phase ? $("#ending") : $("#delivered")).scrollIntoView({block:"start"});
   };
@@ -211,7 +286,11 @@ if(play) {
   };
   updateProgress();
   const initialTab = location.hash.slice(1);
-  if(initialTab==="reverse" && state.receipt){
+  if(venue && initialTab.startsWith("code=")){
+    const token=new URLSearchParams(initialTab).get("code");
+    showTab("cross");
+    if(token) verifyCheckpoint(token);
+  } else if(initialTab==="reverse" && state.receipt){
     side="receipt";
     showTab("card");
   } else if(["route","cross","card","archive"].includes(initialTab)){

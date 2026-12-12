@@ -21,3 +21,5 @@ QRとNDEF対応のNFCタグで同じ手がかりを開けます。設置場所�
 [周遊謎解きの試遊版](https://sakadosoutan-boop.github.io/dassyutu/postcard/) ／ [印刷用ポスター](https://sakadosoutan-boop.github.io/dassyutu/postcard/poster.html) ／ [プレイヤー用キット](https://sakadosoutan-boop.github.io/dassyutu/postcard/kit.html)
 
 卓上版の掲示は演出用の仮データです。現地版の掲示と立ち位置は下見後に確定します。
+
+絵はがき編の会場モードでは、最初の発送前に店先の掲示を読み取ります。卓上モードは自宅から試遊できます。二つの進行は別々に保存されます。会場の掲示は運営用ファイルから印刷してください。

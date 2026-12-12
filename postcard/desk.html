@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#143b3d">
 <title>宛名のない商店街｜第3回弥生祭 謎解き</title>
-<link rel="stylesheet" href="postcard.css?v=1"><link rel="stylesheet" href="archive.css?v=2">
-<script src="postcard.js?v=arg2" defer></script>
+<link rel="stylesheet" href="postcard.css?v=1"><link rel="stylesheet" href="archive.css?v=muse2"><link rel="stylesheet" href="../play-stats.css">
+<script src="../play-stats.js" defer></script><script src="postcard.js?v=muse2" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap masthead"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span><b>北坂戸 店先資料室</b><small>店先展示　参加者用の記録</small></span></a><form class="search" action="lookup.html"><label for="global-query">記録を検索</label><input id="global-query" name="q" type="search" required placeholder="件名・資料番号"><button>検索</button></form></div></header>
 <nav class="primary"><div class="wrap"><a href="./">トップ</a><a href="records.html">公開資料</a><a href="access.html">会場周辺</a></div></nav>
 <main>
 <article id="play" class="desk">
+<p class="play-mode"><strong id="venue-status">卓上モード</strong> · <a href="desk.html?mode=venue#cross">会場で遊ぶ</a> · <a href="desk.html?mode=home#cross">自宅で試遊</a></p>
 <nav class="game-nav" aria-label="ゲーム画面">
 <button data-tab="route" aria-pressed="true">巡回票</button><button data-tab="cross" aria-pressed="false">発送控え</button><button data-tab="card" aria-pressed="false">絵はがき</button><button data-tab="archive" aria-pressed="false">台帳</button>
 </nav>
@@ -27,6 +28,10 @@
   <p>小謎の答えを、番号のマスからひらがなで入れます。小さい「ょ」も一マス。紙で解いている場合は、下の確認だけ使えます。</p>
   <div id="grid"></div><p>タテ 1・5 ／ ヨコ 2・3・4・6</p>
   <button id="check-grid" class="secondary">記入内容を確認</button><p id="grid-feedback" role="status"></p>
+  <section class="sheet" id="venue-checkpoint" hidden>
+    <h3>店先通過印</h3><p id="checkpoint-status" role="status"></p>
+    <form id="checkpoint-form"><label for="checkpoint-code">掲示の文字</label><div class="entry"><input id="checkpoint-code" required autocomplete="off" maxlength="20" autocapitalize="characters"><button>通過印を確認</button></div></form>
+  </section>
   <form id="submit-stage"><label id="stage-label" for="phrase">配達の合図</label><p id="stage-instruction">はがきの宛名面を見て、①から順に読んでください。</p>
     <div class="entry"><input id="phrase" required placeholder="合図を入力" autocomplete="off"><button>受付に届ける</button></div>
   </form>
@@ -48,12 +53,12 @@
     <div class="message"><img src="../mio-avatar.webp" alt=""><div><strong>受付　澪</strong><p>広場まで来た人に、駅の様子を聞いてた理由がやっと分かりました。二人の絵をつなぐ道は、あなたが歩いてきた道なんですね。この一枚は、どうぞお持ち帰りください。</p></div></div>
     <label for="guest">持ち帰るはがきに添える名前（任意）</label>
     <div class="entry"><input id="guest" maxlength="30" autocomplete="off"><button type="button" id="sign">書き添える</button></div>
-    <p id="guest-note" role="status"></p>
+    <p id="guest-note" role="status"></p><div id="result-stats"></div>
   </section>
 </section>
 <section class="game-panel" data-screen="card" hidden>
   <h2>受付でもらった絵はがき</h2>
-  <div id="postcard-front" class="postcard"><img src="key-visual.webp" alt="時計塔と赤い庇を描いた絵はがき"><p>宛名　＿＿＿＿＿＿＿＿＿＿ 様<br>届いたら、受け取ったところまで教えてください。</p></div>
+  <div id="postcard-front" class="postcard"><img src="key-visual-480.webp" width="480" height="320" decoding="async" alt="時計塔と赤い庇を描いた絵はがき"><p>宛名　＿＿＿＿＿＿＿＿＿＿ 様<br>届いたら、受け取ったところまで教えてください。</p></div>
   <div id="postcard-address" class="postcard address" hidden><p>発送控えに角印を合わせる。①から順に。<br>表書きの①〜③は、差出人が確認するマス。</p><div id="address-grid"></div></div>
   <div id="postcard-receipt" class="postcard address" hidden><p>受取控え　／　四つの丸の中を小さい番号から読む</p><div id="receipt-grid"></div></div>
   <div class="actions"><button type="button" id="card-side" class="secondary">宛名面へ返す</button><button type="button" id="card-overlay" class="secondary" hidden>受取控えを盤面に重ねる</button></div>

@@ -23,3 +23,5 @@ dialog{width:min(615px,94vw);max-height:90dvh;overflow:auto;border:1px solid #9a
 .arrival-copy h1{font-size:clamp(46px,5.3vw,76px);line-height:1.13;margin:.24em 0 .36em}.arrival-copy h1 span{display:inline-block}.arrival-prose+.arrival-prose{margin-top:.6em}
 @media(max-width:700px){.arrival-copy h1{font-size:clamp(31px,9.3vw,55px)}}
 .production-notes{max-width:44em;margin:0 auto;padding:2.5rem 1.4rem 4rem;line-height:1.9}.production-notes h1{margin:.8em 0}.production-notes h2{font-family:var(--serif);font-size:1.3rem;margin:1.5em 0 .25em}.production-notes p{margin:.5em 0}.production-notes a{color:#23594a;text-underline-offset:.2em}
+
+.arrival .prop-photo{background:#77776a url("deck-preview.webp") center/cover no-repeat}.folio .audio-card p{margin:.6em 0 .15em}.folio .audio-card audio{width:100%;max-width:24rem;display:block}

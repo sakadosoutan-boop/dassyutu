@@ -2,8 +2,9 @@
 
 // Render clue text as fixed artwork while keeping a selectable transcript.
 window.ArchiveArt = (() => {
-  const base=new URL("illustrated/",document.currentScript.src);
-  const path=id=>new URL(id+".webp",base).href;
+  const base = document.currentScript.src;
+  const printedGrids = new Set(["grid-print","address-print","receipt-print"]);
+  const path = id => new URL((printedGrids.has(id) ? "illustrated/" : "handwritten/") + id + ".webp",base).href;
   function image(id,options={}) {
     const img=document.createElement("img");
     img.className=options.className || "document-image";
@@ -32,7 +33,7 @@ window.ArchiveArt = (() => {
     picture.addEventListener("error",()=>{figure.hidden=true;details.open=true;});
     figure.append(link);
     container.classList.add("has-facsimile");
-    container.append(figure,details);
+    container.append(details,figure);
     return container;
   }
   function mountTagged(scope=document) {

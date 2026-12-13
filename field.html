@@ -1,18 +1,18 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#dedccb">
 <title>挟み紙｜北坂戸、開場前。</title><link rel="stylesheet" href="field.css">
-<body><main><nav><a href="handset.html?app=catalog">← 端末の目録</a><span>資料目録の別冊</span></nav>
+<link rel="stylesheet" href="archive-art.css"><script src="archive-art.js" defer></script><body><main><nav><a href="handset.html?app=catalog">← 端末の目録</a><span>資料目録の別冊</span></nav>
 <header><span class="issue">放送係のノートから</span><h1>挟み紙</h1><p>先輩たちのノートに、放送で使うはずだった地元クイズが挟んである。裏には、もっと小さな字で何か書いてある。</p></header>
 <blockquote>「放送の合間に、待っている人に出すつもりだったんだって。私、駅の誕生日って考えたこともなかった。二問とも分かる？」<cite>澪</cite></blockquote>
 <p class="notice" id="miss" hidden>その表題では見つかりません。目録の欄外にある表題は「挟み紙」です。<a href="handset.html?app=catalog">目録でもう一度検索する</a></p>
 <section id="lookup"><div class="section-top"><span>先輩の地元クイズ</span><small>公開資料</small></div>
-<ol class="sources"><li><a href="https://www.city.sakado.lg.jp/soshiki/2/563.html" target="_blank" rel="noopener noreferrer">坂戸市「市の木、市の花」 ↗</a><p>ページ見出し「市の木、市の花」の下にある「市の花」で始まる小見出しを確認してください。</p></li>
+<div data-facsimile="bonus" data-title="挟み紙のクイズ"><p>市の花と北坂戸駅の開設月日を調べる。</p></div><ol class="sources"><li><a href="https://www.city.sakado.lg.jp/soshiki/2/563.html" target="_blank" rel="noopener noreferrer">坂戸市「市の木、市の花」 ↗</a><p>ページ見出し「市の木、市の花」の下にある「市の花」で始まる小見出しを確認してください。</p></li>
 <li><a href="https://www.tobu.co.jp/railway/guide/station/info/7406.html" target="_blank" rel="noopener noreferrer">東武鉄道「北坂戸駅」 ↗</a><p>「北坂戸駅のプロフィール」の「開設年月日」欄で、月と日を確認してください。</p></li></ol>
 
 <form id="match"><div class="fields"><label>市の花<input name="flower" placeholder="花の名前" required maxlength="30" autocomplete="off"></label>
 <label>駅の開設月日<input name="date" placeholder="月日を4桁で" required maxlength="20" autocomplete="off"></label></div>
 <button type="submit">調べた内容を送る</button></form><p id="verdict" role="status"></p></section>
 <section id="reverse" hidden><div class="section-top"><span>用紙の端にあるメモ</span><small>確認済み</small></div><h2>二枚目にも文字を写すには</h2>
-<p>紙の端に「控えにも写るよう、同じところに三度」と書いてある。その下に、薄い丸印が見える。</p>
+<div data-facsimile="stamp" data-title="挟み紙の余白"><p>紙の端に「控えにも写るよう、同じところに三度」と書いてある。その下に、薄い丸印が見える。</p></div>
 <button class="seal" id="stamp" aria-label="丸い判を一回押す">控</button><p role="status" id="count">押印 0 / 3</p>
 <details><summary>まとめて押す</summary><p>ボタンを押すと、控えの用紙を読めます。</p><button id="flat">三回分を押す</button></details>
 <p><a id="backlink" href="field-back.html" hidden>控えの用紙を読む →</a></p></section>

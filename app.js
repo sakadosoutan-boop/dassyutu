@@ -1,9 +1,17 @@
 (() => {
   "use strict";
   const stats = window.PlayStats;
+  const art = window.ArchiveArt;
   const { title, opening, ending, records, cases } = window.ARCHIVE;
   const $ = s => document.querySelector(s);
   const app = $("#app"), dialog = $("#modal"), body = $("#modal-body");
+  const mobileViewport = window.visualViewport;
+  function fitViewport(){
+    if(!mobileViewport) return;
+    document.body.style.setProperty("--handset-height",Math.round(mobileViewport.height)+"px");
+  }
+  mobileViewport?.addEventListener("resize",fitViewport);
+  fitViewport();
   const storageKey = "kitasakado-yayoi3-invitation-v1";
   const fresh = () => ({started:false, solved:0, ended:false, pins:{}, asks:{}, hints:{}, drafts:{}});
   let state = fresh(), storageWarning = false;
@@ -21,7 +29,7 @@
   let chapter=Math.min(state.solved,3),after=null;
   function page(section,name){
     score.pause();setTimeout(syncSound,0);
-    app.replaceChildren();document.title=name+"｜"+title;document.body.dataset.screen=section;
+    app.replaceChildren();app.scrollTop=0;document.title=name+"｜"+title;document.body.dataset.screen=section;
     document.querySelectorAll("[data-section]").forEach(b=>{if(b.dataset.section===section)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
     window.scrollTo(0,0);
   }
@@ -47,7 +55,7 @@
   dialog.addEventListener("close",syncSound);
   function movie(kind,done){
     const op=kind==="op";modal(op?"開場前　澪からの動画":"開場の放送　音の道案内",done);
-    const video=el("video");video.src=kind+".mp4?visitor3";video.poster=kind+"-poster.jpg?visitor3";video.controls=true;video.playsInline=true;
+    const video=el("video");video.src=kind+"-illustrated.mp4";video.poster=kind+"-illustrated.jpg";video.controls=true;video.playsInline=true;video.preload="metadata";
     const transcript=el("details","transcript");transcript.append(el("summary","","動画の内容を文字で読む"));
     (op?opening:ending).forEach(t=>transcript.append(el("p","",t)));video.onerror=()=>{transcript.open=true;};
     body.append(video,transcript,button(done?(op?"封筒の中を見る":"招待状に返事を書く"):"閉じる","primary",close));
@@ -92,21 +100,25 @@
     if(state.started)launcher.append(button("澪の最初の動画を見る","launcher-replay",()=>movie("op")));
     if(storageWarning)launcher.append(el("p","warning","このブラウザーでは、次に開いたときに続きから遊べない場合があります。"));
     app.append(launcher);deviceClock();
-  }  function avatar(){const img=el("img","avatar");img.src="mio-avatar.webp?handset2";img.alt="";return img;}
+  }  function avatar(){const img=el("img","avatar");img.src="illustrated/mio-icon.webp";img.alt="";return img;}
   function msg(t,mine=false){const row=el("div","line "+(mine?"mine":"mio"));if(!mine)row.append(avatar());const text=el("p","bubble",t);text.setAttribute("aria-label",(mine?"あなた":"澪")+"　"+t);row.append(text);if(mine)row.append(el("small","read-receipt","既読"));return row;}
   function audio(i){const a=el("audio");a.controls=true;a.preload="none";a.src="tape-"+["a","b","c","fragment-b"][i]+".mp3?deposit17";a.setAttribute("aria-label",["断片A","断片C","つなぎ合わせた録音・40秒","断片B"][i]);return a;}
   function heading(label,name){const h=el("header","heading");h.append(el("p","crumb",label),el("h1","",name));return h;}
-  function attachment(item){
+  function attachment(item,index){
     switchSound();
     modal(item.file);const sheet=el("article","folio");sheet.append(el("small","","放送係の共有ファイル"),el("h3","",item.file));
     for(const [label,value] of item.rows){const row=el("div","folio-row");row.append(el("b","",label),el("p","",value));sheet.append(row);}
+    art.mount(sheet,"clip-"+(index+1),item.file,{eager:true});
     if(item.listen) {
       const tracks=el("section","audio-card");
+      body.append(button("A・B・Cの試聴へ","quiet-button jump-audio",()=>tracks.scrollIntoView({block:"nearest"})));
       tracks.append(el("h4","","編集前の試聴"));
       for(const [label,index] of [["断片A",0],["断片B",3],["断片C",1]]) tracks.append(el("p","",label),audio(index));
       sheet.append(tracks);
     }
-    body.append(sheet,el("p","prompt",item.prompt),button("トークへ戻る","quiet-button",close),button("目録で資料を探す","primary",()=>{after=()=>catalog();close();}));
+    const controls=el("footer","record-controls");
+    controls.append(button("トークへ戻る","quiet-button",close),button("目録で資料を探す","primary",()=>{after=()=>catalog();close();}));
+    body.append(sheet,el("p","prompt",item.prompt),controls);
   }
   const extraRecord=["J1","受付の椅子","控え椅子 受付の椅子","先輩が放送ノートに挟んだ付箋","「去年は私、ずっと受付だった。駅前がどんな感じだったのか、帰ってからみんなに聞いた。今度の放送は、持ち場を離れられない人にも聴いてほしい」。端に、小さく椅子の絵がある。"];
   function catalog(query=""){
@@ -119,29 +131,59 @@
       const hits=records.filter(r=>ts.every(t=>norm(r.slice(0,4).join(" ")).includes(t)));
       if(["控え椅子","受付の椅子"].includes(norm(field.value.trim())) || (state.seat && !field.value.trim()))hits.push(extraRecord);
       results.append(el("p","count",hits.length+"件"));
-      hits.forEach(r=>{const b=button("","result",()=>record(r));b.append(el("small","",r[0]),el("strong","",r[1]),el("span","",r[3]));results.append(b);});
+      hits.forEach(r=>{const b=button("","result",()=>record(r));b.append(art.image(r[0].toLowerCase(),{className:"catalog-thumb"}),el("small","",r[0]),el("strong","",r[1]),el("span","",r[3]));results.append(b);});
       if(!hits.length)results.append(el("p","","見つかりませんでした。短い言葉で検索してみてください。検索欄を空にすると全件表示に戻ります。"));
     }f.onsubmit=e=>{e.preventDefault();if(window.FieldLinks?.onQuery(field.value.trim())===true)return;filter();};filter();const margin=el("details","margin-slip");margin.append(el("summary","","欄外の追記"),el("p","","一覧に載っていない紙を探すときは、検索欄に「裏棚:」と書いてから紙の名前を続けること。放送ノートに挟んだ紙の名前は「挟み紙」。"));app.append(margin);
   }
   function record(r){
     if(r[0]==="J1"){state.seat=true;save();}
     modal(r[1]);const paper=el("article","folio");paper.append(el("small","","別冊　資料 "+r[0]),el("h3","",r[1]),el("p","crumb",r[3]),el("p","",r[4]));body.append(paper);
-    const permalink=el("a","text-btn","この資料のページを開く");permalink.href="?record="+encodeURIComponent(r[0]);body.append(permalink);
-    if(state.started && chapter>=state.solved && r[0]!=="J1")body.append(button("この資料を返信に添える","primary",()=>{const old=pinned(chapter);
+    art.mount(paper,r[0].toLowerCase(),r[1],{eager:true});
+    const controls=el("footer","record-controls");
+    const permalink=el("a","text-btn","この資料のページを開く");permalink.href="?record="+encodeURIComponent(r[0]);controls.append(permalink);
+    if(state.started && chapter>=state.solved && r[0]!=="J1")controls.append(button("この資料を返信に添える","primary",()=>{const old=pinned(chapter);
       state.pins[chapter]=cases[chapter].extraCite?[...old.filter(id=>id!==r[0]),r[0]].slice(-2):[r[0]];
       save();after=chat;close();}));
-    body.append(button("目録へ戻る","quiet-button",close));
+    controls.append(button("目録へ戻る","quiet-button",close));body.append(controls);
+  }
+  function evidenceTray(index){
+    const tray=el("div","evidence-tray");
+    const selected=pinned(index);
+    if(!selected.length) return tray;
+    tray.append(el("small","evidence-label","この返信に添付"));
+    for(const id of selected){
+      const item=records.find(r=>r[0]===id);
+      if(!item)continue;
+      const chip=el("div","evidence-chip");
+      const read=button(item[1],"evidence-open",()=>record(item));
+      const remove=button("×","evidence-remove",()=>{
+        state.pins[index]=pinned(index).filter(p=>p!==id);
+        save();chat();
+        $(".composer-actions .pill").focus({preventScroll:true});
+      });
+      remove.setAttribute("aria-label",item[1]+"を添付から外す");
+      chip.append(read,remove);tray.append(chip);
+    }
+    return tray;
   }
   function pinned(i){const v=state.pins[i];return Array.isArray(v)?v:v?[v]:[];}
   function chat(){
     if(!state.started)return start();
     page("mail",cases[chapter].title);const c=cases[chapter],done=chapter<state.solved;
     const work=el("div","chat-layout"),nav=el("aside","thread-nav");nav.append(el("p","side-label","音の招待状"));
-    for(let i=0;i<=Math.min(state.solved,3);i++)nav.append(button((i+1)+"　"+cases[i].title,"thread-link",()=>{chapter=i;chat();}));
+    for(let i=0;i<=Math.min(state.solved,3);i++) {
+      const thread=button((i+1)+"　"+cases[i].title,"thread-link",()=>{chapter=i;chat();});
+      if(i===chapter)thread.setAttribute("aria-current","page");
+      nav.append(thread);
+    }
     nav.append(button("これまでの調査を見る","shelf-link",journal));work.append(nav);
     const room=el("section","room"),hdr=el("header","chat-head"),who=el("div");who.append(el("h1","","澪"),el("p","","弥生祭の放送係"));hdr.append(button("‹","chat-back",home),avatar(),who,button("調査メモ","mini-link",journal));hdr.firstChild.setAttribute("aria-label","端末ホームに戻る");room.append(hdr);
     const stream=el("div","stream");stream.append(el("p","date-divider","調査 "+(chapter+1)+" / 4　"+c.title),msg(c.letter));
-    const att=button("","attachment",()=>attachment(c));att.append(el("span","paper-sign","写"),el("span","attach-desc",c.file+"　↗"));stream.append(att);
+    const att=button("","attachment",()=>attachment(c,chapter));
+    const attachmentTitle=el("span","attach-desc");
+    attachmentTitle.append(el("small","attachment-type",c.listen?"画像・音声":"画像資料"),el("strong","",c.file));
+    att.append(art.image("clip-"+(chapter+1),{className:"attachment-thumb"}),attachmentTitle,el("span","attachment-arrow","›"));
+    stream.append(att);
     if(state.asks[chapter])stream.append(msg(c.follow[0],true),msg(c.follow[1]));
     if(done){
       stream.append(msg(c.answers[0]+"　〔"+state.pins[chapter]+"〕",true),msg(c.success));
@@ -149,14 +191,14 @@
       stream.append(button(chapter<3?"澪の次のメッセージへ":"招待状の音を聴く","primary next-msg",()=>{if(chapter<3){chapter++;chat();}else movie("ed",()=>{state.ended=true;stats.finish(state);save();receipt();});}));
     }
     room.append(stream);const actions=el("div","composer");if(!done){
-      const links=el("div","composer-actions");links.append(button(state.pins[chapter]?"添付資料　"+pinned(chapter).join("・"):"目録で資料を選ぶ","pill",()=>catalog()),button("ヒント","pill",()=>hints(c)));
-      if(!state.asks[chapter])links.append(button("澪に質問","pill",()=>{modal("澪に質問");body.append(button(c.follow[0],"question-btn",()=>{state.asks[chapter]=true;save();after=chat;close();}));}));actions.append(links);
-      const f=el("form","reply-form"),label=el("label","prompt",c.prompt+(c.extraCite?"　返信には資料を2件添えてください。":""));label.htmlFor="answer";const input=el(c.choices?"select":"input");input.id="answer";input.required=true;
+      const links=el("div","composer-actions");links.append(button(pinned(chapter).length?"資料を追加":"＋ 資料を添える","pill",()=>catalog()),button("ヒント","pill",()=>hints(c)));
+      if(!state.asks[chapter])links.append(button("澪に質問","pill",()=>{modal("澪に質問");body.append(button(c.follow[0],"question-btn",()=>{state.asks[chapter]=true;save();after=chat;close();}));}));actions.append(evidenceTray(chapter),links);
+      const f=el("form","reply-form"),label=el("label","prompt",c.prompt+(c.extraCite?"　資料は2件。":""));label.htmlFor="answer";const input=el(c.choices?"select":"input");input.id="answer";input.required=true;
       if(c.choices){
         const placeholder=el("option","","紹介文を選ぶ");placeholder.value="";input.append(placeholder);
         for(const [code,text] of c.choices){const opt=el("option","",code+"　"+text);opt.value=code;input.append(opt);}
         input.style.cssText="min-width:0;width:100%;font:inherit;padding:.55em;border-radius:.5em";
-      }else{input.placeholder="答えを入力";input.autocomplete="off";}
+      }else{input.placeholder="答えを入力";input.autocomplete="off";input.enterKeyHint="send";}
       input.value=state.drafts[chapter]||"";input.oninput=()=>{state.drafts[chapter]=input.value;save();};
       const row=el("div","answer-row"),submit=el("button","primary","返信");submit.setAttribute("aria-label","答えと資料を澪に送る");row.append(input,submit);const status=el("p","feedback");status.setAttribute("role","status");f.append(label,row,status);
       f.onsubmit=e=>{e.preventDefault();
@@ -171,7 +213,7 @@
         switchSound();state.solved=chapter+1;save();chat();$(".next-msg").focus();};
       actions.append(f);
     }
-    room.append(actions);work.append(room);app.append(work);
+    room.append(actions);work.append(room);app.append(work);if(done)stream.scrollTop=stream.scrollHeight;
   }
   function hints(c){modal("調査のヒント");const n=state.hints[chapter]||0;c.hints.slice(0,n).forEach(t=>body.append(el("p","pencil",t)));if(n<3)body.append(button(n===2?"答えを見る":"ヒントを一つ読む","hint-btn",()=>{state.hints[chapter]=n+1;if(state.stats) stats.hint(state,chapter+"-"+n);save();hints(c);}));body.append(button("閉じる","quiet-button",close));}
   function journal(){page("log","調査メモ");app.append(heading("音の道案内","調査メモ"));

@@ -110,6 +110,7 @@ function stationContent(s, index, printMode) {
     const board = create("div","","clue-board");
     board.append(create("pre",s.board));
     content.append(board);
+    window.ArchiveArt.mount(board,"survey-"+(index+1),s.title,{eager:printMode==="signs"});
   }
   if(!printMode) {
     const hint = create("details");
@@ -117,7 +118,10 @@ function stationContent(s, index, printMode) {
     trackHint(hint,index);
     content.append(hint);
   }
-  if(printMode==="kit") content.append(create("p", `答え（${s.answer.length}文字）　${"□".repeat(s.answer.length)}`));
+  if(printMode==="kit"){
+    window.ArchiveArt.mount(content,"workbook-"+(index+1),s.title,{eager:true});
+    content.append(create("p", `答え（${s.answer.length}文字）　${"□".repeat(s.answer.length)}`));
+  }
   wrapper.append(content);
   return wrapper;
 }
@@ -136,9 +140,14 @@ if (route || printed || signs) stations.forEach((s,i) => {
   if(printed) printed.append(stationContent(s,i,"kit"));
   if(signs) signs.append(stationContent(s,i,"signs"));
 });
-if($("#paper-grid")) $("#paper-grid").append(makeGrid("paper"));
-if($("#paper-address")) $("#paper-address").append(makeGrid("stencil"));
-if($("#paper-receipt")) $("#paper-receipt").append(makeGrid("receipt-paper"));
+for(const [selector,id,label] of [
+  ["#paper-grid","grid-print","書き込み用クロスワード。タテは1と5、ヨコは2、3、4、6"],
+  ["#paper-address","address-print","宛名面の窓は、1が6行7列、2が8行8列、3が2行3列"],
+  ["#paper-receipt","receipt-print","控えの窓は、1が5行3列、2が2行3列、3が1行3列、4が3行2列"],
+]){
+  const printSlot=$(selector);
+  if(printSlot)printSlot.append(window.ArchiveArt.image(id,{className:"print-grid",alt:label,eager:true}));
+}
 const survey = $("#survey-document");
 if((survey || $("#play")) && state.stage<2 && !state.stats && !state.stage && !Object.keys(state.entries).length && stats) {
   stats.start(state);
@@ -156,6 +165,7 @@ if(survey) {
     survey.append(create("p",`観察地点　${station.place}`,"meta-line"));
     const sheet = create("div","","sheet");
     sheet.append(create("p",station.instruction),create("pre",station.board,"survey-board"));
+    window.ArchiveArt.mount(sheet,"survey-"+(index+1),station.title);
     survey.append(sheet);
     const hint = create("details");
     hint.append(create("summary","補足のメモ"),create("p",station.hint));

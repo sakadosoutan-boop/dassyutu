@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#143b3d">
 <title>宛名のない商店街｜第3回弥生祭 謎解き</title>
 <link rel="stylesheet" href="postcard.css?v=1"><link rel="stylesheet" href="archive.css?v=muse2"><link rel="stylesheet" href="../play-stats.css">
-<script src="../play-stats.js" defer></script><script src="postcard.js?v=muse2" defer></script>
+<script src="../play-stats.js" defer></script><link rel="stylesheet" href="../archive-art.css"><script src="../archive-art.js" defer></script><script src="postcard.js?v=illustrated1" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap masthead"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span><b>北坂戸 店先資料室</b><small>店先展示　参加者用の記録</small></span></a><form class="search" action="lookup.html"><label for="global-query">記録を検索</label><input id="global-query" name="q" type="search" required placeholder="件名・資料番号"><button>検索</button></form></div></header>
@@ -18,7 +18,7 @@
 <button data-tab="route" aria-pressed="true">巡回票</button><button data-tab="cross" aria-pressed="false">発送控え</button><button data-tab="card" aria-pressed="false">絵はがき</button><button data-tab="archive" aria-pressed="false">台帳</button>
 </nav>
 <section class="game-panel" data-screen="route">
-  <div class="message"><img src="../mio-avatar.webp" alt=""><div><strong>澪 · 弥生祭の受付</strong><p>去年の片付けで預かった封筒です。巡回票が六枚、絵はがきが一枚。絵はがきだけ、宛名が抜けています。</p></div></div>
+  <div class="message"><img src="../illustrated/mio-icon.webp" alt=""><div><strong>澪 · 弥生祭の受付</strong><p>去年の片付けで預かった封筒です。巡回票が六枚、絵はがきが一枚。絵はがきだけ、宛名が抜けています。</p></div></div>
   <p><a href="records.html">一枚ずつ別ページで読む</a></p>
   <div id="route-list"></div>
   <button data-tab="cross">クロスワードを開く</button>
@@ -40,17 +40,17 @@
     <p class="eyebrow">設営簿　展示物の搬入を確認</p><h2>配達完了</h2>
     <p>届け先に記載された展示区画へ、絵はがきの控えが置かれました。</p>
     <details id="notice"><summary>開いている店先の札を読む</summary>
-      <div class="sheet"><p class="kicker">店先に掛かっていた札</p><dl><div><dt>展示区画</dt><dd>開店済</dd></div><div><dt>配達</dt><dd>済</dd></div><div><dt>受取</dt><dd>＿＿＿＿　<span class="stamp">記入なし</span></dd></div><div><dt>照会番号</dt><dd>K-03</dd></div></dl></div>
-      <div class="message"><img src="../mio-avatar.webp" alt=""><div><strong>受付　澪</strong><p>札を出した人に聞いたら、「置いてくれた人と、受け取る人は別に数えて」と。K-03の控え、台帳に残ってませんか。</p></div></div>
+      <div class="sheet" data-facsimile="delivery" data-title="店先に掛かっていた札"><p class="kicker">店先に掛かっていた札</p><dl><div><dt>展示区画</dt><dd>開店済</dd></div><div><dt>配達</dt><dd>済</dd></div><div><dt>受取</dt><dd>＿＿＿＿　<span class="stamp">記入なし</span></dd></div><div><dt>照会番号</dt><dd>K-03</dd></div></dl></div>
+      <div class="message"><img src="../illustrated/mio-icon.webp" alt=""><div><strong>受付　澪</strong><p>札を出した人に聞いたら、「置いてくれた人と、受け取る人は別に数えて」と。K-03の控え、台帳に残ってませんか。</p></div></div>
     </details>
   </section>
   <section id="ending" class="chapter-end" hidden>
     <p class="eyebrow">受付控　受取欄に記入済み</p><h2>受取記録</h2>
-    <div class="sheet"><p class="kicker">原本の裏から　／　別々の筆跡</p>
+    <div class="sheet" data-facsimile="original" data-title="原本の裏に残る筆跡"><p class="kicker">原本の裏から　／　別々の筆跡</p>
     <p>「駅まで迎えに出たら、店の開いてるところを見られませんでした。来年の人、戸口から見えたものを描き足してくれませんか」</p><p class="signed">第1回　西口の係</p>
     <hr>
     <p>「店先は描きました。私は一日店番で、駅の方は見ていません。二枚とも見られるのは、たぶん次に来るお客さんです」</p><p class="signed">第2回　店先の係</p></div>
-    <div class="message"><img src="../mio-avatar.webp" alt=""><div><strong>受付　澪</strong><p>広場まで来た人に、駅の様子を聞いてた理由がやっと分かりました。二人の絵をつなぐ道は、あなたが歩いてきた道なんですね。この一枚は、どうぞお持ち帰りください。</p></div></div>
+    <div class="message"><img src="../illustrated/mio-icon.webp" alt=""><div><strong>受付　澪</strong><p>広場まで来た人に、駅の様子を聞いてた理由がやっと分かりました。二人の絵をつなぐ道は、あなたが歩いてきた道なんですね。この一枚は、どうぞお持ち帰りください。</p></div></div>
     <label for="guest">持ち帰るはがきに添える名前（任意）</label>
     <div class="entry"><input id="guest" maxlength="30" autocomplete="off"><button type="button" id="sign">書き添える</button></div>
     <p id="guest-note" role="status"></p><div id="result-stats"></div>

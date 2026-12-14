@@ -2,21 +2,21 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ece7da"><title>北坂戸、開場前。｜弥生祭を舞台にした謎解き</title>
-<meta name="description" content="第3回弥生祭、開場前。弥生祭に来たあなたへ届く、差出人のない音の招待状。">
+<meta name="description" content="二年前、澪は北坂戸駅で引き返した。姉には「もう着いたよ。」と送った。弥生祭の朝、あなたに届く音の謎。">
 <link rel="stylesheet" href="style.css?v=illustrated1">
 <script>if(new URLSearchParams(location.search).has("record"))location.replace("handset.html"+location.search+location.hash);</script>
-</head><body class="arrival">
+<link rel="stylesheet" href="echo.css?v=1"></head><body class="arrival">
 <header class="arrival-mast"><span class="tape-mark" aria-hidden="true"><i></i></span><b>弥生祭の放送ノート</b><a href="credits.html">作品について</a></header>
 <main class="arrival-main">
   <div class="arrival-copy">
-    <p class="arrival-series">第3回弥生祭　音の招待状</p>
+    <p class="arrival-series">第３回 弥生祭　／　音の招待状</p>
     <h1><span>北坂戸、</span><span>開場前。</span></h1>
-    <p class="arrival-quote">「今日、弥生祭に来てくれた方へ」</p>
-    <p class="arrival-prose">弥生祭の受付に、そんな宛名の封筒が置いてある。中にはカセットと、あなたへの質問がひとつ。</p>
-    <p class="arrival-prose">〈どの音で、お祭りに着いたと思いましたか？〉<br>差出人の名前はない。封筒をひらくと、放送係の澪から声が届く。</p>
-    <a id="launch-handset" class="launch-handset" href="handset.html?app=mail">自分宛ての封筒をひらく <span aria-hidden="true">↗</span></a>
-    <p class="arrival-info"><a href="postcard/">新しい周遊謎解き「宛名のない商店街」を試遊</a></p>
-    <p class="arrival-info">全4章 · 進み具合はこのブラウザーに保存されます</p>
+    <p class="arrival-quote">「もう着いたよ。」</p>
+    <p class="arrival-prose">二年前、澪は姉にそう送って、北坂戸駅からひとりで帰った。</p>
+    <p class="arrival-prose">三度目の弥生祭。あなたが受付で受け取った封筒には、澪が歩かなかった道の音が入っている。</p>
+    <a id="launch-handset" class="launch-handset" href="handset.html?app=mail">封筒をひらく <span aria-hidden="true">↗</span></a>
+    <p class="arrival-info"><a href="postcard/">絵はがき編　宛名のない商店街 →</a></p>
+    <p class="arrival-info">全４章　音声あり　／　この端末に自動保存</p>
   </div>
   <figure class="arrival-prop">
     <div class="prop-photo"><img src="illustrated/desk.webp" srcset="illustrated/desk-small.webp 720w, illustrated/desk.webp 1500w" width="1500" height="844" sizes="96vw" fetchpriority="high" decoding="async" alt="カセットをセットした放送係のデッキ"></div>
@@ -24,4 +24,9 @@
   </figure>
 </main>
 <footer class="arrival-foot"><span>実在の祭りを舞台にしたフィクション</span><details><summary>遊び方</summary><p>澪からの動画を見たら、トークに届く質問を読んでください。放送ノートを検索し、手がかりになった資料を添えて澪に返信します。自宅からでも最後まで遊べます。</p></details></footer>
-</body></html>
+<script>
+try {
+ const s=JSON.parse(localStorage.getItem("kitasakado-yayoi3-invitation-v1"));
+ if(s?.started)document.querySelector("#launch-handset").firstChild.textContent=s.ended?"返事を読み返す　":"澪とのトークに戻る　";
+}catch{}
+</script></body></html>

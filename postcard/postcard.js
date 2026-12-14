@@ -73,6 +73,83 @@ function create(tag, text, cls) {
   if (cls) node.className = cls;
   return node;
 }
+const margins=[
+  "「こっちです」って手を振ると、みんな手を振り返してくれる。何回やっても、ちょっとうれしい。",
+  "灯りを一つ描くうちに、三組、階段の向こうへ消えた。",
+  "この屋根の先が、どうしても描けない。下りたら、次の人が迷うから。",
+  "封筒に入ってた駅の絵、途中で終わってた。じゃあ私はこっちの端から描こう。",
+  "赤鉛筆、短くなっちゃった。あと一本、線を引くぶんだけ取っておく。",
+  "二枚を並べて、赤い線を引いた。あの人が見送った誰かが、こっちに着くように。"
+];
+function stationKeys(s) {
+  return Array.from(s.answer,(_,n)=>s.row*size+s.col+n*(s.vertical?size:1));
+}
+function pencilled(s) {
+  return stationKeys(s).map(i=>state.entries[i]||"").join("");
+}
+function refreshRoute() {
+  let count=0;
+  stations.forEach((s,index)=>{
+    const form=$("#entry-"+index);
+    const value=pencilled(s);
+    const complete=stationKeys(s).every(i=>state.entries[i]?.trim());
+    if (complete) count++;
+    const wrap=form.closest(".station");
+    wrap.classList.toggle("filled",complete);
+    wrap.querySelector(".margin").hidden=!complete;
+    if(document.activeElement!==form.elements.word) form.elements.word.value=complete ? value : "";
+  });
+  $("#thread").value=count;
+  $("#thread-label").textContent=state.stage===2?"受取済":state.stage===1?"配達済　／　受取待ち":"巡回票　"+count+" / 6 枚記入";
+}
+function addEntry(content,s,index) {
+  const form=create("form","","word-entry");
+  form.id="entry-"+index;
+  const label=create("label","答え　"+(s.vertical?"タテ":"ヨコ")+" "+s.answer.length+"文字");
+  const input=create("input");
+  input.name="word";
+  input.id=label.htmlFor="word-"+index;
+  input.placeholder="ひらがな";
+  input.required=true;
+  input.autocomplete="off";
+  const row=create("div","","entry");
+  const feedback=create("p","","fine");
+  feedback.setAttribute("role","status");
+  row.append(input,create("button","控えに写す"));
+  form.append(label,row,feedback);
+  const margin=create("div","","margin");
+  margin.append(create("small",index<3?"余白の走り書き　／　鉛筆":"余白の走り書き　／　赤鉛筆"),create("p",margins[index]));
+  const next=create("button",index===5?"発送控えを見る":"次の票を開く","secondary");
+  next.type="button";
+  next.onclick=()=>{
+    if(index===5) { $(".game-nav [data-tab=cross]").click(); return; }
+    const target=$("#entry-"+(index+1)).closest(".station");
+    target.open=true;
+    target.querySelector("summary").focus();
+    target.scrollIntoView({block:"start"});
+  };
+  margin.append(next);
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const word=input.value.normalize("NFKC").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/\s/g,"");
+    if(!/^[ぁ-ゖー]+$/.test(word)||word.length!==s.answer.length) {
+      feedback.textContent="ひらがな"+s.answer.length+"文字で書いてください。";
+      return;
+    }
+    const keys=stationKeys(s);
+    keys.forEach((i,n)=>{
+      state.entries[i]=word[n];
+      $("#grid .cross-grid").children[i].querySelector("input").value=word[n];
+    });
+    persist();
+    refreshRoute();
+    $("#grid-feedback").textContent="";
+    $("#open-window").hidden=true;
+    feedback.textContent="発送控えに写しました。交差するマスにも反映されます。";
+    margin.scrollIntoView({block:"nearest"});
+  };
+  content.append(form,margin);
+}
 function makeGrid(kind) {
   const grid = create("div","","cross-grid");
   const marks = (kind === "receipt" || kind === "receipt-paper") ? recipient : sender;
@@ -89,7 +166,7 @@ function makeGrid(kind) {
       input.maxLength = 2;
       input.setAttribute("aria-label",`行${Math.floor(i/size)+1} 列${i%size+1}`);
       input.value = state.entries[i] || "";
-      input.addEventListener("input",() => { state.entries[i] = input.value; persist(); $("#grid-feedback").textContent=""; });
+      input.addEventListener("input",() => { state.entries[i] = input.value; persist(); refreshRoute(); $("#grid-feedback").textContent=""; $("#open-window").hidden=true; });
       cell.append(input);
     } else if(overlay && mark >= 0) {
       cell.append(create("span",state.entries[i] && !["stencil","receipt-paper"].includes(kind) ? state.entries[i] : "○"));
@@ -116,7 +193,7 @@ function stationContent(s, index, printMode) {
     const hint = create("details");
     hint.append(create("summary","ヒント"),create("p",s.hint));
     trackHint(hint,index);
-    content.append(hint);
+    content.append(hint);addEntry(content,s,index);
   }
   if(printMode==="kit"){
     window.ArchiveArt.mount(content,"workbook-"+(index+1),s.title,{eager:true});
@@ -184,6 +261,7 @@ if(play) {
     document.querySelectorAll("[data-screen]").forEach(section => section.hidden = section.dataset.screen !== tab);
     document.querySelectorAll(".game-nav button").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.tab===tab)));
     if(tab==="card") updateCard();
+    if(tab==="route") refreshRoute();
     if(location.hash !== "#" + tab) history.replaceState(null,"","#" + tab);
     play.scrollIntoView({block:"start"});
   }
@@ -194,8 +272,25 @@ if(play) {
     return [...cells].every(([i,char]) => normalize(state.entries[i] || "") === char);
   }
   let side="front";
+  let traceIndex=0;
+  $("#trace").onclick=()=>{
+    const marks=side==="receipt"?recipient:sender;
+    const grid=$(".postcard.address:not([hidden]) .cross-grid");
+    if(!grid) return;
+    if(traceIndex===marks.length) traceIndex=0;
+    const [r,c]=marks[traceIndex++];
+    const index=r*size+c;
+    grid.querySelectorAll(".traced").forEach(cell=>cell.classList.remove("traced"));
+    grid.children[index].classList.add("traced");
+    $("#reading").textContent=traceIndex+"番目　"+(r+1)+"行 "+(c+1)+"列　「"+(state.entries[index]||"空欄")+"」";
+    $("#trace").textContent=traceIndex===marks.length?"もう一度たどる":"次の窓を読む";
+  };
   function updateCard() {
     if(side==="receipt" && !state.receipt) side="address";
+    traceIndex=0;
+    $("#tracing").hidden=side==="front";
+    $("#reading").textContent="";
+    $("#trace").textContent="番号を順にたどる";
     $("#postcard-front").hidden=side!=="front";
     $("#postcard-address").hidden=side!=="address";
     $("#postcard-receipt").hidden=side!=="receipt";
@@ -228,16 +323,69 @@ if(play) {
     $("#submit-stage").hidden=state.stage===2 || (state.stage===1 && !state.receipt);
     $("#stage-label").textContent=state.stage ? "受取の合図" : "配達の合図";
     $("#stage-instruction").textContent=state.stage ? "受付台帳にあった受取控えを使って、合図を読んでください。" : "絵はがきの宛名面にある窓を盤面に重ね、①から順に読んでください。";
+    $("#take-to-desk").textContent=state.stage===2?"記念はがきを見る":state.stage===1&&!state.receipt?"店先の札を見る":"発送控えで合図を書く";
     $("#guest").value=state.guest;
-    $("#guest-note").textContent=state.guest ? `${state.guest}さんへ。北坂戸でお待ちしています。` : "";
+    $("#reply").selectedIndex=state.reply||0;
+    $("#recipient-name").textContent=(state.guest||"今日、ここまで来たあなた")+" 様";
+    $("#ink").textContent=$("#reply").value;
+    $("#guest-note").textContent=state.guest ? state.guest+"さんの宛名を書き添えました。" : "";
+    $("#jump").textContent=state.stage===2?"記念はがきへ":state.stage===1&&!state.receipt?"店先の札へ":"紙で解いた方はこちら";
+    $("#jump").href=state.stage===2?"#ending":state.stage===1&&!state.receipt?"#delivered":"#submit-stage";
+    refreshRoute();
   }
+  $("#jump").onclick=e=>{
+    e.preventDefault();
+    $($("#jump").hash).scrollIntoView({block:"start"});
+  };
+  $("#reply").onchange=()=>{
+    state.reply=$("#reply").selectedIndex;
+    $("#ink").textContent=$("#reply").value;
+    persist();
+  };
+  $("#save-card").onclick=async()=>{
+    if($("#guest").value.trim()!==state.guest) $("#sign").click();
+    const img=$(".keepsake img");
+    try {
+      img.loading="eager";
+      await img.decode();
+      const canvas=create("canvas");
+      canvas.width=1320;canvas.height=1190;
+      const ctx=canvas.getContext("2d");
+      ctx.fillStyle="#fff6df";ctx.fillRect(0,0,1320,1190);
+      ctx.drawImage(img,0,0,1320,880);
+      ctx.fillStyle="#233b38";
+      ctx.font="bold 46px Yu Mincho, serif";
+      ctx.fillText($("#recipient-name").textContent,70,965,945);
+      ctx.font="38px Yu Mincho, serif";
+      ctx.fillText($("#ink").textContent,70,1045,960);
+      ctx.font="26px sans-serif";
+      ctx.fillText("第３回弥生祭　／　北坂戸 店先資料室　　宛名のない商店街",70,1140);
+      ctx.translate(1170,1020);ctx.rotate(-.16);
+      ctx.strokeStyle=ctx.fillStyle="#aa3c25";ctx.lineWidth=5;
+      for(const r of [98,88]) {ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke();}
+      ctx.textAlign="center";ctx.font="bold 37px serif";
+      ctx.fillText("第３回",0,-10);ctx.fillText("受取済",0,40);
+      const link=create("a");
+      link.download="北坂戸の絵はがき.png";
+      link.href=canvas.toDataURL("image/png");
+      link.click();
+    } catch {
+      $("#save-status").textContent="画像に変換できませんでした。画面を撮影してお持ち帰りください。";
+    }
+  };
+  $("#open-window").onclick=()=>{side=state.receipt?"receipt":"address";showTab("card");};
+  $("#take-to-desk").onclick=()=>{
+    showTab("cross");
+    $(state.stage===2?"#ending":state.stage&&!state.receipt?"#delivered":venue&&!state.checkpoint?"#venue-checkpoint":"#submit-stage").scrollIntoView({block:"center"});
+  };
   $("#grid").append(makeGrid("play"));
   $("#check-grid").onclick=() => {
     if(state.stage<2 && stats && [...cells.keys()].every(i=>state.entries[i]?.trim()) && !correctEntries()) {
       stats.wrong(state);
       persist();
     }
-    $("#grid-feedback").textContent=correctEntries() ? "全部埋まりました。絵はがきの出番です。" : "空欄か、違う文字があります。小さい「ょ」も一マスです。";
+    $("#open-window").hidden=!correctEntries();
+    $("#grid-feedback").textContent=correctEntries() ? "全部埋まりました。絵はがきの出番です。" : "見直す巡回票　"+stations.flatMap((s,i)=>normalize(pencilled(s))===s.answer?[]:[i+1]).join("・")+"。小さい「ょ」も一マスです。";
   };
   async function verifyCheckpoint(value) {
     try {

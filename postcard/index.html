@@ -3,14 +3,25 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173b3b"><title>北坂戸 店先資料室</title>
-<link rel="stylesheet" href="archive.css?v=muse2">
+<link rel="stylesheet" href="archive.css?v=redline1">
 </head><body>
 <header class="top"><div class="wrap masthead"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span><b>北坂戸 店先資料室</b><small>北坂戸団地商店街の展示と引継ぎの記録</small></span></a><form class="search" action="lookup.html"><label for="q">記録を検索</label><input id="q" name="q" type="search" required placeholder="件名・資料番号"><button>検索</button></form></div></header>
 <nav class="primary"><div class="wrap"><a aria-current="page" href="./">トップ</a><a href="records.html">公開資料</a><a href="access.html">会場周辺</a></div></nav>
 <main class="wrap">
 <div class="front">
-<section class="introduction"><p class="section-label">第3回弥生祭にあわせた店先展示</p><h1>駅から店先まで、<br>二枚の絵で。</h1><p>北坂戸駅西口から商店街へ続く道を、違う年に描いた二枚の絵から紹介します。</p><a class="text-arrow" href="notice.html">展示のお知らせ</a></section>
-<figure class="collection"><img src="key-visual-480.webp" srcset="key-visual-480.webp 480w, key-visual-880.webp 880w" sizes="(max-width: 640px) calc(100vw - 48px), 510px" width="880" height="587" fetchpriority="high" decoding="async" alt="西口と商店街を描いた展示の絵はがき"><figcaption>展示資料　絵はがき（複製） <span>店先資料室蔵</span></figcaption></figure>
+<section class="introduction"><p class="section-label">第3回弥生祭　／　店先展示</p><h1>宛名のない<br>商店街</h1><p>駅と店先を結ぶ、一本の赤い線。<br>二枚の絵を描いたのは、一年違いの高校生。二人とも、道の途中で筆を止めています。</p><a class="text-arrow" href="notice.html#revision">消された宛名を調べる</a><a class="resume" href="desk.html#route">巡回票を開く</a></section>
+<figure class="collection"><button id="turn" type="button" aria-pressed="false" aria-label="絵はがきを裏返す"><img src="key-visual-480.webp" srcset="key-visual-480.webp 480w, key-visual-880.webp 880w" sizes="(max-width: 640px) calc(100vw - 48px), 510px" width="880" height="587" fetchpriority="high" decoding="async" alt="西口と商店街を描いた展示の絵はがき"><span class="back" hidden><small>郵 便 は が き</small><b>北坂戸団地商店街</b> 様<br>「届いたら、受け取ったところまで<br>教えてください。」<em>要訂正</em></span></button><figcaption>展示資料　／　配布前の見本 <span id="turn-label">↻ 裏返して読む</span></figcaption><script>
+const turn=document.querySelector("#turn");
+turn.onclick=()=>{
+  turn.classList.add("turned");
+  const back=turn.getAttribute("aria-pressed")!=="true";
+  turn.setAttribute("aria-pressed",String(back));
+  turn.querySelector("img").hidden=back;
+  turn.querySelector(".back").hidden=!back;
+  turn.setAttribute("aria-label",back?"要訂正。北坂戸団地商店街 様。届いたら、受け取ったところまで教えてください。絵の面に戻す":"絵はがきを裏返す");
+  document.querySelector("#turn-label").textContent=back?"↻ 絵の面へ":"↻ 裏返して読む";
+};
+</script></figure>
 </div>
 <div class="homepage-columns">
 <section>

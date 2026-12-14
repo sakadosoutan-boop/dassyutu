@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#143b3d">
 <title>宛名のない商店街｜第3回弥生祭 謎解き</title>
-<link rel="stylesheet" href="postcard.css?v=1"><link rel="stylesheet" href="archive.css?v=muse2"><link rel="stylesheet" href="../play-stats.css">
-<script src="../play-stats.js" defer></script><link rel="stylesheet" href="../archive-art.css?v=hand1"><script src="../archive-art.js?v=hand1" defer></script><script src="postcard.js?v=illustrated1" defer></script>
+<link rel="stylesheet" href="postcard.css?v=redline1"><link rel="stylesheet" href="archive.css?v=redline1"><link rel="stylesheet" href="../play-stats.css">
+<script src="../play-stats.js" defer></script><link rel="stylesheet" href="../archive-art.css?v=hand1"><script src="../archive-art.js?v=hand1" defer></script><script src="postcard.js?v=redline1" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap masthead"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span><b>北坂戸 店先資料室</b><small>店先展示　参加者用の記録</small></span></a><form class="search" action="lookup.html"><label for="global-query">記録を検索</label><input id="global-query" name="q" type="search" required placeholder="件名・資料番号"><button>検索</button></form></div></header>
@@ -14,20 +14,22 @@
 <main>
 <article id="play" class="desk">
 <p class="play-mode"><strong id="venue-status">卓上モード</strong> · <a href="desk.html?mode=venue#cross">会場で遊ぶ</a> · <a href="desk.html?mode=home#cross">自宅で試遊</a></p>
+<div class="thread"><span id="thread-label"></span><progress id="thread" max="6" value="0" aria-label="記入した巡回票の数"></progress></div>
 <nav class="game-nav" aria-label="ゲーム画面">
 <button data-tab="route" aria-pressed="true">巡回票</button><button data-tab="cross" aria-pressed="false">発送控え</button><button data-tab="card" aria-pressed="false">絵はがき</button><button data-tab="archive" aria-pressed="false">台帳</button>
 </nav>
 <section class="game-panel" data-screen="route">
-  <div class="message"><img src="../illustrated/mio-icon.webp" alt=""><div><strong>澪 · 弥生祭の受付</strong><p>去年の片付けで預かった封筒です。巡回票が六枚、絵はがきが一枚。絵はがきだけ、宛名が抜けています。</p></div></div>
-  <p><a href="records.html">一枚ずつ別ページで読む</a></p>
+  <div class="message"><img src="../illustrated/mio-icon.webp" alt=""><div><strong>澪 · 弥生祭の受付</strong><p>絵はがきの宛名、「商店街」で印刷するところでした。去年の封筒に「そこは、置く場所」って赤鉛筆で書いてあって。じゃあ、誰に届ければいいんだろう。</p></div></div>
+  <p class="fine">票ごとに答えを入れると、発送控えに写ります。<br><a href="records.html">一枚ずつ別ページで読む</a></p>
   <div id="route-list"></div>
   <button data-tab="cross">クロスワードを開く</button>
 </section>
 <section class="game-panel" data-screen="cross" hidden>
   <h2>発送控え</h2>
-  <p>小謎の答えを、番号のマスからひらがなで入れます。小さい「ょ」も一マス。紙で解いている場合は、下の確認だけ使えます。</p>
+  <p><button class="secondary" data-tab="route">巡回票で一問ずつ解く</button> <a href="#submit-stage" id="jump">紙で解いた方はこちら</a></p><p class="fine">直接書く場合は、番号からひらがなで一マス一文字。小さい「ょ」も一マス。</p>
   <div id="grid"></div><p>タテ 1・5 ／ ヨコ 2・3・4・6</p>
   <button id="check-grid" class="secondary">記入内容を確認</button><p id="grid-feedback" role="status"></p>
+  <button id="open-window" hidden>絵はがきの窓を重ねる</button>
   <section class="sheet" id="venue-checkpoint" hidden>
     <h3>店先通過印</h3><p id="checkpoint-status" role="status"></p>
     <form id="checkpoint-form"><label for="checkpoint-code">掲示の文字</label><div class="entry"><input id="checkpoint-code" required autocomplete="off" maxlength="20" autocapitalize="characters"><button>通過印を確認</button></div></form>
@@ -38,22 +40,25 @@
   <p id="stage-feedback" role="status"></p>
   <section id="delivered" class="chapter-end" hidden>
     <p class="eyebrow">設営簿　展示物の搬入を確認</p><h2>配達完了</h2>
-    <p>届け先に記載された展示区画へ、絵はがきの控えが置かれました。</p>
+    <p>朝から開いている店先に、はがきが届きました。ところが、札には空欄が一つ残っています。</p>
     <details id="notice"><summary>開いている店先の札を読む</summary>
       <div class="sheet" data-facsimile="delivery" data-title="店先に掛かっていた札"><p class="kicker">店先に掛かっていた札</p><dl><div><dt>展示区画</dt><dd>開店済</dd></div><div><dt>配達</dt><dd>済</dd></div><div><dt>受取</dt><dd>＿＿＿＿　<span class="stamp">記入なし</span></dd></div><div><dt>照会番号</dt><dd>K-03</dd></div></dl></div>
-      <div class="message"><img src="../illustrated/mio-icon.webp" alt=""><div><strong>受付　澪</strong><p>札を出した人に聞いたら、「置いてくれた人と、受け取る人は別に数えて」と。K-03の控え、台帳に残ってませんか。</p></div></div>
+      <div class="message"><img src="../illustrated/mio-icon.webp" alt=""><div><strong>受付　澪</strong><p>あれ？　私、受付で朝から何枚も渡してるのに、受取はずっとゼロ。……K-03。去年の控えに、続きがあるのかも。</p></div></div>
+      <form action="lookup.html"><label for="inquiry">札の照会番号で台帳を検索</label><div class="entry"><input name="q" id="inquiry" required placeholder="照会番号"><button>検索</button></div></form>
     </details>
   </section>
   <section id="ending" class="chapter-end" hidden>
-    <p class="eyebrow">受付控　受取欄に記入済み</p><h2>受取記録</h2>
+    <p class="eyebrow">受付控　受取欄に記入済み</p><h2>三人目の筆跡</h2>
     <div class="sheet" data-facsimile="original" data-title="原本の裏に残る筆跡"><p class="kicker">原本の裏から　／　別々の筆跡</p>
     <p>「駅まで迎えに出たら、店の開いてるところを見られませんでした。来年の人、戸口から見えたものを描き足してくれませんか」</p><p class="signed">第1回　西口の係</p>
     <hr>
     <p>「店先は描きました。私は一日店番で、駅の方は見ていません。二枚とも見られるのは、たぶん次に来るお客さんです」</p><p class="signed">第2回　店先の係</p></div>
-    <div class="message"><img src="../illustrated/mio-icon.webp" alt=""><div><strong>受付　澪</strong><p>広場まで来た人に、駅の様子を聞いてた理由がやっと分かりました。二人の絵をつなぐ道は、あなたが歩いてきた道なんですね。この一枚は、どうぞお持ち帰りください。</p></div></div>
-    <label for="guest">持ち帰るはがきに添える名前（任意）</label>
+    <div class="message"><img src="../illustrated/mio-icon.webp" alt=""><div><strong>受付　澪</strong><p>駅の係も、店番の先輩も、持ち場を離れられなかったんだ。……ねえ、はがきの真ん中、道だけが白いでしょう？　そこを通ったあなたに、二人とも続きを頼んでたんですね。</p></div></div>
+    <div class="keepsake"><img src="key-visual-880.webp" width="880" height="587" loading="lazy" alt="二枚の風景をつなぐ赤い線"><strong id="recipient-name"></strong><p id="ink"></p><span class="seal">第３回<br>受取済</span></div>
+    <label for="reply">二人に残す一行を選ぶ</label><select id="reply"><option>駅からここまで、ちゃんとつながってたよ。</option><option>今度は二人で、持ち場を替えてみて。</option><option>来年は私が店番をするよ。</option></select>
+    <label for="guest">絵はがきの宛名（任意・この端末だけに保存）</label>
     <div class="entry"><input id="guest" maxlength="30" autocomplete="off"><button type="button" id="sign">書き添える</button></div>
-    <p id="guest-note" role="status"></p><div id="result-stats"></div>
+    <p id="guest-note" role="status"></p><button id="save-card" class="secondary">記念の絵はがきを画像で保存</button><p id="save-status" role="status"></p><div id="result-stats"></div>
   </section>
 </section>
 <section class="game-panel" data-screen="card" hidden>
@@ -61,7 +66,8 @@
   <div id="postcard-front" class="postcard"><img src="key-visual-480.webp" width="480" height="320" decoding="async" alt="時計塔と赤い庇を描いた絵はがき"><p>宛名　＿＿＿＿＿＿＿＿＿＿ 様<br>届いたら、受け取ったところまで教えてください。</p></div>
   <div id="postcard-address" class="postcard address" hidden><p>発送控えに角印を合わせる。①から順に。<br>表書きの①〜③は、差出人が確認するマス。</p><div id="address-grid"></div></div>
   <div id="postcard-receipt" class="postcard address" hidden><p>受取控え　／　四つの丸の中を小さい番号から読む</p><div id="receipt-grid"></div></div>
-  <div class="actions"><button type="button" id="card-side" class="secondary">宛名面へ返す</button><button type="button" id="card-overlay" class="secondary" hidden>受取控えを盤面に重ねる</button></div>
+  <div id="tracing" hidden><p id="reading" role="status"></p><button id="trace" class="secondary">番号を順にたどる</button></div>
+  <div class="actions"><button type="button" id="card-side" class="secondary">宛名面へ返す</button><button type="button" id="card-overlay" class="secondary" hidden>受取控えを盤面に重ねる</button></div><button id="take-to-desk">発送控えで合図を書く</button>
 </section>
 <section class="game-panel" data-screen="archive" hidden>
   <h2>記録を検索</h2><p>受付や店先の札に記載された照会番号で、台帳を検索できます。</p>

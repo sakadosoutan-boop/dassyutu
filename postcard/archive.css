@@ -4,3 +4,50 @@
 .survey-board{white-space:pre-wrap;overflow-wrap:anywhere;font:600 1rem/2 var(--sans);margin:0;border-top:1px dashed #bdac8f;padding-top:.7em}#survey-nav{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:1em}#survey-nav a{font-size:.88rem}.desk .game-nav{background:#e8eee7;position:static}.desk .game-panel{background:#fff}.desk .game-panel h2{color:var(--dark)}.desk .chapter-end{border-top:1px solid var(--rule)}.desk .chapter-end .message{margin:.8em 0}.desk .chapter-end label{display:block;margin:1em 0 .3em}.desk .message p{font-size:.94rem}.desk .play-foot{background:#f3f4ef}.desk .postcard .cross-grid{width:min(100%,365px)}
 
 .collection img,.desk .postcard img{background:#d7c4a5 url("key-visual-preview.webp") center/cover no-repeat}.play-mode{margin:0;padding:.55rem 1rem;background:#f4f6f1;font-size:.83rem}.play-mode a{white-space:nowrap}#venue-checkpoint h3{margin:0 0 .4rem}#venue-checkpoint form label{display:block}
+/* 店先展示 */
+:root{--canvas:#f3f0e7;--dark:#123f3b;--seal:#a73d27;--rule:#d3d1c3}
+body{background:repeating-linear-gradient(0deg,#59401204 0 1px,transparent 1px 4px),var(--canvas)}
+.top,.page-body,.desk .game-panel{background:#fffdf7}
+.brand-mark{width:40px;height:40px;border:3px double var(--seal);border-radius:50%;box-shadow:none;transform:rotate(-13deg);background:linear-gradient(transparent 31%,var(--seal) 31% 34%,transparent 34% 66%,var(--seal) 66% 69%,transparent 69%)}
+.brand-mark:after{display:block;content:"北坂戸";font:bold 10px/34px var(--serif);text-align:center;color:var(--seal)}
+.front{color:#fffaed;background:radial-gradient(ellipse at 80% 90%,#22554e,transparent 63%),#103734;border:0;grid-template-columns: .9fr 1.2fr;box-shadow:0 9px 21px #452f171b}
+.introduction p:not(.section-label){color:#e2ebe2;font-size:.94rem}
+.introduction h1{font-size:clamp(36px,4.9vw,66px);letter-spacing:.05em;line-height:1.19}
+.section-label{color:#f2ce99;letter-spacing:.14em}
+.collection{background:none;align-self:center;padding:clamp(18px,3vw,38px);gap:18px}
+.collection figcaption{color:#e6e8d6;font-size:.79rem}
+#turn{display:block;padding:0;border:0;background:none;min-width:0;box-shadow:0 10px 22px #001c1d88;transform:rotate(-2deg);transition:transform .22s}
+#turn:hover{transform:rotate(0)}
+#turn img,.back{display:block;height:auto;aspect-ratio:1.5;width:100%;margin:0;object-fit:cover}
+.back{position:relative;background:repeating-linear-gradient(0deg,#76540f08 0 1px,transparent 1px 4px),#fff0cf;color:#413926;text-align:left;padding:8% 8% 0;box-shadow:inset 0 0 0 6px #f8e3ba,inset 0 0 0 7px #bc7760;font:600 clamp(13px,1.7vw,20px)/1.8 var(--serif)}
+.back b{display:inline-block;margin:5% 0 7%;text-decoration:line-through 2px var(--seal)}
+.back small{display:block;color:#925341;letter-spacing:.2em}
+.back em,.seal{position:absolute;top:10%;right:7%;font:bold 1em/1.2 var(--serif);color:var(--seal);border:3px double;padding:.45rem;transform:rotate(-9deg)}
+.text-arrow,.resume{display:inline-block;font-size:.91rem;padding:.67rem 1rem;background:var(--dark);color:#fff;text-decoration:none;font-weight:700}
+.introduction .text-arrow{background:#ffdfa6;color:#263e38}
+.resume{background:none;text-decoration:underline;font-weight:400}
+.text-arrow:hover,button:hover{filter:brightness(1.13)}
+.page-body{margin-inline:auto;box-shadow:0 6px 16px #4e3a1410}
+.page-body h1{color:var(--dark)}
+.crumb{max-width:860px;margin-inline:auto}
+.primary a{white-space:nowrap}
+.info-card{background:#e7e8db}
+#revision{scroll-margin-top:1rem}
+@media(max-width:800px){
+ .front{grid-template-columns:1fr}
+ .introduction{padding:24px 22px 6px}
+ .introduction h1 br{display:none}
+ .introduction h1{font-size:clamp(26px,8vw,48px);letter-spacing:0}
+ .introduction .text-arrow,.resume{padding:.65rem .6rem;font-size:.83rem}
+ .collection{padding:20px 20px 12px;gap:12px}
+ .collection figcaption{font-size:.72rem}
+ .back{font-size:clamp(11px,3.85vw,22px)}
+ .masthead{flex-wrap:wrap}
+ .search input{min-width:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ #turn.turned>*:not([hidden]),.desk .postcard:not([hidden]){animation:turn-paper .43s ease-out}
+ .seal{animation:seal-in .42s ease-out}
+ @keyframes turn-paper{from{transform:perspective(700px) rotateY(72deg);opacity:.25}}
+ @keyframes seal-in{from{transform:rotate(-17deg) scale(1.5);opacity:0}}
+}

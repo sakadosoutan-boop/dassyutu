@@ -37,8 +37,8 @@ if (cleaned==="展示差替" || cleaned==="展示差し替え") {
   <tbody><tr><th scope="row">配達先</th><td><del>北坂戸団地商店街</del></td><td><ins>店先展示</ins></td></tr>
   <tr><th scope="row">宛名</th><td>同上</td><td>空欄のまま</td></tr></tbody></table>
   <p class="signed">第3回　開場前に差し替え　／　受付引継ぎ</p></div>
-  <p>昨年の封筒を開けた時点で、宛名は空欄でした。展示に置くものは受付の控え。来場者に渡すものは紙の見本を参照してください。</p>
-  <ul><li><a href="desk.html#card">絵はがきの控え</a></li><li><a href="records.html">同封されていた六枚の巡回票</a></li><li><a href="desk.html#cross">発送控え（記入用）</a></li></ul>`;
+  <p>昨年の封筒を開けた時点で、宛名は空欄でした。中には六枚の巡回票。最初の三枚には左の絵と同じ細い鉛筆の跡。次の三枚には右の絵と同じ赤鉛筆の跡。</p>
+  <a class="text-arrow" href="desk.html#route">六枚の巡回票に書き込む</a><ul><li><a href="desk.html#card">絵はがきの控え</a></li><li><a href="records.html">同封されていた六枚の巡回票</a></li><li><a href="desk.html#cross">発送控え（記入用）</a></li></ul>`;
 } else if (cleaned==="k03" && state.stage>=1) {
   prepareReceipt();
   result.innerHTML=`<h2>1件　K-03</h2>
@@ -51,7 +51,7 @@ if (cleaned==="展示差替" || cleaned==="展示差し替え") {
     <p class="signed">右欄に添付したのは、来場者へ渡したものと同じ絵はがきの控え。</p>
   </div>
   <div class="sheet" data-facsimile="aftercare" data-title="片付け担当の追記"><p class="kicker">片付け担当の追記</p><p>閉める前に最後の一枚を貼っておきます。誰の名前も書かなかったのは、三回目に来る人がまだ決まっていないからです。</p></div>
-  <p><a href="desk.html#reverse">手元の絵はがきと照合する</a>　／　<a href="desk.html#cross">発送控えへ戻る</a></p>`;
+  <p>紙を斜めにすると、赤い丸の跡が四つ。表の三つの窓とは、位置がずれています。</p><p><a class="text-arrow" href="desk.html#reverse">手元の絵はがきと照合する</a>　／　<a href="desk.html#cross">発送控えへ戻る</a></p>`;
 } else if (cleaned) {
   const matches=searchRecords.filter(record => `${record.title} ${record.match}`.toLowerCase().includes(cleaned));
   result.append(create("h2",matches.length ? `検索結果　${matches.length}件` : "該当する記録はありません"));

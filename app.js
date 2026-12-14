@@ -54,11 +54,11 @@
   for(const event of ["pause","ended"])document.addEventListener(event,()=>setTimeout(syncSound,0),true);
   dialog.addEventListener("close",syncSound);
   function movie(kind,done){
-    const op=kind==="op";modal(op?"開場前　澪からの動画":"開場の放送　音の道案内",done);
-    const video=el("video");video.src=kind+"-illustrated.mp4";video.poster=kind+"-illustrated.jpg";video.controls=true;video.playsInline=true;video.preload="metadata";
+    const op=kind==="op";modal(op?"開場前　澪からの動画":"澪からの最後の質問",done);
+    const video=el("video");video.src=kind+"-illustrated.mp4?v=film3";video.poster=kind+"-illustrated.jpg?v=film3";video.controls=true;video.playsInline=true;video.preload="metadata";
     const transcript=el("details","transcript");transcript.append(el("summary","","動画の内容を文字で読む"));
     (op?opening:ending).forEach(t=>transcript.append(el("p","",t)));video.onerror=()=>{transcript.open=true;};
-    body.append(video,transcript,button(done?(op?"封筒の中を見る":"招待状に返事を書く"):"閉じる","primary",close));
+    body.append(video,transcript,button(done?(op?"封筒の中を見る":"録音を聴いて返事を書く"):"閉じる","primary",close));
     video.play().catch(()=>{});
   }
   function start(){
@@ -172,7 +172,7 @@
     const box=el("section","memory");
     const rows=[
       ["第１回 弥生祭　／　姉とのトーク","姉　もう着いた？","澪　もう着いたよ。","姉　よかった。受付から動けなくてごめんね"],
-      ["第２回 弥生祭　／　姉とのトーク","姉　ねえ、去年お店に入ったとき、何が聞こえた？","澪　なんで？","姉　来られなかった人にも、来た気になってほしくてさ"],
+      ["第２回 弥生祭　／　姉とのトーク","姉　ねえ、去年お店に入ったとき、何が聞こえた？","澪　なんで？","姉　来られなかった人にも、お祭りの雰囲気を伝えたくてさ"],
       ["昨夜　／　姉とのトーク","澪　明日は何時に来る？","姉　お客さんって、どこで待てばいいの？","姉　いつも準備からいたから、わかんないや"],
       ["今朝　／　姉とのトーク","澪　もう着いた？","姉　もう着いたよ。"]
     ][i];
@@ -221,7 +221,7 @@
     const panel=el("section","mix");
     const names=["A","B","C"],order=Array.from(state.mixOrder||"");
     const slots=el("div","mix-row"),rack=el("div","rack");
-    const hint=el("p","","各断片を聴き、使う順に＋を押してください。並べた札を押すと外せます。");
+    const hint=el("p","","A・B・Cを聴き、再生したい順に＋を押してください。下に並んだ文字を押すと、その録音を外せます。");
     const status=el("p","mix-status");status.setAttribute("role","status");
     const play=button("つなぎ目を試聴","primary",preview);
     const parts=names.map((name,j)=>{
@@ -360,7 +360,7 @@
     if(done){
       stream.append(msg(c.answers[0]+"　〔"+state.pins[chapter]+"〕",true),msg(c.success),recovered(chapter));
       const note=el("div","audio-card");if(chapter<3)note.append(el("small","",["試聴　断片A","試聴　断片C","試聴　つなぎ合わせた録音（40秒）"][chapter]),audio(chapter));if(chapter<3)stream.append(note);
-      stream.append(button(chapter<3?"澪の次のメッセージへ":"招待状の音を聴く","primary next-msg",()=>{if(chapter<3){chapter++;chat();}else movie("ed",()=>{state.ended=true;stats.finish(state);save();receipt();});}));
+      stream.append(button(chapter<3?"澪の次のメッセージへ":"澪からの動画を見る","primary next-msg",()=>{if(chapter<3){chapter++;chat();}else movie("ed",()=>{state.ended=true;stats.finish(state);save();receipt();});}));
     }
     room.append(stream);const actions=el("div","composer");if(!done){
       const links=el("div","composer-actions");links.append(button(pinned(chapter).length?(c.extraCite&&pinned(chapter).length<2?"資料を追加":"資料を変更"):"＋ 資料を添える","pill",()=>catalog()),button("ヒント","pill",()=>hints(c)));
@@ -401,18 +401,18 @@
     if(state.started)app.append(button("最初から遊び直す","subtle",()=>{modal("本編の進み具合を消して、最初から遊びますか？");body.append(button("戻る","quiet-button",close),button("消して最初から遊ぶ","primary",()=>{state=fresh();save();after=home;close();}));}));
   }
   const guestReplies = [
-    ["拍手が聞こえたとき","駅で待っていた人の手、あなたにちゃんと届いたんですね。"],
-    ["戸の鈴が鳴ったとき","戸を開けてくれた人に聞かせたいな。あの鈴で、お客さんが一人着きましたよって。"],
+    ["拍手が聞こえたとき","あの一回だけの拍手、私にも「こっちだよ」って聞こえました。"],
+    ["戸の鈴が鳴ったとき","姉に伝えますね。あの鈴で、お店に着いた気がしたって。"],
     ["誰かの足音が重なったとき","一人で歩いていたのが、いつのまにか二人になったみたいでしたね。"]
   ];
   function guestPostcard(){
     const card=el("section","audio-card");
-    card.append(el("small","","返信はがき"),el("h2","","どの音で、お祭りに着いたと思いましたか？"));
+    card.append(el("small","","返信はがき"),el("h2","","どの音を聴いたときに「お祭りに着いた」と感じましたか？"));
     const reply=guestReplies.find(([sound])=>sound===state.guestReply);
     if(reply){
       card.append(msg(reply[0],true),msg(reply[1]),el("p","crumb","この端末の招待状に、あなたの返事が残りました。"));
     }else{
-      card.append(el("p","","耳に残ったものをひとつ。あなたの感じたままでどうぞ。"));
+      card.append(el("p","","上の録音を聴いて、一番印象に残った音を選んでください。"));
       for(const [sound] of guestReplies){
         card.append(button(sound,"quiet-button",()=>{state.guestReply=sound;save();receipt();const confirmation=document.querySelector(".guest-confirmation");confirmation.focus();$(".scene").scrollIntoView({block:"start"});}));
       }

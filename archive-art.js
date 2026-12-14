@@ -4,7 +4,7 @@
 window.ArchiveArt = (() => {
   const base = document.currentScript.src;
   const printedGrids = new Set(["grid-print","address-print","receipt-print"]);
-  const path = id => new URL((printedGrids.has(id) ? "illustrated/" : "handwritten/") + id + ".webp",base).href;
+  const path = id => new URL((printedGrids.has(id) ? "illustrated/" : "handwritten/") + id + ".webp" + (id.startsWith("clip-") ? "?v=film3" : ""),base).href;
   function image(id,options={}) {
     const img=document.createElement("img");
     img.className=options.className || "document-image";

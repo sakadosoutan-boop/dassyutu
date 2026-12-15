@@ -31,15 +31,7 @@ function card(){view.innerHTML='<small>配布物　01 ／ 01</small><div class="
  const turn=()=>$('.turn').classList.toggle('rev',flipped);turn();$('#flip').onclick=()=>{flipped=!flipped;turn()};
  if(state.received&&!state.sent)field('引き継ぎ番号（数字4桁）',v=>{if(v!=='9681')return fail(v==='9861'?'店番の側から読めています。前の方が回った順番を逆にたどって、対応する数字を並べ替えましょう。':'契約書と前の方のメモを確認してください。');state.staff=true;save();go('staff')})
 }
-function shop(){
- view.innerHTML='<section class="store">'+awning+'<small>北坂戸　｜　零番商店</small><h2>本日の営業案内</h2><p class="label">'+(state.sent?'引き継ぎ済み':state.received?'在庫なし':'在庫　残り一点')+'</p><dl><dt>商品</dt><dd>北坂戸の寄り道　一回分</dd><dt>価格</dt><dd>無料・引換券が必要です</dd><dt>店番</dt><dd>'+(state.sent?'本日の担当者':state.received?'募集中':'記載なし')+'</dd></dl><p>ご来店ありがとうございます。お客様のために、一つだけお預かりしている寄り道があります。</p><details><summary>お客様の声　2件</summary><p>「お店を探して二周しました。まさか、ずっと手に持ってたなんて。」</p><p>「曲がり角を曲がる前に、少しだけ立ち止まってみました。いつもの帰り道なのに、初めて見る景色でした。」</p></details><details><summary>古いお知らせ　営業場所の変更</summary><p>以前は、店のカウンターを挟んで向かい合い、次のお客様に散歩道を紹介していました。今は引換券がカウンターの代わりです。店が見つからない方は、券の四つの印を調べてください。</p></details>'+form+'</section>'+(state.received?link(state.sent?'end':'receipt','引換記録を確認'):state.found?link('stock','保管票を開く'):link('book','引換券の使い方を調べる'));
- field('サイト内検索',v=>{
- if(['とりおき','取り置き','取置','取置き'].includes(v)){if(count()<6)return fail('調査票に未記入の欄があります。六つの答えをそろえてから照会してください。');state.found=true;save();go('stock')}
- else if(/店番|みせばん|交代/.test(v))modal('<h2>店番の心得</h2><p>カウンターの向かい側から券を読み、前のお客様の道順を逆にたどります。</p>')
- else if(/寄り道|よりみち|商品/.test(v))modal('<h2>本日の商品</h2><p>誰かが選んだ、ちょっと立ち止まってほしい場所。お一人様、一か所限り。</p>')
- else fail('該当する商品はありません。調査票の印から読める言葉を検索してください。')});
- $('#submit button').textContent='検索';$('#submit input').placeholder='商品名・キーワード';
-}
+function shop(){storePage(location.hash.slice(1))}
 function stock(){
  if(venue&&!state.checked){
     view.innerHTML='<small>零番商店　／　現地照合</small><h2>店先の掲示を確認</h2><p>ゲーム受付で案内された「零番商店」の掲示で、今日の確認番号を調べてください。一般のお店への問い合わせは不要です。</p>'+form;
@@ -64,12 +56,20 @@ function stock(){
 }
 function receipt(){
  const id=state.previous??1;
- view.innerHTML='<section class="slip receipt"><small>零番商店　／　引換番号 1986</small><h2>お引き換え完了</h2><p class="stamp">受取済</p><h3>本日の寄り道　「'+spots[id][0]+'」</h3><p>'+spots[id][1]+'</p><hr>合計　　1点　　　　　　　¥0<hr><p>ご来店ありがとうございました。</p><small>次のお客様の分　　0点<br>引き継ぎ欄　　　　未記入</small></section><p>店のサイトに、新しい書き込みがあります。</p><details><summary>次のお客様からの問い合わせ</summary><p>「私も券を持ってるんですが、品切れって出ます。今日はもう終わりですか？」</p><p>添付資料　<a href="#terms">出店契約書の写し</a></p></details>'+link('card','引換券を見直す')+link('shop','店に戻る')
+ view.innerHTML='<section class="slip receipt"><small>零番商店　／　引換番号 1986</small><h2>お引き換え完了</h2><button id="unpack" aria-pressed="false"><span class="print print'+id+'" role="img" aria-label="'+goods[id][0]+'"></span><span class="writing" hidden>'+spots[id][1]+'</span><small>裏のお便りを読む　↻</small></button><h3>本日の寄り道　「'+spots[id][0]+'」</h3><hr>合計　　1点　　　　　　　¥0<hr><p>ご来店ありがとうございました。</p><small>次のお客様の分　　0点<br>引き継ぎ欄　　　　未記入</small></section><p>店のサイトに、新しい書き込みがあります。</p><details><summary>次のお客様からの問い合わせ</summary><p>「私も券を持ってるんですが、品切れって出ます。今日はもう終わりですか？」</p><p>添付資料　<a href="#terms">出店契約書の写し</a></p></details>'+link('card','引換券を見直す')+link('shop','店に戻る')
+ const card=$('#unpack');
+ card.onclick=()=>{
+   const back=card.getAttribute('aria-pressed')!=='true';
+   card.setAttribute('aria-pressed',String(back));
+   card.querySelector('.print').hidden=back;
+   card.querySelector('.writing').hidden=!back;
+   card.querySelector('small').textContent=back?'絵柄に戻る　↻':'裏のお便りを読む　↻';
+ };
 }
 function terms(){view.innerHTML='<section class="slip"><small>零番商店　／　営業規約 第０条</small><h2>店番の交代について</h2><p>この店には、決まった店主を置かない。ひとつ寄り道を受け取ったお客様が、次のひとりのために店を開く。</p><p>お客様と店番は、一枚の券を向かい合って読む。券を店番の側から見ると、四つの数字がそれぞれ印と対になっている。前のお客様が歩いた道を逆にたどり、通った場所の印に対応する数字を順に読むこと。それが引き継ぎ番号となる。</p><p>最後のお客様が引き継いだ分は、次にここを通る人へ。</p></section>'+link('card','手元の券を確認')}
-function staff(){view.innerHTML='<small>引き継ぎ番号 9681　／　初回の引き継ぎ</small><h2>次のひとりに、どこを勧めますか。</h2><p>あなたが選んだ寄り道が、次の一品になります。店先に残す一枚を選んでください。</p>'+spots.map(([t,s],i)=>'<button class="choice" data-i="'+i+'"><b>'+t+'</b>'+s+'</button>').join('')+'<p class="fine">試作版ではこのブラウザーに保存します。次の人が同じ端末で遊ぶと、あなたが選んだ一枚を受け取ります。</p>';
+function staff(){view.innerHTML='<small>引き継ぎ番号 9681　／　初回の引き継ぎ</small><h2>次のひとりに、どこを勧めますか。</h2><p>あなたが選んだ寄り道が、次の一品になります。店先に残す一枚を選んでください。</p>'+spots.map(([t,s],i)=>'<button class="choice" data-i="'+i+'"><span class="print print'+i+'"></span><b>'+t+'</b>'+s+'</button>').join('')+'<p class="fine">試作版ではこのブラウザーに保存します。次の人が同じ端末で遊ぶと、あなたが選んだ一枚を受け取ります。</p>';
  document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{state.sent=true;state.pick=Number(b.dataset.i);save();go('end')})}
-function end(){view.innerHTML='<section class="store open">'+awning+'<small>第３回 弥生祭　／　出店番号 0</small><h2>本日、開店しました。</h2><p>「あ、在庫が一つ増えました。ありがとうございます！」</p><p>店の名前を探していたあなたが、今は誰かを迎える側にいる。</p><p>会場図に載っていなかったのも当然だ。この店は、誰かが次のひとりに寄り道を選ぶたびに、その人のいる場所に開く。</p><hr><small>本日の店番　あなた</small><h3>取扱商品　'+spots[state.pick][0]+'</h3><p>在庫　1点　／　次のお客様のために取り置き中</p></section><button class="cta" id="handoff">次の人に引き継ぐ</button><p class="fine">今の進行を消し、選んだ寄り道だけを残して最初に戻ります。</p>';
+function end(){view.innerHTML='<section class="store open">'+awning+'<small>第３回 弥生祭　／　出店番号 0</small><h2>本日、開店しました。</h2><p>「あ、在庫が一つ増えました。ありがとうございます！」</p><p>券を使える店を探していたあなたが、今は誰かを迎える側にいる。</p><p>会場図に載っていなかったのも当然だ。この店は、誰かが次のひとりに寄り道を選ぶたびに、その人のいる場所に開く。</p><hr><small>本日の店番　あなた</small><h3>取扱商品　'+spots[state.pick][0]+'</h3><p>在庫　1点　／　次のお客様のために取り置き中</p></section><button class="cta" id="handoff">次の人に引き継ぐ</button><p class="fine">今の進行を消し、選んだ寄り道だけを残して最初に戻ります。</p>';
  $('#handoff').onclick=()=>{if(confirm('選んだ寄り道を残して、次の人のために最初に戻りますか？')){state={previous:state.pick};save();flipped=false;go('top')}}}
 function render(){
  let hash=location.hash.slice(1)||'top';
@@ -77,7 +77,11 @@ function render(){
  if(Object.hasOwn(allowed,hash)&&!allowed[hash])hash='shop';
  if(hash==='stock'&&state.received)hash='receipt';
  if(hash==='staff'&&state.sent)hash='end';
- $('nav').hidden=hash==='top';if(hash!=='top'){state.started=true;state.last=hash;save()}
+ const route=hash;
+ if(hash.startsWith('shop/')) hash='shop';
+ document.body.classList.toggle('browsing',hash==='shop');
+ document.title=hash==='shop'?'零番商店｜北坂戸の寄り道':'出店番号、0番。｜北坂戸団地商店街';
+ $('nav').hidden=hash==='top';if(hash!=='top'){state.started=true;state.last=route;save()}
  if(box.open)box.close();
  const pages={top:start,book,cross,shop,card,stock,receipt,terms,staff,end};
  if(/^q[0-5]$/.test(hash))question(+hash[1]);else if(Object.hasOwn(pages,hash))pages[hash]();else {go('top');return}
@@ -90,5 +94,3 @@ function render(){
 }
 if(view) $('#help').onclick=()=>{modal('<h2>遊び方</h2><p>引換券の店で、取り置いてある商品を受け取りましょう。まず「調査票」の六問を解き、盤面に現れる言葉を店のサイトで検索します。最後まで券を捨てないでください。</p><p>自宅では「現地の手がかり」を開いてください。記号と伝票はゲーム用です。実際の店舗への問い合わせ、住宅・車道・駐車場への立ち入りやシャッターの操作は不要です。歩きながらの操作はお控えください。</p><a href="paper.html">印刷用キット</a><button class="outline" id="reset">進行を消してやり直す</button>');$('#reset').onclick=()=>{if(confirm('0番の記録だけを消しますか？')){state={};flipped=false;save();box.close();go('top')}}};
 if(view){window.onhashchange=render;render()}
-
-

@@ -1,0 +1,17 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>零番商店　調査票・引換券</title><link rel="stylesheet" href="shop.css">
+<style>
+body{margin:auto;max-width:190mm;background:white}section{display:grid;grid-template-columns:1fr 1fr;gap:5mm;padding:4mm}
+h1{font-size:23px;margin:0}h2{font-size:18px;margin:0}article{border:1px solid;padding:3mm;break-inside:avoid;min-width:0;font-size:13px}p,pre{margin:5px 0;font-size:13px;line-height:1.55}pre{padding:5px 0}#ticket{margin:9mm 0}.grid{margin:4mm 0}.grid span{font-size:12px}.grid i,.grid em{font-size:8px}aside{padding:3mm}img{width:25mm;float:right}.back{break-before:page}#spares article{height:49mm;border:1px dashed}.ticket{box-shadow:none}body:before{display:none}
+@media screen and (max-width:600px){section{display:block}article{margin-bottom:10px}}
+@page{size:A4;margin:10mm}@media print{aside{display:none}*{print-color-adjust:exact}section{height:auto}.grid span:not(.on){background:#aaa}}
+#ticket{outline:1px dashed;outline-offset:4px}.notes{padding:4mm;border:1px solid;margin:4mm}.notes p{margin-top:4mm}#spares{grid-template-columns:repeat(3,1fr)}#spares article{height:70mm}#questions article{min-height:76mm}
+</style>
+<aside>1・2ページ目は参加者用、3ページ目は会場用の補充カードです。A4片面で印刷してください。<button onclick="print()">印刷</button> <a href="./">戻る</a></aside>
+<section id="paper"><div><h1>出店番号、0番。</h1><p>第３回 弥生祭　／　取扱店調査票</p><p>六問を解き、番号のマスからひらがなを一つずつ記入してください。券の矢印の順に印の文字を読んで、店のサイトで検索しましょう。</p><div id="ticket"></div><img src="trial.png" alt="自宅版"><p>引換券は切り取って、最後までお持ちください。<br>右のQRは自宅版。会場では受付のQRから始めてください。紙で解いた方も六つの答えをアプリに入力します。</p></div><div><div id="blank"></div><p>数字は伝票番号です。交差するマスは同じ文字になります。アプリの「現地の手がかり」も参照できます。</p><p>安全な場所に立ち止まって解いてください。住宅・車道・駐車場は対象外です。実際の店舗への問い合わせや設備の操作は不要です。</p></div></section>
+<div class="notes"><h2>お客様用メモ　／　引換券の使い方</h2><p>① ２ページ目の伝票を、解きやすいものから順に解きます。現地では実際の景色と伝票を見比べてください。記号や文字はゲーム用で、建物に直接書かれているものではありません。</p><p>② 店のサイトでは「商品名・キーワード」の欄を使います。お知らせやお客様の声も忘れずに。</p><p>③ お取り置き品を照会するときは、前のお客様が立ち寄った場所を、順番にここに書き留めておきましょう。</p><br><hr><br><hr></div>
+<section class="back" id="questions"></section><section class="back" id="spares"></section>
+<script src="case.js"></script><script src="shop.js"></script><script>
+document.querySelector('#blank').innerHTML=grid();document.querySelector('#ticket').innerHTML=ticket();
+clues.forEach(([t,l,q,s,b,h,h2,a,x,y,d],i)=>document.querySelector('#questions').insertAdjacentHTML('beforeend','<article><small>0'+(i+1)+'　'+l+' ／ '+(d?'タテ':'ヨコ')+' '+a.length+'文字</small><h2>'+t+'</h2><p>'+q+'</p><pre>'+b+'</pre></article>'));
+for(let j=0;j<3;j++)for(let [t,s] of spots)document.querySelector('#spares').insertAdjacentHTML('beforeend','<article><small>零番商店　／　次のお客様へ</small><h2>'+t+'</h2><p>'+s+'</p></article>')
+</script></html>

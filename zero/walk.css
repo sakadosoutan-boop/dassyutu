@@ -1,0 +1,31 @@
+main:focus{outline:none}
+.chapter,.solved,.batch small{color:#993525;font-weight:bold;letter-spacing:.08em}
+.batch{margin:24px 0;background:#fffdf4;border:1px solid #c6bea7;box-shadow:2px 4px 0 #40321b12}
+.batch h3{padding:11px 14px;margin:0;background:#eae4d0;font-size:16px}
+.batch h3 small{float:right;max-width:60%;overflow-wrap:anywhere}
+.batch h3:after{content:"";display:block;clear:both}
+.rows a{padding:13px 15px;line-height:1.5}
+.rows a:hover,.grid a:hover{background:#fee5bc}
+.rows strong{font-size:14px}
+.board{background:#173f40;color:#fffbe5;text-align:center;padding:14px;margin:15px auto;outline:1px solid #f1e2b2;outline-offset:-6px}
+.board .figure3{width:max-content;margin:auto;text-align:left}.board small{display:block;color:inherit}
+main pre,.board pre{text-align:center;font:700 clamp(16px,4.8vw,22px)/1.85 "MS Gothic",monospace;letter-spacing:.12em;border-block:1px dashed;margin:10px 0;overflow-wrap:anywhere}
+.board pre{border:none;margin:0}
+main .grid span{font-size:clamp(14px,4vw,23px)}
+.grid a{width:100%;height:100%;display:grid;place-items:center;text-decoration:none;padding-top:4px}
+.grid span i,.grid span em{font-size:clamp(8px,2.3vw,12px);pointer-events:none}
+.ticket p{letter-spacing:.08em}
+.ticket .signs{display:grid;grid-template-columns:repeat(4,1fr);letter-spacing:0}
+.serial b,.serial .signs{width:33cqw;text-align:center}
+.serial b{letter-spacing:0;font-family:monospace}
+.keys{display:grid;grid-template-columns:1fr 1fr}
+.keys button{font-size:17px;min-height:54px}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:10px;font:700 16px/1.6 monospace}
+.choice{display:flow-root}
+#unpack .writing:not([hidden]){padding:7%;font-size:16px;line-height:1.7}
+#unpack small{display:block}
+#info{overflow-wrap:anywhere}
+nav a{font-size:clamp(11px,3.1vw,14px)}
+.intro blockquote{margin:16px 0;border-left:3px solid var(--red);padding-left:15px;font-family:"Yu Mincho",serif}
+@media(max-width:390px){.lines{grid-template-columns:1fr}.rows a{gap:8px}.rows strong{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.slip,.batch,.intro,.receipt{animation:arrive .3s ease-out both}.batch:nth-of-type(2){animation-delay:.05s}.batch:nth-of-type(3){animation-delay:.1s}@keyframes arrive{from{opacity:.6;transform:translateY(6px)}}}

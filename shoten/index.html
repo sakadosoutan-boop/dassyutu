@@ -1628,6 +1628,16 @@ w-b{white-space:nowrap}
 body.big .dev:only-child .pol.big{width:min(72%,calc((100dvh - 416px)*.82))}
 @media(max-width:350px){body.big .dev:only-child .pol.big{width:142px}}
 
+/* 12/26 注文書の日付：欄の名前は、湯のみの跡でにじんで読めない（2077年の部屋でだけ、「書いた日」と読める） */
+.dlb{position:relative}
+.dlb b{font-weight:inherit;color:transparent;text-shadow:0 0 6px rgba(70,45,20,.6);transition:color 2s,text-shadow 2s;user-select:none;-webkit-user-select:none}
+.dlb .stain{position:absolute;left:-12px;top:-24px;width:78px;height:78px;pointer-events:none;transition:opacity 2s}
+.dlb.clear b{color:var(--shu);text-shadow:none}.dlb.clear .stain{opacity:.15}
+.date.hl::after{content:"";position:absolute;left:-8px;right:-8px;top:-3px;bottom:-5px;border:2.5px solid var(--shu);border-radius:50%;transform:rotate(-1.5deg);animation:hlin .7s ease-out both}
+.c-order .date{font-size:clamp(16px,5vw,21px)}.c-order .ukebo .date{font-size:clamp(15px,4.5vw,19px)}
+.c-order.noadd .row:has(.dlb)~.row:nth-last-child(2){display:none}
+@media(max-width:340px){.ophoto .date{font-size:14.5px}}
+
 </style></head><body>
 <!-- 起動の一瞬：〇の中から、だれかがのぞく -->
 <div id="boot" aria-hidden="true"><div class="bt"><svg viewBox="0 0 200 200"><circle class="bt-in" cx="100" cy="100" r="74"/><g class="bt-eyes"><g class="bt-e"><ellipse cx="78" cy="102" rx="11" ry="12"/><ellipse class="pu" cx="78" cy="102" rx="3.600" ry="10"/></g><g class="bt-e"><ellipse cx="122" cy="102" rx="11" ry="12"/><ellipse class="pu" cx="122" cy="102" rx="3.600" ry="10"/></g></g><circle class="bt-ring" cx="100" cy="100" r="74" pathLength="100"/></svg></div></div>
@@ -1749,7 +1759,7 @@ body.big .dev:only-child .pol.big{width:min(72%,calc((100dvh - 416px)*.82))}
 
 <script>
 (function(){
-const VMAP={"いらっしゃいませ。": "w00.mp3", "……あら。お客さんじゃ、なさそうですね。": "w01.mp3", "今日一日、この店で働いてくれる人。でしょう？第〇商店へ、ようこそ。": "w02.mp3", "わたしは、この店の帳簿です。ええ、しゃべるノートなんです。": "w03.mp3", "この店にはね、店主がいないんですよ。のれんをくぐってくれた人が、その日の店員さん。": "w04.mp3", "うちで扱うのは、「なくしたもの」。もう見られなくなった、街の景色です。": "w05.mp3", "この街も、50年でずいぶん変わりましたから。": "w06.mp3", "店を開けるのは、50年に一度だけ。開けたら、その年度の終わりに閉めます。": "w07.mp3", "前に開けたのが、1976年度。そして今年が、2026年度。": "w08.mp3", "次は……また、ずっと先ですね。": "w09.mp3", "開いている年どうしは、この帳簿でつながっていて。だから、よその年からも注文が届くんです。": "w10.mp3", "仕入れた景色は、50年後の注文に使います。": "w11.mp3", "それと、大事なきまりがひとつ。": "w12.mp3", "なくした景色は、それをまだ持っている人からしか、仕入れられません。": "w13.mp3", "仕入れ帳に書けるのも、持っている、その人だけ。店員さんは、読むだけです。ここ、覚えておいてくださいね。": "w14.mp3", "さて、今日のお仕事です。この注文を一件、届けてほしいんです。": "w15.mp3", "日付は、受付の日付印。「77.3.21」とあります。": "w16.mp3", "前に店を開けたのが、1976年度。きっと、そのときの注文が、50年、待っていたんですね。": "w17.mp3", "ご注文は、「あの日の北坂戸を、もう一度見たい」。": "w18.mp3", "手がかりは、注文主さんの思い出が五つ。どれも、この街のどこかです。": "w19.mp3", "思い出の場所を見つけて、注文主さんがつけた呼び名を、わたしに書いてください。五つそろったら、品を選びましょう。": "w20.mp3", "今年の店じまいは、3月31日。あと11日しか、ないんです。": "w21.mp3", "じゃあ、いってらっしゃい。": "w22.mp3", "……お帰りを、お待ちしております。": "w23.mp3", "ご注文の品『まちびらきのころの北坂戸』、50年ごしに、お届けできました。": "w24.mp3", "店員さん、おつかれさまでした。おかげで、いい一日になりました。": "w25.mp3", "それでは……第〇商店、本日の営業は、ここまで。": "w26.mp3", "……書けましたね。": "w27.mp3", "仕入れを、受け付けました。": "w28.mp3", "仕入れ元：2026年度の北坂戸にいた、あなた。": "w29.mp3", "原本を、仕入れ口へ。": "w30.mp3", "……届いた。ほんとうに届いた。": "w31.mp3", "わたしは、まだ小さかった。あの日、家族と弥生祭に来て、": "w32.mp3", "三つの星の下で待ち合わせて、まじょのぼうしを見上げて、": "w33.mp3", "しまへびのトンネルをのぞいて、赤い傘の通りを曲がった。": "w34.mp3", "みんな、おどりの写真ばかり撮っていた。街のほうは、だれも撮らなかった。": "w35.mp3", "あのころのままのものは、もうほとんどない。だから、もう一度だけ見たかった。": "w36.mp3", "仕入れてくれて、ありがとう。きみの字で、ちゃんと届いたよ。": "w37.mp3", "……さあ、のれんの外へ。そこが、わたしの「あの日」だよ。": "w38.mp3", "本日の仕入れ、一件。たしかに、お届けしました。": "w39.mp3", "……わたしも、読みちがえていました。この注文、50年前からじゃなくて、50年後から届いていたんですね。": "w40.mp3", "2026年度の仕入れ帳を、閉じます。": "w41.mp3", "スマホから、顔を上げてください。": "w42.mp3", "50年後のだれかが、いちばん見たかった景色が、いま、目の前にあります。": "w43.mp3", "50年後のだれかが、いちばん見たかった景色。": "w44.mp3", "今日の北坂戸は、2077年には、もう撮れない。": "w45.mp3", "50年前みたいに、この通りがにぎやかになるところを、見たかった。": "w47.mp3", "はじめにお届けした品は、ほんとうは、この注文の品でした。": "w48.mp3", "2件とも、本日お届け済みです。": "w49.mp3", "……もしもし。": "w50.mp3", "…………聞こえますか。": "w51.mp3", "そちらは、何年の、何月何日ですか。": "w52.mp3", "……こちらは、日曜日の…………": "w53.mp3", "……もしもし。第〇商店です。": "w55.mp3", "2026年度の仕入れ、たしかに、こちらに届きました。": "w56.mp3", "50年たっても、ここに、あなたの字が残っています。": "w57.mp3", "……2077年3月21日、日曜日。この通りで、お帰りを、お待ちしております。": "w58.mp3", "……ちがう。それは、わたしの「あの日」じゃない。": "w59.mp3", "……もしもし。……つながった。": "w60.mp3", "こちらは、日曜日の、北坂戸です。": "w61.mp3", "店の前の通りも、広場も、まだ、ちゃんとあります。": "w62.mp3", "でも、50年前のあの日だけは、もう、だれも持っていなくて。": "w63.mp3"};
+const VMAP={"いらっしゃいませ。": "y00.mp3", "……あら。お客さんじゃ、なさそうですね。": "y01.mp3", "今日一日、この店で働いてくれる人。でしょう？第〇商店へ、ようこそ。": "y02.mp3", "わたしは、この店の帳簿です。ええ、しゃべるノートなんです。": "y03.mp3", "この店にはね、店主がいないんですよ。のれんをくぐってくれた人が、その日の店員さん。": "y04.mp3", "うちで扱うのは、「なくしたもの」。もう見られなくなった、街の景色です。": "y05.mp3", "この街も、50年でずいぶん変わりましたから。": "y06.mp3", "店を開けるのは、50年に一度だけ。開けたら、その年度の終わりに閉めます。": "y07.mp3", "前に開けたのが、1976年度。そして今年が、2026年度。": "y08.mp3", "次は……また、ずっと先ですね。": "y09.mp3", "開いている年どうしは、この帳簿でつながっていて。だから、よその年からも注文が届くんです。": "y10.mp3", "仕入れた景色は、50年後の注文に使います。": "y11.mp3", "それと、大事なきまりがひとつ。": "y12.mp3", "なくした景色は、それをまだ持っている人からしか、仕入れられません。": "y13.mp3", "仕入れ帳に書けるのも、持っている、その人だけ。店員さんは、読むだけです。ここ、覚えておいてくださいね。": "y14.mp3", "さて、今日のお仕事です。今年届いた、この注文を一件、届けてほしいんです。": "y15.mp3", "日付のところに、手書きで「77年3月21日」。何の日付かは、にじんで読めません。": "y16.mp3", "今年届いたご注文なのに、77年。きっと、見たい日のことですね。1977年の、3月21日。": "y17.mp3", "ご注文は、「あの日の北坂戸を、もう一度見たい」。": "y18.mp3", "手がかりは、注文主さんの思い出が五つ。どれも、この街のどこかです。": "y19.mp3", "思い出の場所を見つけて、注文主さんがつけた呼び名を、わたしに書いてください。五つそろったら、品を選びましょう。": "y20.mp3", "今年の店じまいは、3月31日。あと11日しか、ないんです。": "y21.mp3", "じゃあ、いってらっしゃい。": "y22.mp3", "……お帰りを、お待ちしております。": "y23.mp3", "ご注文の品『まちびらきのころの北坂戸』、たしかに、お届けできました。": "y24.mp3", "店員さん、おつかれさまでした。おかげで、いい一日になりました。": "y25.mp3", "それでは……第〇商店、本日の営業は、ここまで。": "y26.mp3", "……書けましたね。": "y27.mp3", "仕入れを、受け付けました。": "y28.mp3", "仕入れ元：2026年度の北坂戸にいた、あなた。": "y29.mp3", "原本を、仕入れ口へ。": "y30.mp3", "……届いた。ほんとうに届いた。": "y31.mp3", "わたしは、まだ小さかった。あの日、家族と弥生祭に来て、": "y32.mp3", "三つの星の下で待ち合わせて、まじょのぼうしを見上げて、": "y33.mp3", "しまへびのトンネルをのぞいて、赤い傘の通りを曲がった。": "y34.mp3", "みんな、おどりの写真ばかり撮っていた。街のほうは、だれも撮らなかった。": "y35.mp3", "あのころのままのものは、もうほとんどない。だから、もう一度だけ見たかった。": "y36.mp3", "仕入れてくれて、ありがとう。きみの字で、ちゃんと届いたよ。": "y37.mp3", "……さあ、のれんの外へ。そこが、わたしの「あの日」だよ。": "y38.mp3", "本日の仕入れ、一件。たしかに、お届けしました。": "y39.mp3", "……わたしも、読みちがえていました。77年は、見たい日じゃなくて、書いた日だったんですね。": "y40.mp3", "2026年度の仕入れ帳を、閉じます。": "y41.mp3", "スマホから、顔を上げてください。": "y42.mp3", "50年後のだれかが、いちばん見たかった景色が、いま、目の前にあります。": "y43.mp3", "50年後のだれかが、いちばん見たかった景色。": "y44.mp3", "今日の北坂戸は、2077年には、もう撮れない。": "y45.mp3", "50年前みたいに、この通りがにぎやかになるところを、見たかった。": "y47.mp3", "はじめにお届けした品は、ほんとうは、この注文の品でした。": "y48.mp3", "2件とも、本日お届け済みです。": "y49.mp3", "……もしもし。": "y50.mp3", "…………聞こえますか。": "y51.mp3", "そちらは、何年の、何月何日ですか。": "y52.mp3", "……こちらは、日曜日の…………": "y53.mp3", "……もしもし。第〇商店です。": "y55.mp3", "2026年度の仕入れ、たしかに、こちらに届きました。": "y56.mp3", "50年たっても、ここに、あなたの字が残っています。": "y57.mp3", "……2077年3月21日、日曜日。この通りで、お帰りを、お待ちしております。": "y58.mp3", "……ちがう。それは、わたしの「あの日」じゃない。": "y59.mp3", "……もしもし。……つながった。": "y60.mp3", "こちらは、日曜日の、北坂戸です。": "y61.mp3", "店の前の通りも、広場も、まだ、ちゃんとあります。": "y62.mp3", "でも、50年前のあの日だけは、もう、だれも持っていなくて。": "y63.mp3"};
 const BLUR={"q1": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCABYAEgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD0YU49KYDS5rE1Kl2MqawrlPmNdDMu4VlXMPPSmIzEXmtG1XkVAsOG6Vet48YoA0LfgVZzVePgVJupASZoqLfRQA3dS7qrGYetJ5w9aALLHIqrMgNO84etQyTj1pgReWM1YiAFVTOuetPW4HrQBeDACmtLiqjXI9aryXQ9aALzXAHeisZ7vnrRQMU6gPWm/wBoj1rnXumx1qB7xh3ptEpnUHUhjrVeTUh61zTX7etQvfN61BZ0n9pDP3qeuoj+9XKfbT60oviO9MR1TaiPWoHv8965tr8+tMN+fWgDojeZ70Vzv273ooGbMlucdKpTQkV0UkAx0qhcQDniq5jOxz8iEVAwNak8WD0qnJHU3KsymQaTmrBTmnLFmncWpU2saQo1aSW4PapPsgI6UXAxirCitZrL2oqtCdTrmkBFVJiDURmPrTGlzWDNivNHk1VeD2q+WBqM4qbjsZrQEUqx4NXWUUwR81cWSxsa1OoFIEpwGKuxNx4jBop6UUxDHOKgaQg0UVLLGedTTMaKKiwxBLk1Yj5ooqkJlhV4oK0UVoiGAFFFFMR//9k=", "q2": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCABYAEgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD0LFGKfijFYmpERgVWnkC1ZlbatYepXYQHmhCLIuhu61dt5QwrjhqP73G6t7TbreBzTYG6OlFNjbK0+pGJiilopgLQTxSZqOWUKtIZVvpgiHmuL1m/wTzW7q15tU81wOsXZZ25q0SwW+Pnda6nRrzO3mvO0nPmda6bRrvBXmm0JHptpLuQc1brC0y63IOa2UfIqCiSim5ooGNLcVQvZtqHmrLNxWVqL/IaBHOaxdk7hmuNvnLsa6HVXJY1zswyxp3CxQCkNWvpspRhVAR81fs0+YU7isdvpFycDmunt5dyiuN0kEYrqrQnaKljNDdRUYaigCNnGKyNSf5DUpvAR1rM1C4yp5oA5vUjljWO6ZNaV6+XNUhikxog8urlknzioWwKsWjDeKEM6rS0AAro4CAormtOkwBWylwAOtMk094orN+1j1ooEYAvDjrVa6udynms1br3pJJ9w607CK1y+WNVTJipZWyaqSGk0WDzc1ZtJPmFZxyTVy1BBFOwjp7KfCjmtD7ScdaxLRiAK0FJIoEyw10fWiqrA0UCOSS4PrU6ykiiirACc1BKKKKkohVcmr9snSiikwRrWw6VpxLkUUUiWOKUUUUAf//Z", "q3": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCABYAEgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD0qR9oqlNcgd6kunwDWFd3JUnmsLGhcluAe9VJZAaz2vOetRm7z3p2GTzNVN+tOacHvUZbNMQwinL1pKVetMCdKKRKKAOuvPumuZ1B9pNdFeSDaa5TVZMZqUBmTXOD1qD7Z71RupyGPNVvPOetUM2lu8nrViObd3rBjmOetaFs5OKANVWzT1qGLkVMKBEqmimg4opAbNxeZU81zupTbs81YkmJHWs26y2aEguYd0SWNVhnNaMsBY9KatofSpcrDRXiBzWna8YqJLUjtVmOPbQpXCxejfAqYPmqSk1NHk1QiyDminxx5FFIYxxxVWVRU0koAqlLOM9auxm2IYxmnqiiqzXA9ab9px3rnmmaRZe2rRsFVEuc96sxyZogmORII6mRQKappHfaK1JLqSKoorJkuyp60UWAZLNx1qhNNzUrk4qnNmtCbDWn96aJs96rSNg01X5qGi0aMclXoZayI3q5DJSSBmxG/FNlbiq8cvFK8vFMCtMTmikkYE0UxE7pxVG4XGaKKoRmy9aatFFQykSoasxNRRSGW1fAprymiimhMiMlFFFUSf/Z", "q4": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCABYAEgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwC4r1Oj1WjUmrSRHFYnXzEokpryZFIYyKjZSKAuQT/NVCSLJq9Iai4JpkNFVYKnjTbU6quKRgBQLlJY5NooqsSRRSFYnhkGa0YnUiuZjuiD1q7FfEDrQK5unaRVeXbiqa3uR1pHusjrQFyO4bGapmbBp88uc1UJyaCky6k9SCQGqKkiniTFA7l0YNFVRPiigLmcqmp4w1WRa+1TJbe1BFiBA1Pw2KuJa+1S/ZeOlDCxkupNNWMk1qPa47UxbfnpSuUUxCcUx4yK11txjpUUtuPSgTMggiirrw80UxGgIh6U9UAqPzhSedSGW0AFPJXFUhPSmfigCWVgKriQZqKabjrVXzjupFGukgIpkhBFVoXJqxtJFMTKzjmipzFRQTYpAtTgGNXxZH0p4tMdqLjKAU0HIFXHh21TmIWi4FeU1XB+aiaXFVvO5pDTNa3cCryyrisKKcjvUxuiB1pXFc1jMvrRWDJfYPWiqsFzvPs49KZJCAOlFFQMz7kYBrFvHxmiimSzGuJTk81XEhJoopsRbhORT5eFoorFvUDMuJSCeaKKK6I7CP/Z", "q5": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCABYAEgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDEY7aiacL3p9ydoNY1zcFSeaySLbNP7WPWni7HrXPG6OetKLtvWq5SeY6IXY9aPtY9a5/7W3rS/az60cocxuPdAjrVZ7gE9ayjdn1pPtBPek4jUjT88etFZgmNFSM6a9TCmucvAdxrrL6P5TXM3qfMauJMjKIOaUA1KU5pQldCRztkWDRzU2ymlKLBcj5pygk04JUsceTWckaQY1UNFXEh4orA3SOvvU+U1zF8nzGusvV+U1zV8vzGqi9SZIxynNKEqfy8tViK1Ldq6UzmaKXl00pWv9hbHSoJbUr2p3CxnhOaniTmgpg1NCOaymaQRPHHRVmFOKK5zoR0t8nymuZvl+Y11t+vymuWvV+c1S3JZTgg3v0rdsdO3gcVQsIgziuz0q1BUcVtfQyS1KP9k/J92sq/07YDxXf/AGRdnSsPVrYBTxSUhuJ55cw7GPFRw/erR1KMK5rPjHzUpsII0YOlFEHQUVibHWagPkNcpfHEhrrdR4Q1x+othzVLcT2JtPcCQV2+kSrtWvObW42OOa6nTNSCgc1q1oZJ6ndGVfL61gavMu1uaY2qjy/vVhanqW7PzUkimzH1JwXNZ8f3qddXG9jzUcTc1MwgaUPQUUkLcUVkanXamfkNcVqR+c0UVoiHsZYlKtWha3pXHNFFbo52XW1Ftn3qzbq8LE80UU7BcpGQsanhPIoorGobUzRhbiiiisDVn//Z", "in": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAyABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDgHheKXC81aVbiSMLnA+tV1E0jbi6HHG6r6xHyN32s78/dGBxUxjKS0KlKMXqVJbNhGzMc4GaYLEEA89KtiKI7zLMxIU7QW6ntVOM25X95dTBh6HilKMohGSkNjVX+VYSnbk960o9Nby1lYJsLBceYMk5qvbRh4WlYyOAwJfPAA68VqwS2DwLm5j3bwADxxnnrTTsgauyhLbNAG3InKdQc9TVNjKmFVY2AHXFb8thJd2cskO2QJH1VskD6fjXOgxplWtwSD60pPmY4qyNMWbwO8MgwSOgwQPyNSQaK2zfHIGweAwrJh1KaLGQjD3GK1LfxAqoA9uR7qc1m1JGicWSy2t4yNDGFYj7yo/P5Vk3EDrO6mOUYOPumultdc0qSJ1mkMbkdHQ8/jWdJc2bSMRCHyfvLMvP51MXJbobUXszmxThRRW5iFIaKKAP/2Q=="};
 /* ===== 日本語の改行（文節で折り返す）=====
    BudouX（Google, Apache-2.0）の日本語モデルで文節の切れ目を求め、<wbr> を入れる。
@@ -1882,9 +1892,9 @@ const OP=[
  {sfx:'page',sub:'それと、大事なきまりがひとつ。',d:3600,shot:'rule',ch:'店のきまり'},
  {sfx:'stamp',sub:'なくした景色は、\nそれをまだ持っている人からしか、\n仕入れられません。',d:5800},
  {k30:1,sub:'仕入れ帳に書けるのも、\n持っている、その人だけ。\n店員さんは、読むだけです。\nここ、覚えておいてくださいね。',d:7200},
- {sfx:'page',sub:'さて、今日のお仕事です。\nこの注文を一件、\n届けてほしいんです。',d:5200,shot:'order',ch:'今日のおしごと'},
- {k30:1,sub:'日付は、受付の日付印。\n「77.3.21」とあります。',d:4800,shot:'zoom'},
- {k30:1,sub:'前に店を開けたのが、1976年度。\nきっと、そのときの注文が、\n50年、待っていたんですね。',d:6200},
+ {sfx:'page',sub:'さて、今日のお仕事です。\n今年届いた、この注文を一件、\n届けてほしいんです。',d:5200,shot:'order',ch:'今日のおしごと'},
+ {k30:1,sub:'日付のところに、手書きで\n「77年3月21日」。\n何の日付かは、にじんで読めません。',d:6200,shot:'zoom'},
+ {k30:1,sub:'今年届いたご注文なのに、77年。\nきっと、見たい日のことですね。\n1977年の、3月21日。',d:6200},
  {k30:1,sub:'ご注文は、\n「あの日の北坂戸を、\nもう一度見たい」。',d:5200,shot:'wish'},
  {sub:'手がかりは、\n注文主さんの思い出が五つ。\nどれも、この街のどこかです。',d:5600,shot:'five'},
  {k30:1,sub:'思い出の場所を見つけて、\n注文主さんがつけた呼び名を、\nわたしに書いてください。\n五つそろったら、品を選びましょう。',d:7600,shot:'steps'},
@@ -1896,7 +1906,7 @@ const OP=[
 
 const FAKE=[
  {sfx:'fanfare',sub:'',d:1800,shot:'confetti'},
- {sub:'ご注文の品\n『まちびらきのころの北坂戸』、\n50年ごしに、お届けできました。',d:5800},
+ {sub:'ご注文の品\n『まちびらきのころの北坂戸』、\nたしかに、お届けできました。',d:5800},
  {sub:'店員さん、おつかれさまでした。\nおかげで、いい一日になりました。',d:5000},
  {sfx:'noren',sub:'それでは……\n第〇商店、本日の営業は、ここまで。',d:5200,shot:'norenoff'},
  {sub:'',d:1200,shot:'black'}
@@ -1912,7 +1922,7 @@ const SHIIRE=[
 
 const ROOM=[
  {sfx:'hum',sub:'',d:2400,shot:'room'},
- {sub:'',d:3400,shot:'unstain',who:''},
+ {sub:'',d:6200,shot:'unstain',who:''},
  {who:'注文主',sub:'……届いた。ほんとうに届いた。',d:4200,shot:'room2'},
  {who:'注文主',sub:'わたしは、まだ小さかった。\nあの日、家族と弥生祭に来て、',d:5000},
  {who:'注文主',sub:'三つの星の下で待ち合わせて、\nまじょのぼうしを見上げて、',d:5000},
@@ -1922,22 +1932,40 @@ const ROOM=[
  {who:'注文主',sub:'仕入れてくれて、ありがとう。\nきみの字で、ちゃんと届いたよ。',d:5400},
  {who:'注文主',sub:'……さあ、のれんの外へ。\nそこが、わたしの「あの日」だよ。',d:5600},
  {sfx:'bell',who:'帳簿',sub:'本日の仕入れ、一件。\nたしかに、お届けしました。',d:4600,shot:'room3'},
- {who:'帳簿',sub:'……わたしも、読みちがえていました。\nこの注文、50年前からじゃなくて、\n50年後から届いていたんですね。',d:6400},
+ {who:'帳簿',sub:'……わたしも、読みちがえていました。\n77年は、見たい日じゃなくて、\n書いた日だったんですね。',d:6400},
  {who:'帳簿',sub:'2026年度の仕入れ帳を、閉じます。',d:4200}
 ];
 
 const LETTER='あの日のきみへ\n\nきょう、きみは家族と弥生祭に来て、\n三つの星の下で待ち合わせをして、\nとんがり帽子の塔を見上げたね。\n\nおどりばかり見ていたでしょう。\nわたしも、そうだった。\n\nでもね、50年たつと、\nいちばん見たくなるのは、\nおどりのうしろにあった、ふつうの街なんだ。\nだから、今日の街を、少しだけおぼえていて。\n\n約束どおり、また来たよ。';
 
 /* ===== 音（Web Audioで合成。音声ファイルなし） ===== */
-const SND={ctx:null,master:null,on:true,loops:[]};
-function audioInit(){
-  if(SND.ctx)return;
-  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;SND.ctx=new C();SND.master=SND.ctx.createGain();SND.master.gain.value=.8;SND.master.connect(SND.ctx.destination);}catch(e){SND.ctx=null}
-}
-/* 画面を閉じている間は音を止め、もどったら鳴らす（iPhoneの電話・ロックの後に無音のままになるのも防ぐ） */
-function sndWake(){const c=SND.ctx;if(c&&!document.hidden&&c.state!=='running'&&c.state!=='closed')try{c.resume().catch(()=>{})}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(SND.ctx&&SND.ctx.state==='running')try{SND.ctx.suspend().catch(()=>{})}catch(e){}}else sndWake()});
-document.addEventListener('pointerdown',sndWake,true);
+const SND={ctx:null,master:null,on:true,loops:[],live:new Set(),dead:false,away:false};
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
+function sndMake(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;const c=new C(),m=c.createGain();m.gain.value=.8;m.connect(c.destination);SND.ctx=c;SND.master=m;SND.dead=false;SND.away=false;return true}
+function audioInit(){if(SND.ctx){sndWake();return}try{sndMake()}catch(e){SND.ctx=null}}
+/* 音が止まったときの立てなおし。
+   iPhoneは、電話・ロック・ほかのアプリの音などで音の出口が「中断」になり、もどっても無音のままのことがある。
+   ①まず resume する ②だめなら、次に画面にさわったときに音の出口を作り直し、BGM・環境音・話しかけの声を続きから鳴らす。
+   resume と作り直しは、指をはなした時（touchend / click）でないと iPhone が受けつけない。 */
+function sndWake(){const c=SND.ctx;if(c&&!document.hidden&&c.state!=='running'&&c.state!=='closed')try{const p=c.resume();p&&p.catch&&p.catch(()=>{})}catch(e){}}
+function sndRebuild(){
+  const old=SND.ctx,live=[...SND.live],v=typeof voiceHold==='function'?voiceHold():null;
+  live.forEach(h=>h.stop());
+  try{if(!sndMake())return false}catch(e){SND.ctx=old;return false}
+  sndWake();if(old)try{const p=old.close();p&&p.catch&&p.catch(()=>{})}catch(e){}
+  if(SND.on){live.forEach(h=>{h.stop=loopRaw(h.kind)});try{bgmStopNow();BGM.kind='';bgmAuto()}catch(e){}if(v)voiceBack(v)}
+  return true}
+let sndT=0,sndSeen=-1,sndStill=0;
+function sndTouch(){const c=SND.ctx;if(!c)return;if(SND.dead||SND.away){sndRebuild();return}
+  if(c.state==='running')return;sndWake();clearTimeout(sndT);sndT=setTimeout(()=>{if(SND.ctx===c&&!document.hidden&&c.state!=='running')SND.dead=true},500)}
+['touchend','click','keydown'].forEach(t=>document.addEventListener(t,sndTouch,true));
+/* 動いているはずなのに時計が進まない音の出口を見つける */
+setInterval(()=>{const c=SND.ctx;if(!c||document.hidden||c.state!=='running'){sndSeen=-1;sndStill=0;return}
+  if(c.currentTime===sndSeen){if(++sndStill>=2)SND.dead=true}else sndStill=0;sndSeen=c.currentTime},1000);
+/* 画面を閉じている間は音を止め、もどったら鳴らす */
+function sndBack(){if(document.hidden)return;[0,300,1200].forEach(d=>setTimeout(sndWake,d))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!SND.ctx)return;if(IOS)SND.away=true;if(SND.ctx.state==='running')try{SND.ctx.suspend().catch(()=>{})}catch(e){}}else sndBack()});
+window.addEventListener('pageshow',sndBack);window.addEventListener('focus',sndBack);
 function noiseBuf(sec,brown){const c=SND.ctx,n=Math.floor(c.sampleRate*sec),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(brown){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w}return b}
 function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)}
 function tone(f,type,t,a,peak,dec,glide){const c=SND.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(glide)o.frequency.exponentialRampToValueAtTime(glide,t+a+dec);env(g,t,a,peak,dec);o.connect(g).connect(SND.master);o.start(t);o.stop(t+a+dec+.05)}
@@ -1960,8 +1988,11 @@ const SFX={
   gong(){const t=SND.ctx.currentTime;[0,1.1].forEach(d=>{tone(262,'sine',t+d,.004,.34,1.9);tone(262*2.76,'sine',t+d,.003,.08,.8);tone(262*5.4,'sine',t+d,.002,.03,.3)})},
   chime(){const t=SND.ctx.currentTime;[784,988,1175,1568].forEach((f,i)=>tone(f,'sine',t+i*.18,.01,.16,1.6))}
 };
-function sfx(n){if(!SND.on||!SND.ctx||!SFX[n])return;try{if(SND.ctx.state==='suspended')SND.ctx.resume();SFX[n]()}catch(e){}}
-function loop(kind){
+function sfx(n){if(!SND.on||!SND.ctx||!SFX[n])return;try{if(SND.ctx.state!=='running')sndWake();SFX[n]()}catch(e){}}
+/* 鳴りつづける音。音の出口を作り直したときや、消音をもどしたときに、同じ音を鳴らし直せるように覚えておく */
+function loop(kind){const h={kind,stop:loopRaw(kind)};SND.live.add(h);return ()=>{SND.live.delete(h);h.stop()}}
+function loopsBack(){SND.live.forEach(h=>{h.stop();h.stop=loopRaw(h.kind)})}
+function loopRaw(kind){
   if(!SND.on||!SND.ctx)return ()=>{};
   const c=SND.ctx,out=c.createGain();out.gain.value=.0001;out.connect(SND.master);out.gain.exponentialRampToValueAtTime(1,c.currentTime+1.5);
   const nodes=[];let timer=null;
@@ -1975,10 +2006,10 @@ function loop(kind){
     let beat=0;const pat=[1,0,1,1,1,0,1,0];
     timer=setInterval(()=>{if(!SND.on)return;const t=c.currentTime;if(pat[beat%8]){const o=c.createOscillator(),gg=c.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(48,t+.25);env(gg,t,.004,beat%4===0?.55:.3,.35);o.connect(gg).connect(out);o.start(t);o.stop(t+.4)}if(beat%16===14){const o=c.createOscillator(),gg=c.createGain();o.type='sine';o.frequency.setValueAtTime(1700,t);o.frequency.linearRampToValueAtTime(2300,t+.25);env(gg,t,.02,.05,.3);o.connect(gg).connect(out);o.start(t);o.stop(t+.4)}beat++},260);
   }
-  const stop=()=>{try{out.gain.cancelScheduledValues(c.currentTime);out.gain.setValueAtTime(out.gain.value,c.currentTime);out.gain.exponentialRampToValueAtTime(.0001,c.currentTime+1.2)}catch(e){}if(timer)clearInterval(timer);setTimeout(()=>nodes.forEach(n=>{try{n.stop()}catch(e){}}),1400);SND.loops=SND.loops.filter(x=>x!==stop)};
+  const stop=()=>{try{out.gain.cancelScheduledValues(c.currentTime);out.gain.setValueAtTime(out.gain.value,c.currentTime);out.gain.exponentialRampToValueAtTime(.0001,c.currentTime+1.2)}catch(e){}if(timer)clearInterval(timer);setTimeout(()=>nodes.forEach(n=>{try{n.stop()}catch(e){}}),1400);setTimeout(()=>{try{out.disconnect()}catch(e){}},1600);SND.loops=SND.loops.filter(x=>x!==stop)};
   SND.loops.push(stop);return stop;
 }
-function stopLoops(){SND.loops.slice().forEach(f=>f())}
+function stopLoops(keep){SND.loops.slice().forEach(f=>f());if(!keep)SND.live.clear()}
 
 /* ===== 読み上げ（試作。本番は録音した声に差し替え） ===== */
 const VOICE={on:false,v:null};
@@ -1999,7 +2030,7 @@ ART.nnoren=(name)=>{const n=[...String(name||'')].length||1;const fs=Math.min(8,
 ART.hanko=`<svg viewBox="0 0 100 100" class="hanko"><g transform="rotate(-8 50 50)"><rect x="8" y="8" width="84" height="84" rx="8" fill="none" stroke="#d33a2c" stroke-width="6"/><text x="50" y="47" text-anchor="middle" fill="#d33a2c" font-family="Shippori Mincho B1" font-weight="800" font-size="26">第〇</text><text x="50" y="78" text-anchor="middle" fill="#d33a2c" font-family="Shippori Mincho B1" font-weight="800" font-size="26">商店</text></g></svg>`;
 ART.stain=`<svg class="stain" viewBox="0 0 80 80"><defs><radialGradient id="st" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="#8a5a2b" stop-opacity="0"/><stop offset=".78" stop-color="#8a5a2b" stop-opacity=".55"/><stop offset=".86" stop-color="#6b4320" stop-opacity=".8"/><stop offset=".9" stop-color="#8a5a2b" stop-opacity="0"/></radialGradient><radialGradient id="st2" cx=".45" cy=".55" r=".5"><stop offset="0" stop-color="#a0703d" stop-opacity=".5"/><stop offset="1" stop-color="#a0703d" stop-opacity="0"/></radialGradient></defs><circle cx="40" cy="40" r="38" fill="url(#st)"/><ellipse cx="36" cy="44" rx="20" ry="16" fill="url(#st2)"/></svg>`;
 ART.order=(clean)=>`<div class="doc" style="margin:0;box-shadow:none;border:0;padding:0"><h3>ご注文書</h3>
-<div class="row"><span>ご注文日</span><span><span class="date">${clean?'2077年':''}3月21日<span class="dow">（日）</span><span class="dater">${ART.dater('77.3.21','受付')}</span></span></span></div>
+<div class="row drow"><span class="dlb"${clean?'':' role="img" aria-label="何の日付なのか、湯のみの跡でにじんで読めません"'}><b>■■■■</b>${ART.stain}</span><span><span class="date">77年3月21日<span class="dow">（日）</span></span></span></div>
 <div class="row"><span>お届け先</span><span>第〇商店 気付</span></div>
 <div class="row"><span>ご注文の品</span><span class="hw">あの日の北坂戸を、もう一度見たい。</span></div>
 <div class="row"><span>添え書き</span><span class="hw" style="font-size:15px">思い出を五つ、書いておきます。<br>呼び名は、子どものころのわたしが勝手につけたものです。</span></div>
@@ -2143,7 +2174,7 @@ const SH={
   y4(s){const t=s.querySelector('.thr');if(t)t.style.strokeDashoffset=0},
   rule(s){s.innerHTML=`<div class="scene"><video class="ph rz" src="vid/r_counter.mp4" poster="img/real_counter.jpg" autoplay muted loop playsinline style="filter:brightness(.6)"></video></div><div class="c-rule fade-in">第〇商店のきまり<hr style="border:0;border-top:1px solid #d8ccb2;margin:10px 0">なくしたものは、<br>それを<span style="color:#d33a2c">まだ持っている人</span>からしか、<br>仕入れられない。<br><span style="font-size:13px;color:#6b6358">仕入れ帳に書けるのは、その景色を<br>いま持っている人だけ。店員は書けません。</span>${ART.hanko}</div>`;propIn(s)},
   order(s){s.innerHTML=`<div class="scene"><video class="ph rz" src="vid/r_counter.mp4" poster="img/real_counter.jpg" autoplay muted loop playsinline style="filter:brightness(.6)"></video></div><div class="c-order fade-in">${ART.order(false)}</div>`;propIn(s)},
-  zoom(s){const o=s.querySelector('.c-order');if(o){o.style.transformOrigin='92% 9%';o.classList.add('zoomdate');const d=o.querySelector('.dater');if(d)setTimeout(()=>d.classList.add('glow'),900)}},
+  zoom(s){const o=s.querySelector('.c-order');if(o){o.style.transformOrigin='40% 16%';o.classList.add('zoomdate');const d=o.querySelector('.date');if(d)setTimeout(()=>d.classList.add('hl'),900)}},
   zoomw(s){const o=s.querySelector('.c-order');if(o){const w=o.querySelector('.dow');if(w)w.classList.add('hl')}},
   wish(s){const o=s.querySelector('.c-order');if(o){o.classList.remove('zoomdate');o.style.transition='transform 1s';o.style.transform='scale(1)';const r=o.querySelectorAll('.row')[2];if(r)r.style.background='rgba(243,200,80,.25)'}},
   five(s){s.innerHTML=`<div class="scene"><video class="ph rz" src="vid/r_counter.mp4" poster="img/real_counter.jpg" autoplay muted loop playsinline style="filter:brightness(.6)"></video></div><div class="c-center"><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%;max-width:360px">${MEM.map((m,i)=>`<div class="fade-in" style="animation-delay:${i*.45}s;text-align:center"><svg viewBox="0 0 48 48" style="width:100%;background:#f3ead2;border-radius:50%;padding:8px"><use href="#${m.ic}"/></svg><div style="font:600 12px BIZ UDPGothic;opacity:.75;margin-top:6px">${m.f}</div></div>`).join('')}</div></div>`;propIn(s)},
@@ -2156,7 +2187,7 @@ const SH={
   glow(s){s.querySelectorAll('.cell.c').forEach(c=>{c.style.transition='all .8s';c.style.background='#ffe3dc';c.style.boxShadow='0 0 0 4px rgba(211,58,44,.25)'})},
   stamp26(s){const o=s.querySelector('.c-order');if(o){const d=document.createElement('div');d.style.cssText='position:absolute;right:2px;bottom:58px;width:104px';d.innerHTML=ART.stamp('仕入済',shName(),'第〇商店',null,true);d.firstChild.classList.add('stampin');o.appendChild(d)}},
   room(s){s.innerHTML=`<div class="scene fade-in"><video class="ph rz" src="vid/r_room.mp4" poster="img/real_room.jpg" autoplay muted playsinline style="animation:rzin 16s ease-out both"></video></div><div class="dust">${Array.from({length:26},()=>`<i style="left:${Math.random()*100}%;top:${20+Math.random()*60}%;animation-delay:${Math.random()*6}s"></i>`).join('')}</div>`},
-  unstain(s){const d=document.createElement('div');d.className='c-order fade-in';d.style.top='18%';d.innerHTML=ART.order(false);s.appendChild(d);setTimeout(()=>{const r=document.createElement('div');r.className='row ukebo';r.innerHTML='<span>受付簿</span><span class="date">2077年3月21日（日）</span>';const rows=d.querySelectorAll('.row');rows[0].after(r);const g=d.querySelector('.dater');if(g)g.classList.add('glow');sfx('chime')},900);setTimeout(()=>{const nm=[...d.querySelectorAll('.row')].pop();const h=nm&&nm.querySelector('.hw');if(h){h.textContent=String.fromCharCode(0x3086,0x3000,0x308a,0x3000,0x306e);h.style.transition='color 2.4s,text-shadow 2.4s';h.style.color='var(--ink)';h.style.textShadow='none'}},2400)},
+  unstain(s){const d=document.createElement('div');d.className='c-order fade-in';d.style.top='18%';d.innerHTML=ART.order(false);d.classList.add('noadd');s.appendChild(d);setTimeout(()=>{const l=d.querySelector('.dlb');if(l){l.querySelector('b').textContent='書いた日';l.classList.add('clear')}sfx('chime')},900);setTimeout(()=>{const r=document.createElement('div');r.className='row ukebo';r.innerHTML='<span>きょう</span><span class="date">2077年3月21日（日）</span>';const rows=d.querySelectorAll('.row');if(rows[0])rows[0].after(r)},1900);setTimeout(()=>{const nm=[...d.querySelectorAll('.row')].pop();const h=nm&&nm.querySelector('.hw');if(h){h.textContent=String.fromCharCode(0x3086,0x3000,0x308a,0x3000,0x306e);h.style.transition='color 2.4s,text-shadow 2.4s';h.style.color='var(--ink)';h.style.textShadow='none'}},2400)},
   room2(s){s.querySelectorAll('.c-order').forEach(o=>{o.classList.remove('fade-in');o.classList.add('fade-out')})},
   room3(s){const sc=s.querySelector('.scene');if(sc){sc.style.transition='filter 3s';sc.style.filter='brightness(1.3) saturate(1.2)'}},
   inside(s){s.innerHTML=`<div class="scene" id="nin"><img class="ph rz" src="img/real_inside.jpg" alt="" style="transform-origin:50% 45%"></div><div class="scene" id="whi" style="background:#fffaf0;opacity:0"></div>`},
@@ -2196,7 +2227,7 @@ const need=()=>st.ver==='30'?['q3','q4','q5']:MEM.map(m=>m.id);
 const allSolved=()=>need().every(id=>st.solved[id]);
 let toastT=null;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2400)}
-function setSound(on){SND.on=on;if(!on){stopLoops();bgmStopNow();BGM.kind='';stopVoice()}else setTimeout(bgmAuto,0);$('#cSound').innerHTML=`<svg><use href="#${on?'i-sound':'i-mute'}"/></svg><span>${on?'音':'消音'}</span>`;st.snd=on;save()}
+function setSound(on){SND.on=on;if(!on){stopLoops(true);bgmStopNow();BGM.kind='';stopVoice()}else{loopsBack();setTimeout(bgmAuto,0)}$('#cSound').innerHTML=`<svg><use href="#${on?'i-sound':'i-mute'}"/></svg><span>${on?'音':'消音'}</span>`;st.snd=on;save()}
 function setVoice(on){VOICE.on=on&&('speechSynthesis' in window);$('#cVoice').textContent=VOICE.on?'読み上げ 入':'読み上げ 切';if(!VOICE.on)try{speechSynthesis.cancel()}catch(e){}st.voice=VOICE.on;save()}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 
@@ -2249,7 +2280,7 @@ function chip(k){
   else if(k==='hp')openHP();
   else if(k==='big')openBig();
   else if(k==='where')bk('仕入れ口は、のれんの向こう側。2076年度の帳簿が、番号を待っています。\n帳簿に、4けたの番号を書きこんでください。',{w:'mirai'});
-  else if(k==='story'){bk('では、この店のことを、もう一度。');setTimeout(()=>cine(OP.filter(b=>b.yrs),SH,{amb:'room',onEnd:()=>{bk('1976年度と、2026年度。そのまた50年後にも、この店は開きます。\n……注文書の「77」は、どの年度のものなんでしょう。');renderAll()}}),700)}
+  else if(k==='story'){bk('では、この店のことを、もう一度。');setTimeout(()=>cine(OP.filter(b=>b.yrs),SH,{amb:'room',onEnd:()=>{bk('1976年度と、2026年度。そのまた50年後にも、この店は開きます。\n……注文書の「77年」は、どの年度のことなんでしょう。');renderAll()}}),700)}
   else if(k==='rescue')rescueHint();
   else if(k==='extra')openExtra();
   else if(k==='back')renderChips();
@@ -2273,10 +2304,10 @@ function chatIn(text){
    [/きまり|るうる|決まり|ルール/,()=>{bk(rules());if(at('S4'))memoMark('c')}],
    [/なにをする|何をする|つぎ|次|どうすれば|やること|どうする/,()=>todoSay()],
    [/ようび|曜|げつよう|月曜|にちよう/,()=>bk(after?'……曜日。\n店の壁のカレンダーは、ごらんになりましたか。注文書の日付と、くらべてみてください。':'注文書の日付には、曜日まで書いてありますね。几帳面な注文主です。')],
-   [/1977|昭和|しようわ/,()=>bk(after?'1977年……昭和52年。\nわたしは、ずっとその年のご注文だと読んでいました。':'1977年……昭和52年。このご注文の年です。\n店の壁にも、その年の3月のカレンダーが掛かっています。')],
+   [/1977|昭和|しようわ/,()=>bk(after?'1977年……昭和52年。\nわたしは、ずっと、その年の3月21日が「見たい日」だと読んでいました。':'1977年……昭和52年。注文主が、もう一度見たい日の年だと思います。\n店の壁にも、その年の3月のカレンダーが掛かっています。')],
    [/2077|みらい|未来/,()=>bk(after?'2077年。……次にこの店が開いている、2076年度のうちですね。':'……その年のことは、まだ帳簿のずっと先の頁です。')],
    [/2027|2026|今年|ことし|今日|きよう/,()=>bk('今日は2027年3月21日、日曜日。春分の日です。\n2026年度は、今日を入れて、あと11日です。')],
-   [/注文主|ちゆうもんぬし/,()=>bk('注文主のお名前は、湯のみの跡でにじんでしまって……。\n'+(after?'':'1977年の春に、この街にいた方です。')+'思い出の文章から、どんな方か想像してみてください。')],
+   [/注文主|ちゆうもんぬし/,()=>bk('注文主のお名前は、湯のみの跡でにじんでしまって……。\n'+(after?'':'1977年の春に、この街にいた子ども。いまは、60歳くらいの方でしょうね。\n')+'思い出の文章から、どんな方か想像してみてください。')],
    [/仕入|しいれ/,()=>bk(st.S==='S6'?'仕入れ口は、仕入れ元の方の場所にございます。':'仕入れ帳に書けるのは、仕入れ元の方だけです。\n仕入れ元とは、なくしたものを【まだ持っている人】のこと。')],
    [/店主|てんしゆ/,()=>bk('この店に、店主はいません。\nのれんをくぐってくれた人が、その日の店員さん。……ずっと、そうしてきました。')],
    [/店員|てんいん|終わ|おわ|終了/,()=>bk(at('S6')?'店員のつとめは、もう済みました。\nいまのあなたは、【仕入れ元】です。':after?'営業は、さきほど終わりました。店員のつとめも、ここまでです。\n……でも、返ってきた注文は、まだ終わっていません。':'今日の店員さんは、あなたです。\nどうぞ、よろしくおねがいします。')],
@@ -2287,7 +2318,7 @@ function chatIn(text){
    [/こんにちは|やあ|はじめまして|はろう/,()=>bk('いらっしゃいませ。……いえ、店員さんでしたね。')],
    [/つかれ|疲|休/,()=>bk('どうぞ、休みながら。')],
    [/こわ|怖/,()=>bk('こわい店ではございません。なくしたものを、扱うだけです。')],
-   [/かえ|帰/,()=>bk(!after?'お帰りを、お待ちしております。':at('S8')?'本日のお仕事は、すべて済みました。\nどうぞ、お気をつけて。':at('S6')?'2026年度の仕入れ帳は、もう書いていただきましたね。\nあとすこしだけ、おつきあいください。':(st.memo&&st.memo.d)?'お帰りの前に……いえ。\n2026年度の仕入れ帳が、書いてくれる人を待っています。':'お帰りの前に……返送された注文が、まだ一件ございます。')]
+   [/かえ|帰/,()=>bk(!after?'お帰りを、お待ちしております。':at('S8')?'本日のお仕事は、すべて済みました。\nどうぞ、お気をつけて。':at('S6')?'2026年度の仕入れ帳は、もう書いていただきましたね。\nあとすこしだけ、おつきあいください。':(st.memo&&st.memo.e)?'お帰りの前に……いえ。\n2026年度の仕入れ帳が、書いてくれる人を待っています。':'お帰りの前に……返送された注文が、まだ一件ございます。')]
   ];
   for(const [re,f] of R){if(re.test(n)||re.test(t)){f();return}}
   const allAns=['q1','q2','q3','q4','q5'];
@@ -2474,17 +2505,17 @@ function fakeCredits(){
   cine([{shot:'fcred',sub:'',d:60000,lock:1}],SH,{amb:'room',onSkip:ring,onEnd:()=>{if(ph===0)ring()}});
   setTimeout(ring,7000);
 }
-function certHtml(){const ret=at('S4')&&!at('S6');return `<div class="doc ocert${ret?' ret':''}" style="border:6px double var(--gold);text-align:center;position:relative"><h3>お届け証</h3><p class="hand" style="margin:0 0 6px;font-size:15px;color:var(--ink2)">ご注文の品</p><p class="hand" style="margin:0 0 12px;font-size:17px">まちびらきのころの北坂戸</p><div class="row"><span>お届け日</span><span>2027年3月21日（日）</span></div><div class="row"><span>お届け先</span><span>ご注文主さま<br>（77.3.21 受付）</span></div><div class="row"><span>担当</span><span>臨時店員 ${esc(st.team||'')} さま</span></div><div style="width:110px;margin:12px auto 0">${ART.stamp('第〇商店','お届済','2026年度')}</div>${ret?'<div class="henso" aria-label="返送の印">返送</div><div class="hfusen hand">お届け先の日に、<br>注文主さまは<br>いらっしゃいませんでした。</div>':''}</div>`}
+function certHtml(){const ret=at('S4')&&!at('S6');return `<div class="doc ocert${ret?' ret':''}" style="border:6px double var(--gold);text-align:center;position:relative"><h3>お届け証</h3><p class="hand" style="margin:0 0 6px;font-size:15px;color:var(--ink2)">ご注文の品</p><p class="hand" style="margin:0 0 12px;font-size:17px">まちびらきのころの北坂戸</p><div class="row"><span>お届け日</span><span>2027年3月21日（日）</span></div><div class="row"><span>お届け先</span><span>ご注文主さま<br>（今年度のご注文）</span></div><div class="row"><span>担当</span><span>臨時店員 ${esc(st.team||'')} さま</span></div><div style="width:110px;margin:12px auto 0">${ART.stamp('第〇商店','お届済','2026年度')}</div>${ret?'<div class="henso" aria-label="返送の印">返送</div><div class="hfusen hand">今年の街に、<br>この注文をした方は<br>いらっしゃいませんでした。</div>':''}</div>`}
 function nippoHtml(){return `<div class="nippo" style="margin:0 0 12px"><h3>帳簿の日報</h3><dl><dt>本日のお届け</dt><dd>${at('S6')?'1件':'0件（返送 1件）'}</dd><dt>本日の仕入れ</dt><dd>${at('S6')?'1件':'0件'}</dd><dt>2026年度 仕入れ帳</dt><dd>${at('S6')?'記入済み':'未記入'}</dd><dt>次回の営業</dt><dd>50年後</dd></dl></div>`}
 function showCert(first){
   sheet(first?'本日の営業は終了しました':'返送されてきた品',`<p class="min" id="certLead" style="font-size:18px;line-height:1.8;margin:0 0 14px">${first?'臨時店員のみなさま、おつかれさまでした。<br>またのご来店を、50年後にお待ちしております。':'お届けした品が、もどってきました。<br>この注文は、まだ終わっていません。'}</p>${certHtml()}${nippoHtml()}<button class="btn ai" id="bReOrder">注文書を見なおす</button><button class="btn ghost" id="bCloseCert" style="margin-top:10px">閉じる</button>${ukeBtn()}`,()=>{if(first)afterFake()});
   $('#bCloseCert').onclick=closeSheet;$('#bReOrder').onclick=()=>{closeSheet();openKit('order')};
   if(first){const c=$('#shBody .ocert');c.classList.add('pre');setTimeout(()=>{if(!c.isConnected)return;c.classList.remove('pre');c.classList.add('slam');sfx('stamp');vib([40,60,40]);$('#shTitle').textContent='返送されてきました';const l=$('#certLead');if(l)l.innerHTML='……お届けした品が、もどってきました。<br>この注文は、まだ終わっていません。'},900)}
 }
-function afterFake(){if(st.rescue>=1)return;st.rescue=1;st.callR=Date.now();save();if(st.calls.f)memoMark('b');sys('― 本日の営業は終了しました ―');sys('― お届けした品が、返送されてきました ―');bk('……お届けした品が、もどってきました。\n付箋に「お届け先の日に、注文主さまはいらっしゃいませんでした」と。\nこの注文は、まだ終わっていません。注文書の日付を、もう一度たしかめてみましょう。');bk('それから、もうひとつ。\n本日の営業が終わったので、【あなたの店員のつとめも、ここまで】です。\nいまのあなたは、店員ではなくて、今日の北坂戸にいる、ひとりの方。\n……店員さんには書けなかったものが、書けるのかもしれませんね。');
+function afterFake(){if(st.rescue>=1)return;st.rescue=1;st.callR=Date.now();save();if(st.calls.f)memoMark('b');sys('― 本日の営業は終了しました ―');sys('― お届けした品が、返送されてきました ―');bk('……お届けした品が、もどってきました。\n付箋に「今年の街に、この注文をした方はいらっしゃいませんでした」と。\nこの注文は、まだ終わっていません。注文書の日付を、もう一度たしかめてみましょう。');bk('それから、もうひとつ。\n本日の営業が終わったので、【あなたの店員のつとめも、ここまで】です。\nいまのあなたは、店員ではなくて、今日の北坂戸にいる、ひとりの方。\n……店員さんには書けなかったものが、書けるのかもしれませんね。');
   if(st.calls.f==='talk')bk('さっきの電話……「そちらは、何年の、何月何日ですか」。\nわたしにも、【日曜日】という声だけは、聞こえました。');else if(st.calls.f==='miss')bk('留守番電話が、一件。\n「……ザザ……そちらは、何年の……ザ……こちらは、日曜日の……」\n……ここで切れています。');
   const g0=qGen;setTimeout(()=>{if(g0!==qGen)return;const e=addMsg({w:'anon',t:'……ちがう。それは、わたしの「あの日」じゃない。'});setTimeout(()=>{e.w='del';e.t='……ちがう。それは、わたしの……（だれかが、送信を取り消しました）';save();renderChat();sfx('glitch');if(curTab!=='chat'||$('#sheet').classList.contains('on')){$('#bdChat').classList.add('on');$('#bdChat').textContent='!';toast('帳簿に、だれかが書いて……消しました')}},2600)},9000);if(st.mode==='desk'){$('#bdKit').classList.add('on');$('#bdKit').textContent='1'}renderAll();tab('chat')}
-function rescueHint(){if(st.rescue<3)return;if(st.rescue===3){st.rescue=4;st.rescueAt=st.rescueAt||{};st.rescueAt[4]=Date.now();save();if(st.memo&&st.memo.a)bk('……ひとりごとです。\n【日付印の「77」は、1977年とはかぎりません】。\nこの店が開いている年度を、もう一度。');else bk('……ひとりごとです。\n【1977年3月21日は、月曜日でした】。');memoMark('a')}else{st.rescue=5;st.rescueAt=st.rescueAt||{};st.rescueAt[5]=Date.now();save();bk('……もうひとつ、ひとりごとです。\n【この注文は、2077年から届いています】。\n今日の北坂戸を、まだ持っているのは……だれでしょう。');memoMark('d')}renderAll();tab('chat')}
+function rescueHint(){if(st.rescue<3)return;if(st.rescue===3){st.rescue=4;st.rescueAt=st.rescueAt||{};st.rescueAt[4]=Date.now();save();if(st.memo&&st.memo.a)bk('……ひとりごとです。\n【注文書の「77年」は、1977年とはかぎりません】。\nこの店が開いている年度を、もう一度。');else bk('……ひとりごとです。\n【1977年3月21日は、月曜日でした】。');memoMark('a')}else{st.rescue=5;st.rescueAt=st.rescueAt||{};st.rescueAt[5]=Date.now();save();bk('……もうひとつ、ひとりごとです。\n【77年3月21日は、見たい日ではなくて、2077年に注文書を書いた日】。\n今日の北坂戸を、まだ持っているのは……だれでしょう。');memoMark('d');memoMark('e')}renderAll();tab('chat')}
 /* 受付票のあと：仕入れ元がだれなのかを、自分で選ぶ。店員から仕入れ元に変わる場面 */
 const ROLE=[['1976年度の子どもたち','その方たちが持っているのは、1976年度の北坂戸です。'],['この店の、臨時店員','店員は、読むだけ。仕入れ帳には書けないきまりです。\n……それに、店員のつとめは、営業終了で終わりました。'],['2077年の注文主','もう持っていないから、注文をくださったのです。'],['今日の北坂戸を見ている、わたし','']];
 function openRole(){sheet('仕入れ受付',`<div class="doc" style="background:#f6f9fb;border-color:#cfe0e6"><h3 style="letter-spacing:.1em">仕入れ元は、どなたですか</h3>${ukeSlipDone()}<p class="min" style="margin:12px 0 0;font-size:16px;line-height:1.9">注文主がほしいのは、2027年3月21日の北坂戸。<br>それを、いま、まだ持っているのは？</p></div><div class="roles">${ROLE.map((r,i)=>`<button type="button" class="btn ghost" data-role="${i}">${r[0]}</button>`).join('')}</div><p class="fb" id="fbRole" style="white-space:pre-line"></p>`);
@@ -2597,7 +2628,7 @@ function clockGlitch(){if(!(st.S==='S4'||st.S==='S5')||st.rescue<3)return;glT++;
 /* 帳簿の投稿（事前公開アカウントの再現） */
 const FEED=[
  {d:'3/20',img:'real_ledger',c:'2026年度の仕入れ帳。まだ、一行も書かれていません。\n書いてくれる人を、待っています。',cm:[['やよい実行委員','明日です。'],['kitasaka_1976','この帳簿、いちばん上の頁で、さらに下へ引っぱってごらん。前の頁が出てくるよ。']]},
- {d:'3/14',img:null,svg:'order',c:'注文書が届きました。日付印の年が、下の二けたしかありません。',cm:[['kitasaka_1976','これ、うちの子の字に似てる。'],['つくし','何年の注文なんでしょう？']]},
+ {d:'3/14',img:null,svg:'order',c:'注文書が届きました。日付の年が、下の二けたしかありません。何の日付なのかも、お茶のしみで、にじんでいます。',cm:[['kitasaka_1976','これ、うちの子の字に似てる。'],['つくし','何年のことなんでしょう？']]},
  {d:'3/12',img:'ig_op_street',c:'注文主の便せんより。\n「びっくりするほど小さな店だった。シャッターの並ぶ通りで、そこだけ明かりがついていた」',cm:[['よさこい好き','1-3号棟のところ？']]},
  {d:'3/8',img:'ig_eave',c:'注文主の便せんより。\n「うしろを振り返ると、ひさしの続く通りが曲がっていく」',cm:[]},
  {d:'3/3',img:'ig_arg3_tunnel',c:'注文主が同封してきた、古い写真。\n「ようやく見つけた。まるい屋根のトンネル」',cm:[['あさひ','自転車置き場の入口ですね。']]},
@@ -2617,7 +2648,7 @@ function feedHtml(){const nw=at('S8')&&st.feedNew;
 /* ===== 道具（キット） ===== */
 const KIT=[
  {k:'feed',t:'帳簿の投稿',s:'帳簿の、これまでの投稿（7件）',ic:'i-chat',show:()=>true},
- {k:'order',t:'注文書',s:()=>at('S4')?'思い出が五つ。日付印は「77.3.21」':'1977年3月21日のご注文（日付印「77.3.21」）',ic:'i-book',show:()=>true},
+ {k:'order',t:'注文書',s:()=>'今年届いたご注文。日付は「77年3月21日（日）」',ic:'i-book',show:()=>true},
  {k:'contract',t:'臨時店員 契約書（控え）',s:'受付印「27.3.21」・店員のしるし',show:()=>true},
  {k:'l76',t:'仕入れ帳 1976年度',s:'仕入れ済みの在庫10件',show:()=>true},
  {k:'l26',t:'仕入れ帳 2026年度',s:()=>at('S6')?'仕入れ済み（原本は仕入れ口へ）':Object.values(st.g26||{}).some(Boolean)?'記入中（複写式）':'仕入れ前（白紙・複写式）',show:()=>true},
@@ -2789,13 +2820,14 @@ function loadAll(onStep,onDone){const L=allAssets();let n=0,ng=0,k=0;const run=(
 function fetchAll(){const N=allAssets().length;
   modal(`<h2>ぜんぶ先に読みこむ</h2><p style="font-size:14px">写真・動画・声を、いまのうちに端末に読みこみます（約20MB）。Wi-Fiのある場所でどうぞ。</p><div class="fa-bar"><i id="faBar"></i></div><p id="faTx" style="font-size:13px;color:var(--ink3);text-align:center">0 / ${N}</p>`);
   loadAll((n,L,ng)=>{const b=$('#faBar'),t=$('#faTx');if(b)b.style.width=(n/L*100)+'%';if(t)t.textContent=n<L?`${n} / ${L}`:(ng?`読みこめなかったものが ${ng} 件あります。もう一度おためしください。`:'読みこみ終わりました。電波が弱くても、演出が止まりにくくなります。')})}
-function openMenu(){modal(`<h2 id="mnH">メニュー</h2><div class="menu"><button data-m="op">オープニングをもう一度<span>›</span></button><button data-m="rule">店のきまり<span>›</span></button><button data-m="snd" class="tg">効果音<span class="sw ${SND.on?'on':''}"></span></button><button data-m="voice" class="tg">セリフの声<span class="sw ${VOICE.on?'on':''}"></span></button><button data-m="bgm" class="tg">BGM<span class="sw ${BGM.on?'on':''}"></span></button><button data-m="spine">帳簿の背表紙<span>›</span></button><button data-m="big" class="tg">大きい文字<span class="sw ${st.big?'on':''}"></span></button><button data-m="fetchall">ぜんぶ先に読みこむ（電波の弱い場所の前に）<span>›</span></button></div>`);lp($('#mnH'),staffGate,1500)}
+function openMenu(){modal(`<h2 id="mnH">メニュー</h2><div class="menu"><button data-m="op">オープニングをもう一度<span>›</span></button><button data-m="rule">店のきまり<span>›</span></button><button data-m="snd" class="tg">効果音<span class="sw ${SND.on?'on':''}"></span></button><button data-m="voice" class="tg">セリフの声<span class="sw ${VOICE.on?'on':''}"></span></button><button data-m="bgm" class="tg">BGM<span class="sw ${BGM.on?'on':''}"></span></button><button data-m="fixsnd">音がしないとき<span>›</span></button><button data-m="spine">帳簿の背表紙<span>›</span></button><button data-m="big" class="tg">大きい文字<span class="sw ${st.big?'on':''}"></span></button><button data-m="fetchall">ぜんぶ先に読みこむ（電波の弱い場所の前に）<span>›</span></button></div>`);lp($('#mnH'),staffGate,1500)}
 function menuAct(k){if(k==='fetchall'){fetchAll();return}
   if(k==='op'){closeModal();cine(opBeats(),SH,{amb:'room',onEnd:()=>{}});return}
   if(k==='rule'){closeModal();tab('chat');me('店のきまり');bk(rules());return}
   if(k==='snd'){setSound(!SND.on);openMenu();return}
   if(k==='voice'){setVoice(!VOICE.on);openMenu();return}
   if(k==='bgm'){bgmToggle(!BGM.on);openMenu();return}
+  if(k==='fixsnd'){SND.on||setSound(true);VOICE.on||setVoice(true);if(!BGM.on)bgmToggle(true);sndRebuild();setTimeout(()=>sfx('bell'),250);modal(`<h2>音を鳴らし直しました</h2><p style="font-size:15px">いま、鈴の音が聞こえましたか。</p><p style="font-size:15px">聞こえないときは、端末の音量を上げて、消音（マナーモード）を切ってください。iPhoneは、横のスイッチかボタン、またはコントロールセンターで切れます。</p><button class="btn ai" data-m="fixsnd">もう一度鳴らす</button><button class="btn" data-m="close">閉じる</button>`);return}
   if(k==='spine'){closeModal();openSpine();return}
   if(k==='big'){st.big=!st.big;document.body.classList.toggle('big',st.big);save();openMenu();return}
   if(k==='mode'){st.mode=st.mode==='desk'?'site':'desk';save();renderAll();openMenu();toast(st.mode==='desk'?'机上版にしました':'現地版にしました');return}
@@ -2862,8 +2894,8 @@ function startMain(){
     sys('― 2026年度　3月21日（日）　開店 ―');sys('年度は4月から3月まで。2026年度の3月21日は、カレンダーでは2027年3月21日です。');
     bk('臨時店員'+(st.team?'の'+st.team+'さま':'さま')+'、本日はよろしくおねがいいたします。\nわたしは、この店の帳簿です。ここに書きこんでくだされば、お返事します。');
     if(st.aiko)bk('……常連さんでしたか。【道具】の頁に、付箋を一枚はさんでおきました。');
-    bk('店の日付印には、年の【下二けた】しか刻まれていません。\n今朝の契約書の印は「27.3.21」。2027年3月21日のことです。曜日は、わたしが手書きで（日）と書きそえました。');
-    bk('ご注文の日付印は「77.3.21」。【1977年】3月21日、1976年度のこの店で受け付けたご注文です。\n50年、この帳簿の中で待っていました。');
+    bk('ご注文書が届いたのは、今年の3月14日。\n日付のところには、手書きで「77年3月21日（日）」。何の日付なのかは、湯のみの跡でにじんで、読めません。');
+    bk('今年のご注文ですから、書いた日なら「27年」のはず。\nですから77年は、【見たい日】のことでしょう。【1977年】の、3月21日。\n注文主は、そのころ子どもで、いまは60歳くらいの方だと思います。');
     bk(todo());
     if(st.ver==='30')bk('30分版では、①と②は先輩の店員が解いてくれています。のこりの三つを、おねがいします。');
     bk('呼び名は、「思い出」の頁から答えられます。この帳簿に、じかに書いてくださってもかまいません。');
@@ -2933,22 +2965,31 @@ function realLink(k){const r=REAL[k];return `<a class="real" href="${r.u}" targe
 /* ---------- 声（録音ファイル） ---------- */
 const VBUF={};
 function vkey(t){return String(t||'').replace(/[■\n\sザ]/g,'')}
-let vSrc=null,vDone=null;
-function stopVoice(){if(vSrc){try{vSrc.onended=null;vSrc.stop()}catch(e){}vSrc=null}vDone=null}
-function vload(f){if(!VBUF[f])VBUF[f]=fetch('voice/'+f).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ng)=>SND.ctx.decodeAudioData(b,ok,ng))).catch(()=>null);return VBUF[f]}
+const VRAW={};let vSrc=null,vDone=null,vNow=null,vTm=0;
+function stopVoice(){clearTimeout(vTm);if(vSrc){try{vSrc.onended=null;vSrc.stop()}catch(e){}vSrc=null}vDone=null;vNow=null}
+/* 読みこみに失敗した声は覚えず、少し待って取り直す（一度の電波切れで、その声がずっと鳴らなくなるのを防ぐ） */
+function vraw(f){if(!VRAW[f]){const get=n=>fetch('voice/'+f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{if(n>=3)throw e;return new Promise(r=>setTimeout(r,400*(n+1))).then(()=>get(n+1))});VRAW[f]=get(0);VRAW[f].catch(()=>{delete VRAW[f]})}return VRAW[f]}
+/* 鳴らせる形にした声は大きいので、新しい8本だけ残す */
+function vload(f){if(VBUF[f])return VBUF[f];const p=vraw(f).then(b=>new Promise((ok,ng)=>{const r=SND.ctx.decodeAudioData(b.slice(0),ok,ng);r&&r.catch&&r.catch(ng)}));VBUF[f]=p;p.catch(()=>{if(VBUF[f]===p)delete VBUF[f]});const k=Object.keys(VBUF);if(k.length>8)delete VBUF[k[0]];return p}
+function vend(d){clearTimeout(vTm);vSrc=null;vNow=null;vDone=null;d&&d()}
+function vplay(buf,phone,at,done){
+  const c=SND.ctx,s=c.createBufferSource();s.buffer=buf;let n=s;
+  if(phone){const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=380;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3000;const ws=c.createWaveShaper();const cv=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cv[i]=Math.tanh(x*2.2)}ws.curve=cv;n.connect(hp);hp.connect(lp);lp.connect(ws);n=ws}
+  const g=c.createGain();g.gain.value=phone?.8:1.15;n.connect(g);g.connect(SND.master);
+  s.onended=()=>{if(vSrc===s)vend(done)};vSrc=s;vNow={buf,phone,done,t0:c.currentTime-at};s.start(0,at);
+  /* 音の出口が止まっていると終わりの合図が来ない。声の長さだけ待ったら先へ進める */
+  clearTimeout(vTm);vTm=setTimeout(()=>{if(vSrc===s){try{s.onended=null;s.stop()}catch(e){}vend(done)}},(buf.duration-at)*1000+1500)}
+function voiceHold(){const v=vNow;if(!v)return null;v.at=Math.max(0,Math.min(v.buf.duration,SND.ctx.currentTime-v.t0));clearTimeout(vTm);if(vSrc){try{vSrc.onended=null;vSrc.stop()}catch(e){}vSrc=null}return v}
+function voiceBack(v){if(vDone===v.done)vplay(v.buf,v.phone,v.at,v.done)}
 function speak(text,who,done){
   const f=VMAP[vkey(text)];
   if(!VOICE.on||!f||!SND.ctx){done&&done();return false}
-  stopVoice();const my={};vDone=()=>{if(my.x)return;my.x=1;done&&done()};const myDone=vDone;
-  vload(f).then(buf=>{if(vDone!==myDone)return;if(!buf){vDone=null;myDone();return}
-    const c=SND.ctx,s=c.createBufferSource();s.buffer=buf;let n=s;
-    const phone=/非通知|2076|0321/.test(who||'');
-    if(phone){const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=380;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3000;const ws=c.createWaveShaper();const cv=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cv[i]=Math.tanh(x*2.2)}ws.curve=cv;n.connect(hp);hp.connect(lp);lp.connect(ws);n=ws}
-    const g=c.createGain();g.gain.value=phone?.8:1.15;n.connect(g);g.connect(SND.master);
-    s.onended=()=>{if(vSrc===s){vSrc=null;const d=vDone;vDone=null;d&&d()}};vSrc=s;s.start()});
+  stopVoice();let x=0;const my=()=>{if(x)return;x=1;done&&done()};vDone=my;
+  const no=()=>{if(vDone===my&&!vSrc)vend(my)};vTm=setTimeout(no,5000);
+  vload(f).then(buf=>{if(vDone===my)vplay(buf,/非通知|2076|0321/.test(who||''),0,my)}).catch(no);
   return true}
 function setVoice(on){VOICE.on=!!on;$('#cVoice').textContent=VOICE.on?'声あり':'声なし';if(!VOICE.on)stopVoice();st.voice=VOICE.on;save()}
-function voicePreload(set){if(!SND.ctx)return;const lines=set||[];lines.forEach(b=>{const f=b&&b.sub&&VMAP[vkey(b.sub)];if(f)vload(f)})}
+function voicePreload(set){if(!SND.ctx)return;(set||[]).forEach(b=>{const f=b&&b.sub&&VMAP[vkey(b.sub)];if(f)vraw(f).catch(()=>{})})}
 
 /* ---------- 帳簿のおしゃべり音（どうぶつの森風） ---------- */
 const VOW={a:0,i:4,u:2,e:3,o:1};
@@ -2995,7 +3036,7 @@ function bgmStart(kind){
       const turn=S.mel2?'AAB-AB'[Math.floor(step/S.steps/S.prog.length)%6]:'A';const ml=turn==='B'?S.mel2:S.mel,m=turn==='-'?null:ml[bar][i];if(m)bgmNote(c,out,MN(m),next,sp*2,S.timbre==='pad'?'glass':S.timbre,.26);
       next+=sp;step++}};
   const iv=setInterval(tick,90);tick();
-  BGM.stop=()=>{clearInterval(iv);try{out.gain.cancelScheduledValues(c.currentTime);out.gain.setValueAtTime(Math.max(out.gain.value,.0001),c.currentTime);out.gain.exponentialRampToValueAtTime(.0001,c.currentTime+1)}catch(e){}setTimeout(()=>{try{out.disconnect();wet.disconnect()}catch(e){}},1500)};
+  BGM.stop=()=>{clearInterval(iv);try{out.gain.cancelScheduledValues(c.currentTime);out.gain.setValueAtTime(Math.max(out.gain.value,.0001),c.currentTime);out.gain.exponentialRampToValueAtTime(.0001,c.currentTime+1)}catch(e){}setTimeout(()=>{[out,lp,dl,fb,wet].forEach(n=>{try{n.disconnect()}catch(e){}})},1500)};
   BGM.retarget=()=>{try{out.gain.cancelScheduledValues(c.currentTime);out.gain.setValueAtTime(Math.max(out.gain.value,.0001),c.currentTime);out.gain.exponentialRampToValueAtTime(target(),c.currentTime+.6)}catch(e){}};
 }
 function bgmStopNow(){if(BGM.stop)BGM.stop();BGM.stop=null;BGM.retarget=null}
@@ -3036,23 +3077,31 @@ function dateNote(p){const k=p.y*10000+p.m*100+p.d;return ({19770321:'……春�
 const MEMO=[
  ['a','注文書の日付の曜日','1977年3月21日は【月曜日】（春分の日）。注文書の「（日）」と合わない。'],
  ['b','非通知の電話','「そちらは、何年の、何月何日ですか」。向こうは【日曜日】だと言っていた。'],
- ['c','店のきまり六','仕入れた景色は【50年後の注文】に使う。1976年度の在庫は「■■26年度のご注文のため」。なら、77年の注文の仕入れ元は、その50年前。'],
- ['d','もうひとつの「77年」','2077年3月21日は【日曜日】。注文書の日付と、曜日まで合う。']
+ ['c','店のきまり六','仕入れた景色は【50年後の注文】に使う。1976年度の在庫は「■■26年度のご注文のため」。なら、仕入れ元の年度は、注文主がいる年度の50年前。'],
+ ['d','もうひとつの「77年」','2077年3月21日は【日曜日】。注文書の日付と、曜日まで合う。'],
+ ['e','何の日付なのか','2077年は、まだ来ていない。見ていない日を「もう一度見たい」とは言えない。だから、77年3月21日は【注文書を書いた日】。']
 ];
 function memoMark(k){st.memo=st.memo||{};if(st.memo[k]||!at('S4'))return;st.memo[k]=Date.now();save();sfx('pen');toast('調査メモに書き足しました');if(curTab!=='kit'){$('#bdKit').classList.add('on');$('#bdKit').textContent='!'}
   const n=Object.keys(st.memo).length;
   if(n===2&&!st.seen.memo2){st.seen.memo2=1;save();setTimeout(()=>{if(!(st.memo&&st.memo.d))bk('……調査メモが、埋まってきましたね。\n日付の上二けたが【19】でないとしたら、どうでしょう。\n帳簿に日付を書いてくだされば、曜日をお調べします。');bk('それと……「思い出」の頁の日報の下。【仕入れ受付】の札が、表に出ています。')},900)}
-  if(k==='a'&&!st.seen.memoA&&!st.memo.d){st.seen.memoA=1;save();setTimeout(()=>bk('……1977年3月21日は、月曜日。注文書の（日）と、合いませんね。\n日付印は「77.3.21」。上の二けたは、刻まれていません。\nその印のまま、帳簿に書いてみてくださいますか。'),900)}
-  if(k==='d'&&!st.seen.memoD){st.seen.memoD=1;save();setTimeout(()=>{bk('2077年。……わたし、てっきり50年前の注文だと思いこんでいました。\nでも、それなら注文主は【50年後】にいることになります。\n50年後の人がなくした「今日の北坂戸」を、【まだ持っている】のは、だれでしょう。');bk('2026年度の仕入れ帳が、書いてくれる人を待っています。\n調査メモの下に、仕入れ受付をはさんでおきます。')},900)}
+  if(k==='a'&&!st.seen.memoA&&!st.memo.d){st.seen.memoA=1;save();setTimeout(()=>bk('……1977年3月21日は、月曜日。注文書の（日）と、合いませんね。\n注文書には「77年」としか書いてありません。\nその字のまま、帳簿に「77年3月21日」と書いてみてくださいますか。'),900)}
+  if(k==='d'&&!st.seen.memoD){st.seen.memoD=1;save();setTimeout(()=>{if(st.memo.e)return;bk('2077年3月21日は、日曜日。……ぴたりと合いました。\nでも、その日は、まだ来ていません。\nまだ見ていない日を、「もう一度見たい」と言えるでしょうか。');bk('この日付は、【何の日付】なんでしょう。\n調査メモに、書くところをつくっておきました。')},900)}
+  if(k==='e'&&!st.seen.memoE){st.seen.memoE=1;save();setTimeout(()=>{bk('書いた日。……わたし、「見たい日」だと、すっかり思いこんでいました。\nこの注文は、【2077年】に書かれて、帳簿づたいに今年へ届いたんですね。\nその方の50年前の「あの日」は、2027年3月21日。……【今日】です。');bk('50年後の人がなくした「今日の北坂戸」を、【まだ持っている】のは、だれでしょう。\n2026年度の仕入れ帳が、書いてくれる人を待っています。\n調査メモの下に、仕入れ受付をはさんでおきます。')},900)}
   renderAll()}
+/* 2077年と分かったあと：何の日付なのかを、自分で選ぶ */
+const WHATDAY=[['もう一度見たい日','まだ来ていない日は、まだだれも見ていません。\n「もう一度」とは、言えないはずです。'],['注文書を書いた日',''],['注文書が届いた日','注文書が店に届いたのは、今年の3月14日です。']];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b)return;const w=WHATDAY[+b.dataset.wd];if(w[1]){sfx('ng');$('#fbWd').textContent=w[1];return}sfx('ok');memoMark('e');openKit('memo')});
+/* 受付票が先に解けたら、メモもそろえる */
+function memoQuiet(){st.memo=st.memo||{};['d','e'].forEach(k=>{st.memo[k]=st.memo[k]||Date.now()});st.seen.memoD=st.seen.memoE=1}
 function memoN(){const m=st.memo||{};return MEMO.filter(x=>m[x[0]]).length}
-function memoNext(){const m=st.memo||{};if(m.d)return '';if(!m.a)return '店の壁のカレンダーで、注文書の曜日を確かめる';if(!st.seen.amb)return '帳簿に、日付印のまま「77.3.21」と書いてみる';if(!m.c)return '店のきまりと、1976年度の仕入れ帳の脚注をくらべる';return '帳簿に日付を書いて、曜日を調べる'}
-function memoBar(){if(!(st.S==='S4'||st.S==='S5'))return '';const n=memoN(),nx=memoNext();return `<button class="memobar" data-kit="memo"><b>調査メモ</b><span class="mb-n">${n}／4</span><span class="mb-t">${nx?'つぎ：'+esc(nx):'仕入れ受付が、開いています'}</span><span class="mb-a">›</span></button>`}
+function memoNext(){const m=st.memo||{};if(m.e)return '';if(m.d)return '注文書の日付が、何の日付なのかを考える';if(!m.a)return '店の壁のカレンダーで、注文書の曜日を確かめる';if(!st.seen.amb)return '帳簿に、注文書のまま「77年3月21日」と書いてみる';if(!m.c)return '店のきまりと、1976年度の仕入れ帳の脚注をくらべる';return '帳簿に日付を書いて、曜日を調べる'}
+function memoBar(){if(!(st.S==='S4'||st.S==='S5'))return '';const n=memoN(),nx=memoNext();return `<button class="memobar" data-kit="memo"><b>調査メモ</b><span class="mb-n">${n}／${MEMO.length}</span><span class="mb-t">${nx?'つぎ：'+esc(nx):'仕入れ受付が、開いています'}</span><span class="mb-a">›</span></button>`}
 function ukeBtn(){return memoN()>=2?'<button class="btn uke" data-uketsuke="1"><span class="ukst">受付</span>仕入れ受付（仕入れ元の方のみ）</button>':'<button class="faint" data-uketsuke="1">仕入れ受付（仕入れ元の方のみ）</button>'}
 function memoHtml(){const m=st.memo||{};const n=MEMO.filter(x=>m[x[0]]).length;
-  return `<div class="doc memoPad"><h3 style="letter-spacing:.12em">調査メモ</h3><p class="min" style="text-align:center;margin:-4px 0 12px;font-size:13px;color:var(--ink3)">臨時店員 ${esc(st.team||'')} の走り書き</p>${MEMO.map(([k,t,b])=>m[k]?`<div class="mline on"><i>✓</i><div><b>${t}</b><p class="hand">${esc(b).replace(/【(.+?)】/g,'<u>$1</u>')}</p></div></div>`:`<div class="mline"><i></i><div><b>${k==='d'?'？？？':t}</b><p>……まだ調べていない</p></div></div>`).join('')}
-   ${n>=2&&!m.d?`<div class="deduce"><b>考えてみよう</b>注文書の日付印は「77.3.21」、曜日は手書きの「（日）」。上の二けたが「19」で曜日が合わないなら、上の二けたがちがう「77年」はどうだろう。帳簿に日付を書くと、曜日を教えてくれる。</div>`:''}
-   ${m.d?`<div class="deduce on"><b>わかったこと</b>注文は【2077年】から届いた。50年後の人がなくしたのは、2027年3月21日の、【今日の北坂戸】。⑤の「手のひらの板」も、1977年にはなかった。<br>きまり六なら、仕入れ元は【2026年度】の、だれか。きまり四なら、その景色を「まだ持っている」人。<br>店員は、仕入れ帳に書けない。でも、店員のつとめは、もう終わっている——</div>${at('S6')?'':'<button class="btn" data-uketsuke="1">仕入れ受付へ</button>'}`:''}
+  return `<div class="doc memoPad"><h3 style="letter-spacing:.12em">調査メモ</h3><p class="min" style="text-align:center;margin:-4px 0 12px;font-size:13px;color:var(--ink3)">臨時店員 ${esc(st.team||'')} の走り書き</p>${MEMO.map(([k,t,b])=>m[k]?`<div class="mline on"><i>✓</i><div><b>${t}</b><p class="hand">${esc(b).replace(/【(.+?)】/g,'<u>$1</u>')}</p></div></div>`:`<div class="mline"><i></i><div><b>${k==='d'||k==='e'?'？？？':t}</b><p>……まだ調べていない</p></div></div>`).join('')}
+   ${n>=2&&!m.d?`<div class="deduce"><b>考えてみよう</b>注文書の日付は「77年3月21日（日）」。上の二けたは書いていない。「19」で曜日が合わないなら、上の二けたがちがう「77年」はどうだろう。帳簿に日付を書くと、曜日を教えてくれる。</div>`:''}
+   ${m.d&&!m.e?`<div class="deduce"><b>考えてみよう</b>2077年3月21日は、まだ来ていない。なのに注文は「あの日の北坂戸を、<u>もう一度</u>見たい」。<br>では、この日付は、何の日付だろう。<div class="roles" style="margin-top:10px">${WHATDAY.map((x,i)=>`<button type="button" class="btn ghost" data-wd="${i}">${x[0]}</button>`).join('')}</div><p class="fb" id="fbWd" style="white-space:pre-line;margin-bottom:0"></p></div>`:''}
+   ${m.e?`<div class="deduce on"><b>わかったこと</b>注文書は【2077年】に書かれた。その人の50年前の「あの日」は、2027年3月21日。50年後の人がなくしたのは、【今日の北坂戸】。⑤の「手のひらの板」も、1977年にはなかった。<br>きまり六なら、仕入れ元は【2026年度】の、だれか。きまり四なら、その景色を「まだ持っている」人。<br>店員は、仕入れ帳に書けない。でも、店員のつとめは、もう終わっている——</div>${at('S6')?'':'<button class="btn" data-uketsuke="1">仕入れ受付へ</button>'}`:''}
    <p class="hand" style="text-align:right;margin:10px 0 0;font-size:13px">ヒント：店の壁のカレンダー／店のきまり／帳簿に日付を書く</p></div>`.replace(/【(.+?)】/g,'<u>$1</u>')}
 
 /* ---------- 1976年度 開店の頁（実在サイトで調べる） ---------- */
@@ -3061,12 +3110,12 @@ function kireAsk(){if(st.kireAsk||st.kire)return;st.kireAsk=1;save();
   bk('その日付を帳簿に書いてくだされば、さがしてみます。\n坂戸市のホームページに、きっと載っています。');
   setTimeout(()=>{st.seen.kireChip=1;save();renderChips()},2400)}
 function kireOk(){st.kire=1;save();found('kire');sfx('chime');sys('― 道具がひとつ増えました ―');bk('ありました。【1976年度 開店の頁（切れ端）】。\n道具の頁にはさんでおきます。');$('#bdKit').classList.add('on');$('#bdKit').textContent='1';renderAll()}
-function kireHtml(){return `<div class="doc oldpg kire" style="position:relative"><span style="position:absolute;right:10px;top:8px;width:58px;opacity:.85">${ART.dater('76.9.1','開店')}</span><h3 style="letter-spacing:.12em">1976年度 開店の頁</h3><p class="min" style="text-align:center;margin:0 0 10px">昭和51年9月1日（水）開店</p><p class="hand" style="font-size:17px;line-height:1.9;margin:0">坂戸が、市になった日。<br>今日から年度の終わりまで、店を開ける。<br>注文は、帳簿の先の頁からも届く。<br><b style="color:var(--shu)">店の日付印には、年の下二けたしかない。<br>注文書の年は、かならず曜日で確かめること。</b></p><p style="font-size:12px;color:var(--ink3);text-align:right;margin:10px 0 0">― 1976年度 店員</p></div><p style="font-size:13px;color:var(--ink2)">坂戸市の市制施行（1976年9月1日）は実際の出来事です。くわしくは：</p>${realLink('city50')}`}
+function kireHtml(){return `<div class="doc oldpg kire" style="position:relative"><span style="position:absolute;right:10px;top:8px;width:58px;opacity:.85">${ART.dater('76.9.1','開店')}</span><h3 style="letter-spacing:.12em">1976年度 開店の頁</h3><p class="min" style="text-align:center;margin:0 0 10px">昭和51年9月1日（水）開店</p><p class="hand" style="font-size:17px;line-height:1.9;margin:0">坂戸が、市になった日。<br>今日から年度の終わりまで、店を開ける。<br>注文は、帳簿の先の頁からも届く。<br><b style="color:var(--shu)">この店では、年を下の二けたで書く。<br>何年のことなのかは、かならず曜日で確かめること。</b></p><p style="font-size:12px;color:var(--ink3);text-align:right;margin:10px 0 0">― 1976年度 店員</p></div><p style="font-size:13px;color:var(--ink2)">坂戸市の市制施行（1976年9月1日）は実際の出来事です。くわしくは：</p>${realLink('city50')}`}
 
 /* ---------- 現地の札（NFC・QR） ---------- */
 const TAGS={
  k1:{t:'灯の柱の札',img:'arg1_lamp',ch:'さ',tx:'この柱の灯は、50年後の春も、三つともっている。',place:'デッキの上',sec:'1976年度より前の頁は、この帳簿にない。この店がはじめて開いたのは、1976年度。そのまた50年前の店は、どこにもない。'},
- k2:{t:'塔の札',img:'arg2_tower',ch:'き',tx:'この塔は、50年後も、階段をのぼる人を見おろしている。',place:'階段のわき',sec:'店の日付印は、ひとつだけ。1976年度も、2026年度も、2076年度も、同じ印を押す。だから、年の上二けたは刻めなかった。'},
+ k2:{t:'塔の札',img:'arg2_tower',ch:'き',tx:'この塔は、50年後も、階段をのぼる人を見おろしている。',place:'階段のわき',sec:'店の日付印は、ひとつだけ。1976年度も、2026年度も、2076年度も、同じ印を押す。だから、年は下の二けたしか刻めなかった。注文主が「77年」とだけ書いたのも、この店の習わし。'},
  k3:{t:'トンネルの札',img:'arg3_tunnel',ch:'の',tx:'自転車は、50年後もこのトンネルに吸いこまれていく。',place:'駐輪場の入口',sec:'2076年度の帳簿は「さっきは、取り消してごめんなさい」と言った。前半のお届けを返送したのは、だれだったのか。'},
  k4:{t:'角の札',img:'arg4_eave',ch:'と',tx:'通りが曲がるこの角で、だれかが日曜日を待っている。',place:'赤いひさしの角',sec:'2077年の部屋の額にあった控え「No.0」と、今日あなたが持ち帰る控え。同じ形の紙が、50年をはさんで二枚ある。'},
  k5:{t:'のれんの裾の札',img:'real_noren',ch:'し',tx:'のれんの向こうは、いつも50年ちがいの年度につながる。……裾の〇から、のぞいてごらん。',place:'第〇商店の入口（のれんの裾の裏）'}
@@ -3157,7 +3206,7 @@ function newsOn(d){if(!d)return true;try{if(localStorage.getItem('zero-preview')
 function topSearch(q){const s=q.normalize('NFKC').trim(),n=norm(q);if(!s)return;sfx('pen');let r='',cls='';
   const p=parseDate(s);
   if(p&&p.y){const w=wday(p.y,p.m,p.d);const key=p.y*10000+p.m*100+p.d;if(!w)r='その日付は、暦にございません。';else{r=`<b>${p.y}年${p.m}月${p.d}日</b>は、${w}曜日。${dateNote(p)?'<br>'+dateNote(p):''}`;if(key===20770321){cls='gl';found('s2077');r=`<b>${p.y}年${p.m}月${p.d}日</b>は、日曜日。<br>……お届け予定日を、お調べですか。`}if(key===19760901)r+='<br>'+realLink('city50');if(key===19730821)r+='<br>'+realLink('eki')}}
-  else if(p&&p.amb!==undefined)r='日付印には、上の二けたがありません。19？　それとも20？';
+  else if(p&&p.amb!==undefined)r='下の二けただけでは、頁が引けません。4けたで、どうぞ。';
   else if(/^(■■)?(77)?-?0321$/.test(s.replace(/[■\s]/g,''))||/0321/.test(s)){r='ただいま、電話がたいへん混みあっております。……ザ……日曜日に、おかけなおしください。';cls='gl';found('s0321');sfx('beep')}
   else if(/^2077$/.test(s)){r='2077……その数字は、帳簿の先の頁です。';cls='gl'}
   else if(/^(1976|2026|2076)$/.test(s))r=`${s}年度。……第〇商店が開く年度です。50年に一度だけ開き、その年度の終わりに閉まります。`;
@@ -3351,7 +3400,7 @@ const CT_ARTS=['店員は、2026年度の3月21日、一日だけ、この店で
 function ctArts(mark5){return `<ol>${CT_ARTS.map((t,i)=>`<li${mark5&&i===4?' class="ct5"':''}><b>${'一二三四五'[i]}</b><span>${t}</span></li>`).join('')}</ol>`}
 function ctDate(){return `<div class="ctd"><span>契約日</span><span class="ctdi">${ART.dater('27.3.21','受付')}</span><span class="hand ctdw">（日）</span><small>印は年の下二けただけ。<br>27.3.21＝2027年3月21日</small></div>`}
 /* 道具の「契約書（控え）」：役割と店員のしるし */
-function contractCopyHtml(){const md=st.memo&&st.memo.d;return `<div class="doc ctcopy"><h3 style="letter-spacing:.2em;text-align:center">臨時店員 契約書（控え）</h3><p style="text-align:center;font-size:12px;color:var(--ink3);margin:-6px 0 10px">第〇商店　2026年度</p>${ctArts(at('S4'))}${ctDate()}<div class="row"><span>店員の名前</span><span>${esc(st.team||'（空欄）')}</span></div><div class="row"><span>役目</span><span>注文の品を、注文主に届ける</span></div>${st.sig?`<div class="ctsig"><span>署名</span><img src="${st.sig}" alt="署名"></div>`:''}<div style="width:84px;margin:10px 0 0 auto">${ART.stamp('採用','臨時店員','第〇商店')}</div>${at('S4')?`<p class="hand" style="color:var(--shu);margin:10px 0 0;font-size:15px">${md?'営業は終わった。いまの自分は、もう店員ではない。……なら、仕入れ帳に書けるのは？':'五の条。本日の営業は、もう終わっている。'}</p>`:''}</div><p style="font-size:12px;color:var(--ink3)">受付で署名した契約書の控えです。名札のかわりに、これが今日の店員のしるしです。</p>`}
+function contractCopyHtml(){const md=st.memo&&st.memo.e;return `<div class="doc ctcopy"><h3 style="letter-spacing:.2em;text-align:center">臨時店員 契約書（控え）</h3><p style="text-align:center;font-size:12px;color:var(--ink3);margin:-6px 0 10px">第〇商店　2026年度</p>${ctArts(at('S4'))}${ctDate()}<div class="row"><span>店員の名前</span><span>${esc(st.team||'（空欄）')}</span></div><div class="row"><span>役目</span><span>注文の品を、注文主に届ける</span></div>${st.sig?`<div class="ctsig"><span>署名</span><img src="${st.sig}" alt="署名"></div>`:''}<div style="width:84px;margin:10px 0 0 auto">${ART.stamp('採用','臨時店員','第〇商店')}</div>${at('S4')?`<p class="hand" style="color:var(--shu);margin:10px 0 0;font-size:15px">${md?'営業は終わった。いまの自分は、もう店員ではない。……なら、仕入れ帳に書けるのは？':'五の条。本日の営業は、もう終わっている。'}</p>`:''}</div><p style="font-size:12px;color:var(--ink3)">受付で署名した契約書の控えです。名札のかわりに、これが今日の店員のしるしです。</p>`}
 
 /* 仕入れ受付の受付票：年・曜日・仕入れ元の年度を、三つそろえて確かめる */
 function openUkeSlip(){
@@ -3360,7 +3409,7 @@ function openUkeSlip(){
     const y=g('uk1'),w=g('uk2'),n=g('uk3');if(!y||!w||!n){$('#fbUk').textContent='三つの欄を、ぜんぶ書いてください。';return}
     const c=(y==='2077')+(/^(日|にち|ニチ|sun)/i.test(w))+(n==='2026');st.tries.uke=(st.tries.uke||0)+1;save();
     if(c<3){sfx('ng');vib(60);$('#fbUk').textContent=`三つのうち、合っているのは ${c} つです。`;const f=$('#fUk');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');return}
-    st.uke3=1;save();sfx('stamp');vib([30,40,30]);me('2077年3月21日（日）／仕入れ元 2026年度','受付票');bk('受付票、たしかに。三つとも、そろいました。\n2077年の注文。その50年前の2026年度に、今日の北坂戸を持っている人。');closeSheetQuiet();openUketsuke()}}
+    st.uke3=1;memoQuiet();save();sfx('stamp');vib([30,40,30]);me('2077年3月21日（日）／仕入れ元 2026年度','受付票');bk('受付票、たしかに。三つとも、そろいました。\n2077年に書かれた注文。その50年前の2026年度に、今日の北坂戸を持っている人。');closeSheetQuiet();openUketsuke()}}
 function ukeSlipDone(){return st.uke3?'<p class="hand" style="text-align:center;margin:10px 0 0;font-size:15px">受付票：2077年3月21日（日）／仕入れ元 2026年度　✓</p>':''}
 
 /* 真エンドのあと：仕入れた「いまのまち」を一枚撮る（端末の中だけ） */

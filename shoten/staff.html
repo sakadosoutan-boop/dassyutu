@@ -1,0 +1,193 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>スタッフ画面｜第〇商店</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Shippori+Mincho+B1:wght@700;800&display=swap">
+<script src="config.js"></script>
+<style>
+:root{color-scheme:light;--ai:#1f2d55;--shu:#c4301f;--paper:#fffdf6;--ink:#1d1b18;--sub:#5b5650;--line:#d8d0bf;--ki:#f3c33c}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ai);color:var(--ink);font:16px/1.6 "BIZ UDPGothic","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,.no{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif}
+button,input{font:inherit;color:inherit;min-height:44px;border-radius:4px}
+button{border:1.5px solid var(--ai);background:#fff;padding:4px 14px;cursor:pointer}
+button.main{background:var(--shu);border-color:var(--shu);color:#fff;font-weight:700}
+button[aria-pressed=true]{background:var(--ai);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ki);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding:18px max(4vw,16px,env(safe-area-inset-right,0px)) 40px max(4vw,16px,env(safe-area-inset-left,0px))}
+header{color:#fff;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between;margin-bottom:16px}
+header h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0}header p{margin:4px 0 0;color:#cfd6ea;font-size:14px}
+#sw{display:none;gap:6px}
+#sw button{border-color:#fff}#sw button[aria-pressed=false]{background:transparent;color:#fff}#sw button[aria-pressed=true]{background:#fff;color:var(--ai)}
+main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start}
+.pane{background:var(--paper);border-radius:8px;padding:18px}
+.pane h2{font-size:20px;line-height:1.3;margin:0 0 4px}.pane>p{margin:0 0 12px;font-size:14px;color:var(--sub)}
+.badge{background:var(--ai);color:#fff;border-radius:6px;text-align:center;padding:18px 12px;margin-bottom:14px;position:relative}
+.badge .no{font-size:92px;line-height:1.05;font-weight:800}.badge small{display:block;font-size:14px;color:#cfd6ea}
+.badge.wait .no{font-size:34px;padding:29px 0}
+.now{border-block:1px solid var(--line);padding:10px 0;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
+.col{display:grid;gap:8px}
+#play .net{font-size:14px;color:var(--sub);margin:12px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.find{display:flex;gap:8px;align-items:center;margin-bottom:12px}.find input{width:110px;border:2px solid var(--ai);padding:0 10px;font-size:22px;font-weight:700;background:#fff}
+#big{border-radius:6px;padding:14px 16px;margin-bottom:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}
+#big .no{font-size:60px;line-height:1;font-weight:800}#big b{font-size:22px;line-height:1.35;display:block}#big p{margin:2px 0 0;font-size:15px}
+.x{background:var(--ai);color:#fff}.m{background:var(--ki)}.o{background:var(--shu);color:#fff}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:48px 34px minmax(0,1fr) auto;gap:10px;align-items:center}
+li .no{font-size:30px;line-height:1;font-weight:800;border:0;background:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.mk{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+li strong{display:block;line-height:1.35}li small{color:var(--sub);font-size:13px;display:block}
+li small.warn{color:var(--shu);font-weight:700}
+#ho{border:2px solid var(--ai);border-radius:6px;padding:11px 14px;margin-bottom:14px}#ho b{display:block;font-size:18px;line-height:1.45}#ho p{margin:4px 0 0;font-size:15px}#ho .w{color:var(--shu);font-weight:700}
+.key{display:grid;gap:4px;margin:14px 0 0;font-size:14px;color:var(--sub)}.key i{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-2px;margin-right:7px}
+#err{color:var(--shu);font-weight:700}
+@media(max-width:760px){#sw{display:flex}main{grid-template-columns:minmax(0,1fr)}main[data-v=play] #staff,main[data-v=staff] #play{display:none}}
+@media(max-width:460px){li{grid-template-columns:42px 34px minmax(0,1fr)}li>span:last-child:not(:empty){grid-column:3}}
+.live #play,.live #sw{display:none!important}.live main{grid-template-columns:minmax(0,760px);justify-content:center}
+</style></head><body>
+<div class="wrap">
+<header><div><h1>第〇商店　スタッフ画面</h1><p id="mode"></p></div><div id="sw"><button id="vp">参加者のスマホ</button><button id="vs">役者の画面</button></div></header>
+<main data-v="play">
+<section class="pane" id="play"><h2>参加者のスマホ</h2><p>契約書に署名すると、番号が出ます。</p>
+<div class="badge" id="badge"></div><div class="now"><span id="st"></span><span id="left"></span></div>
+<div class="col"><button class="main" id="next"></button><button id="cut" aria-pressed="false">電波を切ってみる</button><button id="again">別の組として始める</button></div>
+<p class="net" id="net" role="status"></p></section>
+<section class="pane" id="staff"><h2>役者の画面</h2><p>「店員証、見せてもらえますか」と声をかけ、番号を入れます。</p><p id="last"></p>
+<form class="find" id="login" hidden><label for="pin">暗証番号</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><button class="main">開く</button></form><p id="err" role="status"></p>
+<div id="desk"><div id="ho" aria-live="polite"></div><div class="find"><label for="q">番号</label><input id="q" inputmode="numeric" maxlength="3" autocomplete="off"><button id="clr">消す</button></div>
+<div id="big" aria-live="polite"></div><div class="bar" id="roles"></div><ul id="list"></ul><div class="key"><span><i style="background:var(--ai)"></i>店員証の帯が藍・印1つ：お届けの前。2077年の話はまだだめ</span><span><i style="background:var(--ki)"></i>黄・印2つ：返送の後。返送の話だけ</span><span><i style="background:var(--shu)"></i>朱・印3つ：仕入れの後。2077年の話をしてよい</span></div></div></section>
+</main></div>
+<script>
+/* 進み具合の記録（画面のお試しとGASで同じものを使う）
+ * db = { n: 最後に出した番号, g: { 端末の識別子: {no,ver,s,t:{段階:時刻},seen,ack:{}} } } */
+var ORD = ['S1','S2','S3','S4','S5','S6','S7','S8','S9','S10'];
+function coreReport(db, p, now) {
+  var c = String(p.client || '');
+  if (!/^[A-Za-z0-9]{12,40}$/.test(c)) return { ok: false, error: 'client' };
+  var g = db.g[c];
+  if (!g) {
+    if (db.n >= 300) return { ok: false, error: 'full' };
+    db.n += 1;
+    g = db.g[c] = { no: db.n, ver: p.ver === '30' ? '30' : '60', s: 'S1', t: {}, seen: now, ack: {} };
+  }
+  (Array.isArray(p.q) ? p.q : []).slice(0, 40).forEach(function (e) {
+    var i = ORD.indexOf(e && e.s), ago = Number(e && e.ago);
+    if (i < 0 || !isFinite(ago)) return;
+    /* 端末の時計は合っていないことがあるので「何ミリ秒前か」で受け取る */
+    if (!g.t[e.s]) g.t[e.s] = now - Math.min(Math.max(ago, 0), 21600000);
+    if (i > ORD.indexOf(g.s)) g.s = e.s;
+  });
+  g.seen = now;
+  return { ok: true, no: g.no };
+}
+function coreList(db, now) {
+  return { ok: true, now: now, list: Object.keys(db.g).map(function (c) {
+    var g = db.g[c];
+    return { no: g.no, ver: g.ver, s: g.s, t: g.t, seen: g.seen, ack: g.ack };
+  }) };
+}
+function coreAck(db, p, now) {
+  var job = p.job === 'noren' || p.job === 'soto' ? p.job : '', hit = false;
+  if (!job) return { ok: false, error: 'job' };
+  Object.keys(db.g).forEach(function (c) {
+    if (db.g[c].no === Number(p.no)) { hit = true; if (p.undo) delete db.g[c].ack[job]; else db.g[c].ack[job] = now; }
+  });
+  return hit ? { ok: true } : { ok: false, error: 'no' };
+}
+
+{
+const API_URL=window.ZERO_API||''; // 送り先は config.js。空のときは、この画面の中だけで動くお試し
+const $=s=>document.querySelector(s),live=!!API_URL,MIN=60000;
+const NAME={S1:'オープニング',S2:'思い出をさがし中',S3:'注文の品を選び中',S4:'偽エンド・返送',S5:'仕入れ受付を記入中',S6:'仕入れ完了',S7:'2077年の部屋',S8:'真エンド',S9:'帰り道の謎',S10:'おわり'};
+// 参加者の側には、先の展開が分かる名前を出さない
+const PUB={S1:'準備中',S4:'本日の営業は終了しました',S5:'返送された注文 1件',S6:'仕入れ 1件',S7:'お届け中',S8:'お届け完了',S9:'帰り道',S10:'おつかれさまでした'};
+const HIDE=3*MIN,STALE=90*MIN; // 偽エンドの演出と電話が終わるまで／遊ぶのをやめたとみなすまで
+const faking=(g,now)=>g.s==='S4'&&now-(g.t.S4||0)<HIDE;
+const lv=(g,now)=>ORD.indexOf(g.s)<3||faking(g,now)?'x':ORD.indexOf(g.s)<5?'m':'o',stage=(g,now)=>faking(g,now)?'偽エンドを見ています':NAME[g.s],MK={x:'×',m:'△',o:'○'};
+const SAY={x:['2077年の話は、まだだめ','1977年の注文だと思っている組です。「今日は、日曜日ですか」までにします。'],m:['返送の話だけ','「お届け先に、いらっしゃいませんでした」まで。2077年は、自分で気づくのを待ちます。'],o:['2077年の話をしてよい','仕入れまで済んだ組です。「待っていました」と迎えられます。']};
+const JOB={noren:['のれん係','S6'],soto:['外の注文主','S7']};
+let db={n:0,g:{}},off=false,me,role='all',pin='',rows=[],skew=0,poll,busy=false;
+const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+async function call(p){
+ if(!live){const n=Date.now();return p.action==='report'?coreReport(db,p,n):p.action==='ack'?coreAck(db,p,n):coreList(db,n)}
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+ try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),signal:c.signal});return await r.json()}finally{clearTimeout(t)}
+}
+/* ---- 参加者 ---- */
+const keep=()=>{};
+const fresh=()=>({client:rid(),no:0,s:'',t:{},q:[],sent:0});
+function mark(s){me.s=s;me.t[s]=Date.now();me.q.push({s,at:Date.now()});keep();send()}
+async function send(){
+ if(busy||!me.s)return drawMe();
+ if(off)return drawMe();
+ busy=true;const who=me,n=me.q.length;
+ try{const r=await call({action:'report',client:who.client,ver:'60',q:who.q.map(e=>({s:e.s,ago:Date.now()-e.at}))});
+  if(r.ok){who.no=r.no;who.q.splice(0,n);who.sent=Date.now();keep()}}catch{}
+ busy=false;drawMe();if(!live)pull();
+ if(me!==who||me.q.length&&me.sent>Date.now()-500)send()
+}
+function drawMe(){
+ $('#badge').className='badge'+(me.no?'':' wait');
+ $('#badge').innerHTML='<small>臨時店員</small><div class="no">'+(me.no||(me.s?'番号を発行中':'署名の前'))+'</div><small>'+(me.no?'店の人に、この画面を見せてください':me.s?'つながると出ます。このまま遊べます':'第〇商店　2026年度')+'</small>';
+ $('#st').textContent=me.s?PUB[me.s]||NAME[me.s]:'契約書';
+ $('#left').textContent=me.t.S2&&ORD.indexOf(me.s)<7?left({ver:'60',t:me.t},Date.now()):'';
+ const i=ORD.indexOf(me.s);$('#next').textContent=me.s?i<9?'場面を進める（試作用）':'最後まで進みました':'契約書に署名する';$('#next').disabled=i===9;
+ $('#cut').textContent=off?'電波をもどす':'電波を切ってみる';$('#cut').setAttribute('aria-pressed',off);
+ $('#net').textContent=!me.s?'':me.q.length?'まだ送れていない記録が'+me.q.length+'件。つながったら、まとめて送ります。':'進み具合を運営に送りました。名前や場所は送りません。'
+}
+$('#next').onclick=()=>mark(ORD[ORD.indexOf(me.s)+1]);
+$('#cut').onclick=()=>{off=!off;drawMe();if(!off)send()};
+$('#again').onclick=()=>{me=fresh();keep();drawMe()};
+/* ---- 役者 ---- */
+function left(g,now){if(!g.t.S2)return '';const m=(g.ver==='30'?30:60)-Math.floor((now-g.t.S2)/MIN);return m>=0?'目安まで'+m+'分':'目安から＋'+-m+'分'}
+const slow=(g,now)=>g.t.S2&&now-g.t.S2>(g.ver==='30'?30:60)*MIN&&lv(g,now)==='m';
+// 受付のしめきり：目安の時間＋15分のゆとりで、祭りの終わり（16時）に収まる時刻
+const LAST={60:'14時45分',30:'15時15分'};
+const el=(g,now)=>Math.max(0,Math.floor((now-(g.t.S1||g.t.S2||now))/MIN));
+const due=(g,j)=>j==='noren'?g.s==='S6':g.s==='S7'||g.s==='S8',need=(g,j)=>due(g,j)&&!g.ack[j];
+const ERR={pin:'暗証番号がちがいます。',locked:'まちがいが続いたので、10分ほど止めています。'};
+let seq=0;
+const put=(q,h)=>{const e=$(q);if(e._h!==h){e._h=h;e.innerHTML=h}};
+async function pull(){
+ if(live&&!pin)return;
+ const n=++seq;
+ try{const r=await call({action:'list',pin});if(n!==seq)return;
+  if(!r.ok){$('#err').textContent=ERR[r.error]||'読みこめませんでした。';if(r.error==='pin'||r.error==='locked'){pin='';lock(true)}return}
+  rows=r.list;skew=r.now-Date.now();$('#err').textContent='';if(live)lock(false);drawDesk()
+ }catch{if(n===seq)$('#err').textContent=rows.length?'つながりません。下は、前に受けとった内容です。':'つながりません。電波を確かめて、もう一度「開く」を押してください。'}
+}
+const lock=v=>{$('#login').hidden=!v;$('#desk').hidden=v};
+function drawDesk(){
+ const now=Date.now()+skew,q=$('#q').value.normalize('NFKC').replace(/\D/g,''),g=rows.find(r=>r.no===+q),b=$('#big');
+ const k=g&&lv(g,now);b.className=k||'';b.hidden=!q;
+ if(!q)put('#big','');else put('#big',g?'<span class="no">'+g.no+'</span><div><b>'+MK[k]+'　'+(faking(g,now)?'返送の話も、まだだめ':SAY[k][0])+'</b><p>'+stage(g,now)+'　'+(ORD.indexOf(g.s)<7?left(g,now):'')+'</p></div><p style="grid-column:1/-1">'+(slow(g,now)?'独り言をひとつ：「50年って、長いですよね」。答えは言わず、解き方は帳簿に任せます。':faking(g,now)?'「本日の営業は終了しました」の画面を見ている組です。返送の話は、まだしません。声をかけずに待ちます。':SAY[k][1])+'</p>':'<p style="grid-column:1/-1">'+q+'番は、まだ届いていません。電波が切れている組かもしれません。画面を見せてもらってください。</p>');
+ // 引き継ぎ：交代の人が最初に読む一枚
+ const R=rows.filter(r=>now-r.seen<STALE),A=R.filter(r=>r.s!=='S10'),nm=a=>a.map(r=>r.no+'番').join('・'),over=A.filter(r=>r.t.S2&&ORD.indexOf(r.s)<7&&now-r.t.S2>(r.ver==='30'?30:60)*MIN),lost=A.filter(r=>now-r.seen>=5*MIN),W=Object.entries(JOB).map(([j,a])=>[a[0],A.filter(r=>need(r,j))]).filter(x=>x[1].length);
+ put('#ho','<b>引き継ぎ：いま'+A.length+'組が遊んでいます</b><p>前半 '+A.filter(r=>lv(r,now)==='x').length+'組・返送の後 '+A.filter(r=>lv(r,now)==='m').length+'組・仕入れの後 '+A.filter(r=>lv(r,now)==='o').length+'組</p>'+W.map(([a,g])=>'<p class="w">'+a+'が、これから迎える組：'+nm(g)+'</p>').join('')+(over.length?'<p>目安を過ぎた組：'+over.map(r=>r.no+'番（始めてから'+el(r,now)+'分）').join('・')+'</p>':'')+(lost.length?'<p>5分以上、届いていない組：'+nm(lost)+'</p>':''));
+ put('#roles',[['all','すべて'],...Object.entries(JOB).map(([j,a])=>[j,a[0]])].map(([j,t])=>{const n=j==='all'?0:R.filter(r=>need(r,j)).length;return '<button id="r-'+j+'" data-r="'+j+'" aria-pressed="'+(role===j)+'">'+t+(n?'　'+n+'組':'')+'</button>'}).join(''));
+ const L=R.filter(r=>role==='all'?r.s!=='S10':need(r,role)||r.ack[role]&&r.s!=='S10').sort((a,b)=>{const f=r=>need(r,'noren')||need(r,'soto')?1:0;return f(b)-f(a)||ORD.indexOf(b.s)-ORD.indexOf(a.s)||a.no-b.no});
+ put('#list',L.map(r=>{const c=lv(r,now),ago=Math.floor((now-r.seen)/MIN),js=Object.keys(JOB).filter(j=>(role==='all'||role===j)&&(need(r,j)||role===j&&r.ack[j]&&due(r,j)));
+  return '<li><button class="no" data-no="'+r.no+'" aria-label="'+r.no+'番をくわしく見る">'+r.no+'</button><span class="mk '+c+'">'+MK[c]+'</span><div><strong>'+stage(r,now)+'</strong><small>'+['始めてから'+el(r,now)+'分',r.ver+'分版',ORD.indexOf(r.s)<7?left(r,now):''].filter(Boolean).join('・')+'</small><small class="'+(ago>=5?'warn':'')+'">'+(ago<1?'いま届きました':ago+'分前の情報'+(ago>=5?'。画面で確かめてください':''))+'</small></div><span>'+js.map(j=>'<button data-ack="'+j+'" data-n="'+r.no+'"'+(r.ack[j]?' data-u="1"':'')+'>'+(r.ack[j]?'取り消す':JOB[j][0]+"：済みにする")+'</button>').join(' ')+'</span></li>'}).join('')||'<li style="display:block">いま、迎える組はありません。</li>')
+}
+$('#q').oninput=drawDesk;$('#clr').onclick=()=>{$('#q').value='';drawDesk()};
+$('#staff').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.r){role=b.dataset.r;drawDesk()}
+ if(b.dataset.no){$('#q').value=b.dataset.no;drawDesk();$('#big').scrollIntoView({block:'nearest'})}
+ if(b.dataset.ack){b.disabled=true;try{const r=await call({action:'ack',pin,no:+b.dataset.n,job:b.dataset.ack,undo:!!b.dataset.u});if(!r.ok)throw 0;await pull();b.disabled=false}catch{b.disabled=false;$('#err').textContent='送れませんでした。もう一度押してください。'}}});
+$('#login').onsubmit=e=>{e.preventDefault();pin=$('#pin').value;$('#pin').value='';pull()};
+/* ---- はじめ ---- */
+function view(){const v=location.hash==='#staff'?'staff':'play';$('main').dataset.v=v;$('#vp').setAttribute('aria-pressed',v==='play');$('#vs').setAttribute('aria-pressed',v==='staff')}
+$('#vp').onclick=()=>{location.hash='play'};$('#vs').onclick=()=>{location.hash='staff'};addEventListener('hashchange',view);view();
+if(live){document.body.classList.add('live');me=fresh();location.hash='staff';lock(true);$('#mode').textContent='参加者のスマホから届いた進み具合です'}
+else{
+ $('#mode').textContent='試作　この画面の中だけで動きます。1〜7番は見本の組です。';
+ const now=Date.now();[[7,'S9',66],[9,'S7',51],[8,'S6',47],[3,'S5',68],[2,'S4',38],[2,'S3',25],[1,'S2',9]].forEach(([seen,s,m],i)=>{const t={S1:now-(m+2)*MIN,S2:now-m*MIN};t[s]=t[s]||now-3*MIN;db.g['sample'+i]={no:++db.n,ver:'60',s,t,seen:now-(i===3?8:i%3)*MIN,ack:i===0?{noren:now,soto:now}:i===1?{noren:now}:{}}});
+ me=fresh();$('#q').value='5';mark('S1');mark('S2')
+}
+$('#last').textContent='最終受付　60分版は'+LAST[60]+'、30分版は'+LAST[30]+'。目安を過ぎても、最後まで遊べます。';
+drawMe();pull();poll=setInterval(()=>{pull();if(live)return;if(me.q.length)send();else drawMe()},live?10000:5000);
+addEventListener('online',()=>live?pull():send())
+}
+</script>
+</body></html>

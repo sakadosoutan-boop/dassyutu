@@ -1642,7 +1642,83 @@ body.big .dev:only-child .pol.big{width:min(72%,calc((100dvh - 416px)*.82))}
 .doc.spine{background:linear-gradient(120deg,rgba(255,220,160,.08),transparent 55%),#2b1f14;color:#f3ead2}.doc.spine p{color:#f3ead2!important}.finds li{opacity:.86}.finds small{opacity:.9;font-size:13px}
 .ctback{display:block;margin:-14px 0 2px -10px;min-height:44px;padding:0 12px;border:0;background:none;font:600 15px var(--mincho);color:#6a4a22}
 
-</style></head><body>
+/* ===== 店員証・角の店員・答え欄の固定・部屋の写真・古いテレビ ===== */
+#shDock{flex:none;position:relative;z-index:4;padding:9px 12px calc(9px + var(--safe-b));background:linear-gradient(rgba(255,240,205,.12),transparent 12px),url(img/tx_wood.jpg) 50% 30%/cover,#3a2415;box-shadow:0 -1px 0 rgba(255,220,160,.25),0 -8px 20px -6px rgba(50,25,0,.5)}
+.dkr{display:flex;gap:9px;align-items:flex-end}.dka{flex:1;display:flex;flex-direction:column-reverse}
+.dkh{flex:none;width:58px;height:62px;border-radius:5px;background:#fdf0bd;color:#4a3c12;font:800 14px/1.35 var(--mincho);box-shadow:0 1px 1px rgba(20,8,0,.5),1px 4px 9px rgba(20,8,0,.45);transform:rotate(-1.5deg)}
+.dkh small{display:block;font:700 12px/1.3 var(--goth);color:#93782c}
+#shDock .ans{padding:4px}#shDock .ans input,#shDock .ans .btn{height:54px;min-height:54px}#shDock .ans .btn{min-width:82px;padding:0 12px}
+#shDock .fb{margin:0;color:#ffe9c4;text-shadow:0 1px 2px #000;white-space:pre-line}#shDock .fb:not(:empty){padding:0 4px 9px;margin-left:-67px;word-break:normal}#shDock .fb:empty{min-height:0}
+.sbody:has(+#shDock:not([hidden])){padding-bottom:26px}
+.gist{margin:14px 0;padding:0;list-style:none;counter-reset:g}.gist li{counter-increment:g;display:block;position:relative;padding:11px 0 11px 42px;border-bottom:1px dashed #d8c79c;font:600 16px/1.6 var(--mincho)}.gist li::before{content:counter(g);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--shu);color:#fff;display:grid;place-items:center;font:700 15px var(--goth)}
+.gistr{font:600 15px/1.8 var(--mincho);margin:0 0 6px}.gistr b{color:var(--shu2)}.gistn{font-size:13px;line-height:1.7;color:var(--ink2);margin:0 0 16px}
+/* 2077年の部屋の写真 */
+.rph{position:absolute;inset:0;pointer-events:none}
+.rp{position:absolute;width:29%;padding:1.6% 1.6% 0;background:#f4efe2;box-shadow:0 8px 18px rgba(0,0,0,.6);opacity:0;filter:brightness(.25);transform:translateY(10px) rotate(var(--r));transition:opacity 1.3s,filter 1.6s,transform 1.4s cubic-bezier(.2,.8,.2,1),box-shadow 1.6s}
+.rp img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.rp b{display:block;text-align:center;font:600 clamp(11px,3.2vw,15px)/1.2 var(--klee);color:#2c3a66;padding:6px 0 8px;white-space:nowrap}
+.rp.on{opacity:1;filter:none;transform:rotate(var(--r));box-shadow:0 8px 18px rgba(0,0,0,.6),0 0 34px rgba(255,214,150,.42)}.rp.dim{opacity:.8;filter:brightness(.3) saturate(.5);transform:rotate(var(--r))}
+.rph .p0{--r:-3deg;left:6%;top:9%;width:36%}.p0 img{aspect-ratio:4/3}.rph .p1{--r:2.5deg;left:47%;top:10%}.rph .p2{--r:-2deg;left:8%;top:31%}.rph .p3{--r:1.5deg;left:39%;top:33%}.rph .p4{--r:-2.5deg;left:69%;top:30%}.rph .p5{--r:1deg;left:52%;top:52%;z-index:2}
+/* 真エンド：古いテレビ */
+.tvbg{position:absolute;inset:-12%;background-size:cover;background-position:50%;filter:blur(26px) brightness(.34) saturate(1.15)}
+.tvs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(8,5,3,.9) 40%)}
+.tv{position:absolute;z-index:1;left:50%;top:40%;width:min(94%,460px);transform:translate(-50%,-50%);padding:15px 15px 10px;border-radius:16px 16px 12px 12px;background:linear-gradient(rgba(255,214,160,.2),transparent 14%,transparent 80%,rgba(0,0,0,.45)),url(img/tx_wood.jpg) 50%/cover;box-shadow:inset 0 0 0 1px rgba(255,220,170,.22),0 26px 50px rgba(0,0,0,.75),0 0 70px rgba(190,215,235,.16)}
+.tv .fr{position:relative;top:0;transform:none;animation:none;border-radius:22px/18px;box-shadow:0 0 0 7px #17130f,0 0 0 8px #4a3b2c}
+.tv .fr::before{content:"";position:absolute;inset:0;z-index:5;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.2),transparent 26%);box-shadow:inset 0 0 34px rgba(0,0,0,.6)}
+.tvp{display:flex;align-items:center;gap:9px;padding:15px 6px 0;color:#d8c39c}.tvp i{width:7px;height:7px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 8px #ff5a3c}.tvp b{flex:1;font:700 11px var(--goth);letter-spacing:.14em;opacity:.8}.tvp u{width:22px;height:22px;border-radius:50%;background:conic-gradient(#8d8272,#e9dfcc 20%,#8d8272 45%,#e0d4bd 70%,#8d8272);box-shadow:0 1px 3px #000,inset 0 0 0 4px rgba(40,30,20,.35)}
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding-left:7px;padding-right:7px}
+.logo-big.ink{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .04em;letter-spacing:0;text-shadow:0 2px 24px rgba(255,205,130,.35)}
+.logo-big.ink i{font-style:normal;animation:inkbig 1.3s var(--d) cubic-bezier(.2,.7,.2,1) both}
+.logo-big.ink svg{width:1em;height:1em;overflow:visible}.logo-big.ink path{fill:none;stroke:#fff7e4;stroke-width:12;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:inkring 1.2s .55s cubic-bezier(.5,0,.2,1) forwards}
+.logo-big.ink small{flex:0 0 100%;text-align:center;animation:fi 1.4s 2.5s ease both}
+@keyframes inkbig{from{opacity:0;filter:blur(9px);transform:scale(1.14)}}@keyframes inkring{to{stroke-dashoffset:0}}
+.logoglow{inset:0;background:radial-gradient(56% 32% at 50% 46%,rgba(255,190,100,.34),transparent 72%);animation:fi 3s .6s ease both}
+.dust.warm i{background:#ffe0a8}
+.spg{overflow:hidden;background:#120c08}.spg img{width:100%;height:100%;object-fit:cover;filter:brightness(.72) sepia(.22);animation:rzin 26s linear both}
+.spc{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;margin:7px 7px 20px;padding:11px;background:linear-gradient(120deg,rgba(255,255,255,.7),transparent 50%),#fdf0bd;box-shadow:0 1px 1px rgba(90,55,10,.3),2px 8px 16px -5px rgba(90,55,10,.4)}
+.spc img{width:100%;height:100%;min-height:116px;object-fit:cover;box-shadow:0 0 0 4px #fffef8,0 2px 6px 3px rgba(90,55,10,.25);margin:0}
+.spc b{font:800 16px/1.45 var(--mincho);color:var(--ai)}.spc p{margin:4px 0 10px;font:600 14.500px/1.65 var(--klee);color:#3c3417;word-break:normal}
+.spl{display:block;min-height:44px;padding:6px 0 0;font:600 14px/1.5 var(--goth);color:var(--shu2);text-decoration:underline;text-underline-offset:3px;text-align:left}
+#v-card.on{display:flex}#v-card{padding:0}.idv{margin:auto;width:100%;padding:26px 22px 22px;text-align:center}.idv>p{margin:24px 0 0;font:600 15px/1.7 var(--mincho);color:#ecd9b0;text-shadow:0 1px 2px #000}
+.idc{--b:#22356b;--t:#fff7e4;position:relative;width:min(100%,310px);margin:0 auto;padding:52px 20px 72px;border-radius:9px;color:#2a2016;text-align:center;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:linear-gradient(125deg,rgba(255,255,255,.7),transparent 45%),url(img/tx_paper.jpg) 50%/cover,#fbf3df;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 0 0 2px rgba(120,85,30,.35),0 2px 3px rgba(10,4,0,.6),6px 18px 34px rgba(10,4,0,.6)}
+.idc.p2{--b:#e0ac22;--t:#2b1e05}.idc.p3{--b:#bd3324}
+.idh{position:absolute;left:50%;top:15px;width:64px;height:15px;margin-left:-32px;border-radius:9px;background:#24170d;box-shadow:inset 0 2px 4px #000,0 1px 0 #fff}
+.idt{display:flex;align-items:center;justify-content:center;gap:8px;color:#1f2d55}.idt svg{width:24px;height:24px}.idt b{font:800 19px/1 var(--mincho);letter-spacing:.08em}.idt small{font:600 13px/1 var(--mincho);color:#6b5a35}
+.idk{margin:15px 0 0;font:800 24px/1.2 var(--mincho);letter-spacing:.42em;text-indent:.42em}
+.idn{display:flex;align-items:baseline;justify-content:center;gap:4px;margin:2px 0 8px;padding:4px 0;cursor:default}.idn b{font:800 clamp(92px,30vw,124px)/1 var(--mincho);letter-spacing:-.02em;color:#1d1710;font-variant-numeric:lining-nums}.idn small{font:800 24px var(--mincho)}
+.idw{border-top:1px solid #a98f5b;padding-top:12px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:12px}.idw strong{font:700 19px/1.4 var(--klee);overflow-wrap:anywhere}.idw .sigd{flex:none;width:96px;height:38px;background:#2c3a66;-webkit-mask:var(--sig) 50%/contain no-repeat;mask:var(--sig) 50%/contain no-repeat;opacity:.9;filter:none;transform:none;position:static}
+.idb{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--b);color:var(--t);font:700 14px var(--mincho);letter-spacing:.12em}.idb span{margin-right:5px}.idb i{width:22px;height:22px;border-radius:50%;border:4px solid currentColor}
+.idm{padding:6px 0 18px}.stf{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:12px 0 16px;font-size:16px}.stf dt{color:var(--ink2)}.stf dd{margin:0;font-weight:700}
+@media(prefers-reduced-motion:reduce){.logo-big.ink i,.logo-big.ink path{animation:none;stroke-dashoffset:0}}
+.idn em{font:700 22px/92px var(--mincho);letter-spacing:.1em}.ids{margin:-6px 0 8px;font:600 13px/1.4 var(--goth);color:#8a6d2e}
+.q4e{display:flex;gap:8px;margin:8px 0 6px}.q4e button{flex:1;min-height:46px;border-radius:4px;font:700 15px var(--mincho);color:var(--ai);background:#fffaf0;box-shadow:inset 0 0 0 1px #b99c5e}
+.q4e button[aria-pressed=true]{background:var(--ai);color:#fff7e4;box-shadow:none}.pcb:disabled{opacity:.35}
+.vhs.full.scene .fr{border-radius:0}
+@media(max-width:359px){.dkh{width:50px;font-size:13px}#shDock .fb:not(:empty){margin-left:-59px}#shDock .ans .btn{min-width:72px;font-size:15px}#shDock{padding-left:8px;padding-right:8px}.tabs button{letter-spacing:.04em}}
+@media(max-height:620px){.idc{padding-top:42px;padding-bottom:62px}.idn b{font-size:84px}.idv{padding-top:14px}}
+.idn .idz{width:74px;height:74px;margin:14px 0 10px;border-radius:50%;border:15px solid #1f2d55;align-self:center}
+/* 採用の面接 */
+#iv{position:absolute;inset:0;z-index:60;overflow-y:auto;display:flex;padding:calc(14px + var(--safe-t)) 14px calc(14px + var(--safe-b));background:linear-gradient(rgba(8,5,3,.3),rgba(8,5,3,.72)),url(img/kv_inside.jpg) 50% 100%/cover;animation:prin .4s both}
+#iv.bye{opacity:0;animation:none;transition:opacity .35s;pointer-events:none}
+.ivc{position:relative;margin:auto;width:100%;max-width:440px;background:var(--washi);color:var(--ink);border-radius:2px;padding:24px 20px 18px;box-shadow:0 1px 1px rgba(0,0,0,.5),0 30px 70px rgba(0,0,0,.7)}
+.ivc.in>*{animation:arr .4s both}
+.ivk{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid #c9b48a;font:700 15px var(--mincho);letter-spacing:.16em;color:var(--ink2)}
+.ivk span{display:flex;gap:6px}.ivk i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ai)}.ivk i.on{background:var(--ai)}
+.ivt{margin:0 0 14px;font:15px/1.8 var(--goth);color:var(--ink2)}
+.ivc h2{margin:0 0 18px;font:800 22px/1.65 var(--mincho);letter-spacing:.03em}
+.iva{display:grid;gap:10px}.iva .btn{min-height:60px;font-size:17px;letter-spacing:.03em}
+.iva .btn.sel{border-color:var(--shu);color:var(--shu2);background:rgba(200,55,42,.08);box-shadow:inset 0 0 0 1px var(--shu)}
+.ivr{margin:14px 0 0;text-align:center;white-space:pre-line;font:600 17px/1.7 var(--klee);color:var(--ai)}
+#ivP{display:block;width:100%;box-sizing:border-box;padding:12px;border:1px solid #b79d69;border-radius:3px;background:#fffdf6;color:var(--ink);font:600 19px/1.6 var(--klee);resize:none}
+#ivP:focus{outline:2px solid var(--ai);outline-offset:1px}#ivP::placeholder{color:#8d8064;font-size:16px}
+.ivn{margin:10px 0 14px;font:13px/1.7 var(--goth);color:var(--ink2)}
+.ivb{display:block;width:100%;min-height:44px;margin-top:4px;font:14px var(--goth);color:var(--ink2);text-decoration:underline;text-underline-offset:4px}
+.ivs{width:148px;margin:2px auto 10px}.ivc.in>.ivs{animation:stampin .45s .3s cubic-bezier(.3,1.6,.5,1) both}
+.ivs+h2,.ivs~.ivt,.ivs~.ivn{text-align:center}.ivc .ivs+h2{margin-bottom:6px;font-size:26px;letter-spacing:.16em}.ivs~.ivn{margin:14px 0 0}
+.doc .row.ivp{display:block}.doc .ivp p{margin:6px 0 2px;font-size:14px;color:var(--ink2)}.doc .row.ivp b.hw{display:block;font-size:22px;line-height:1.6;font-weight:600;overflow-wrap:anywhere}
+.stoback{margin:0 0 18px;padding:12px 14px;border-left:4px solid var(--ai);background:rgba(58,81,144,.09);border-radius:0 3px 3px 0}.stoback b{font:800 17px/1.5 var(--mincho)}.stoback p{margin:4px 0 0;font-size:15px;line-height:1.75}
+body.big .ivc h2{font-size:25px}body.big .iva .btn,body.big .ivt,body.big .stoback p{font-size:18px}body.big .ivn{font-size:15px}
+
+</style><script src="config.js"></script></head><body>
 <!-- 起動の一瞬：〇の中から、だれかがのぞく -->
 <div id="boot" aria-hidden="true"><div class="bt"><svg viewBox="0 0 200 200"><circle class="bt-in" cx="100" cy="100" r="74"/><g class="bt-eyes"><g class="bt-e"><ellipse cx="78" cy="102" rx="11" ry="12"/><ellipse class="pu" cx="78" cy="102" rx="3.600" ry="10"/></g><g class="bt-e"><ellipse cx="122" cy="102" rx="11" ry="12"/><ellipse class="pu" cx="122" cy="102" rx="3.600" ry="10"/></g></g><circle class="bt-ring" cx="100" cy="100" r="74" pathLength="100"/></svg></div></div>
 <script>(function(){var b=document.getElementById('boot'),f=function(e){var r=b.getBoundingClientRect();b.style.setProperty('--ex',Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/140))*7+'px');b.style.setProperty('--ey',Math.max(-1,Math.min(1,(e.clientY-r.top-r.height*.42)/160))*7+'px')};b.addEventListener('pointermove',f);b.addEventListener('pointerdown',f)})()</script>
@@ -1659,6 +1735,7 @@ body.big .dev:only-child .pol.big{width:min(72%,calc((100dvh - 416px)*.82))}
 <symbol id="i-shop" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="34" fill="#e9e2d2"/><path d="M8 14h32v14q-3 2-5.3 0-2.7 2-5.3 0-2.7 2-5.4 0-2.6 2-5.3 0-2.7 2-5.4 0-2.6 2-5.3 0z" fill="#1f2d55"/><circle cx="24" cy="20" r="3.4" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M6 10h36" stroke="#6b4a2b" stroke-width="3"/></symbol>
 <symbol id="i-chat" viewBox="0 0 28 28"><path d="M14 7.4C11.6 5.5 8 5 4.2 5.4v15.4c3.8-.4 7.4.1 9.8 2 2.400-1.900 6-2.400 9.800-2V5.400C20 5 16.400 5.500 14 7.400z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/><path d="M14 7.400v15.400M7.200 10c1.500 0 2.900.2 4.100.7M7.200 14c1.500 0 2.900.2 4.100.7M20.800 10c-1.500 0-2.900.2-4.100.7" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></symbol>
 <symbol id="i-mem" viewBox="0 0 28 28"><path d="M8.600 6.200 22.800 4l2 13.400" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round" opacity=".6"/><rect x="3.600" y="7.600" width="17.600" height="16.400" rx="1.200" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.700"/><path d="M6.400 18.200l3.800-4.400 3 3.200 2-2 3.400 3.400" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"/><circle cx="15.800" cy="11.800" r="1.300" fill="currentColor"/></symbol>
+<symbol id="i-card" viewBox="0 0 28 28"><rect x="6" y="8" width="16" height="16.5" rx="1.8" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.7"/><path d="M14 8V3.5M10.5 3.5h7M10 20.5h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="14" cy="14.5" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
 <symbol id="i-kit" viewBox="0 0 28 28"><path d="M4.400 11h19.200v11.200a1.400 1.400 0 0 1-1.400 1.400H5.800a1.400 1.400 0 0 1-1.400-1.400z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.700"/><path d="M4.400 11l2.400-5.800h14.400l2.400 5.800" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/><path d="M11 15.200h6" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7.500h16M4 12h16M4 16.500h11" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -1725,7 +1802,7 @@ body.big .dev:only-child .pol.big{width:min(72%,calc((100dvh - 416px)*.82))}
     <div class="nm">第〇商店<small id="hdSub">臨時店員</small></div>
     <div class="sp"></div>
     <div class="dots" id="dots" aria-label="思い出の進み具合"></div>
-    <div class="clock" id="clock" role="timer" aria-label="残り時間"><small>のこり</small><b>60:00</b></div>
+    <div class="clock" id="clock" role="timer" aria-label="目安までの時間"><small>目安まで</small><b>60:00</b></div>
     <button class="iconb" id="bMenu" aria-label="メニュー"><svg><use href="#i-menu"/></svg></button>
   </header>
   <div class="views">
@@ -1736,15 +1813,17 @@ body.big .dev:only-child .pol.big{width:min(72%,calc((100dvh - 416px)*.82))}
     </div>
     <div class="view" id="v-mem" role="tabpanel" aria-label="思い出"></div>
     <div class="view" id="v-kit" role="tabpanel" aria-label="道具"></div>
+    <div class="view" id="v-card" role="tabpanel" aria-label="店員証"></div>
   </div>
   <nav class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-t="chat"><svg><use href="#i-chat"/></svg>帳簿<span class="badge" id="bdChat"></span></button>
     <button role="tab" aria-selected="false" data-t="mem"><svg><use href="#i-mem"/></svg>思い出<span class="badge" id="bdMem"></span></button>
     <button role="tab" aria-selected="false" data-t="kit"><svg><use href="#i-kit"/></svg>道具<span class="badge" id="bdKit"></span></button>
+    <button role="tab" aria-selected="false" data-t="card"><svg><use href="#i-card"/></svg>店員証</button>
   </nav>
 </section>
 
-<div id="sheet" role="dialog" aria-modal="true"><div class="shd"><h2 id="shTitle"></h2><button type="button" id="shAns" hidden aria-label="答えの欄へ">答え<i aria-hidden="true">↓</i></button><div class="clock" id="shClock" aria-hidden="true" hidden><small>のこり</small><b>60:00</b></div><button class="iconb" id="shClose" aria-label="閉じる"><svg><use href="#i-close"/></svg></button></div><div class="sbody" id="shBody"></div></div>
+<div id="sheet" role="dialog" aria-modal="true"><div class="shd"><h2 id="shTitle"></h2><button type="button" id="shAns" hidden aria-label="答えの欄へ">答え<i aria-hidden="true">↓</i></button><div class="clock" id="shClock" aria-hidden="true" hidden><small>目安まで</small><b>60:00</b></div><button class="iconb" id="shClose" aria-label="閉じる"><svg><use href="#i-close"/></svg></button></div><div class="sbody" id="shBody"></div><div id="shDock" hidden></div></div>
 
 <div id="cine" aria-live="polite">
   <div id="stage"></div>
@@ -1843,9 +1922,9 @@ const MEM=[
  {id:'q4',f:'④',ic:'i-eave',name:'一度だけ曲がる通り',
   text:'波の形をした、赤い屋根の下。白い三角屋根がならぶ端っこから、柱を数えながら歩いた。さいごの柱をすぎたら、道は一度だけ、かくんと曲がる。その曲がった先に、わたしだけの呼び名をつけた。わたしには、屋根じゃなくて、べつのものに見えていたから。',
   where:'駐車場の奥の、波の形の赤いひさし',tool:'カード④「上から見た通り」',
-  how:'白い三角屋根の端から、通りが曲がる角まで、赤茶色の柱が何本あるか数えましょう。曲がり角に立つ柱は、数えません。カード④の通りも、右の端から同じ本数だけ柱をすぎたら、そこで曲がります。曲がった先の字を、歩く向きに読みましょう。',
-  howD:'写真と絵を見て、白い三角屋根の端から、通りが曲がる角まで、赤茶色の柱が何本あるか数えましょう。曲がり角に立つ柱は、数えません。カード④の通りも、右の端から同じ本数だけ柱をすぎたら、そこで曲がります。曲がった先の字を、歩く向きに読みましょう。',
-  hints:['数えるのは、ひさしを支える赤茶色の柱だけ。角に立つ柱、端の白い柱、街灯は、数えません。','カード④では、白い三角屋根のある右の端から出発します。柱を1本、2本……とすぎて、本物と同じ本数になったら、下へ曲がります。','柱は、5本。曲がった先の字を、上から下へ。雨の日に、ひらくもの。'],
+  how:'カード④は、この通りを上から見た図です。でも、どちらの端から数えるのか、かいてありません。数え方は、角にいる店員さんが知っています。店員証を見せて、きいてみましょう。あとは、赤茶色の柱を数えて、カードの上でも同じ本数をすぎた所で曲がります。曲がった先の字を、歩く向きに読みましょう。',
+  howD:'カード④は、この通りを上から見た図です。でも、どちらの端から数えるのか、かいてありません。数え方は、角にいる店員さんが知っています。話しかけて、きいてみましょう。あとは、赤茶色の柱を数えて、カードの上でも同じ本数をすぎた所で曲がります。曲がった先の字を、歩く向きに読みましょう。',
+  hints:['数えるのは、ひさしを支える赤茶色の柱だけ。端の白い柱や、街灯は数えません。カードのどちらの端から数えるかは、角の店員さんが知っています。','カード④では、白い三角屋根のある右の端から出発します。角に立つ柱は、数えません。本物と同じ本数だけ柱をすぎたら、下へ曲がります。','柱は、5本。曲がった先の字を、上から下へ。雨の日に、ひらくもの。'],
   call:'あかいかさ',react:'あかい、かさ。雨の日も、この下だけは濡れずに歩けましたものね。'},
  {id:'q5',f:'⑤',ic:'i-shop',name:'胸まである、長いのれん',
   text:'その店ののれんは長くて、わたしの胸のあたりまでかかっていた。わたしはしゃがんで、裾の小さな〇から、のぞいた。その日はお祭りで、みんな手のひらの板を光らせていた。',
@@ -2168,11 +2247,11 @@ const SH={
   arcade(s){s.innerHTML=`<div class="scene"><video class="ph" src="vid/op_arcade.mp4" poster="img/gen_arcade.jpg" autoplay muted playsinline></video></div>`},
   street(s){s.innerHTML=`<div class="scene flick"><video class="ph" src="vid/op_noren.mp4" poster="img/gen_noren.jpg" autoplay muted playsinline></video></div>`},
   tape(s){s.innerHTML=`<div class="scene" style="background:radial-gradient(60% 40% at 50% 45%,#2a2622,#000)"></div><div class="tape fade-in"><div class="lab"><small>VHS　T-120</small>2027.3.21（日）<br>やよいさい</div><div class="win"><i></i><i></i></div></div>`},
-  home(s,b){const now=Date.now();s.innerHTML=`<div class="vhs scene${b.full?' full':''}${b.wide?' wide':''}"><div class="fr">${b.vid?`<video src="vid/${b.vid}.mp4" poster="img/${b.img}.jpg" autoplay muted loop playsinline></video>`:`<img src="img/${b.img}.jpg" alt="">`}<div class="osd"><span class="tl">▶ PLAY</span><span class="tr">SP</span><span class="bl" id="tc">0:00:00</span><span class="br">MAR.21 2027<br>SUN</span></div>${(b.caps||[]).map(([t,x,y],i)=>`<span class="cap2" style="left:${x}%;top:${y}%;animation-delay:${.8+i*.9}s">${t}</span>`).join('')}</div><div class="trk"></div></div>`;const base=b.tc||0;let n=0;const tc=s.querySelector('#tc');const iv=setInterval(()=>{if(!tc.isConnected){clearInterval(iv);return}n++;const t=base+n;tc.textContent=`0:${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`},1000)},
+  home(s,b){const now=Date.now();const tv=!b.full;s.innerHTML=`<div class="vhs scene${b.full?' full':' tvs'}${b.wide?' wide':''}">${tv?`<div class="tvbg" style="background-image:url(img/${b.img}.jpg)"></div><div class="tv">`:''}<div class="fr">${b.vid?`<video src="vid/${b.vid}.mp4" poster="img/${b.img}.jpg" autoplay muted loop playsinline></video>`:`<img src="img/${b.img}.jpg" alt="">`}<div class="osd"><span class="tl">▶ PLAY</span><span class="tr">SP</span><span class="bl" id="tc">0:00:00</span><span class="br">MAR.21 2027<br>SUN</span></div>${(b.caps||[]).map(([t,x,y],i)=>`<span class="cap2" style="left:${x}%;top:${y}%;animation-delay:${.8+i*.9}s">${t}</span>`).join('')}<div class="trk"></div></div>${tv?'<div class="tvp"><i></i><b>DAI-0 COLOR</b><u></u><u></u></div></div>':''}</div>`;const base=b.tc||0;let n=0;const tc=s.querySelector('#tc');const iv=setInterval(()=>{if(!tc.isConnected){clearInterval(iv);return}n++;const t=base+n;tc.textContent=`0:${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`},1000)},
   crt(s){const c=s.firstElementChild;s.querySelectorAll('.scene').forEach(e=>e.classList.add('crt'));sfx('glitch')},
   black(s){s.innerHTML='<div style="inset:0;background:#000"></div>'},
   noren(s){s.innerHTML=`<div class="scene"><video class="ph rz" src="vid/r_noren.mp4" poster="img/real_noren.jpg" autoplay muted loop playsinline style="animation:rzin 9s ease-out both"></video></div><div class="scene" style="background:radial-gradient(60% 45% at 50% 55%,rgba(255,190,110,.18),transparent 70%);mix-blend-mode:screen;animation:flick 3.2s infinite"></div>`},
-  logo(s){s.innerHTML=`<div class="scene"><video class="ph rz" src="vid/r_noren.mp4" poster="img/real_noren.jpg" autoplay muted loop playsinline style="filter:blur(6px) brightness(.38) saturate(.8);transform:scale(1.15)"></video></div><div class="c-center fade-in"><div class="logo-big">第〇商店<small>― 50年目の開店 ―</small></div></div>`},
+  logo(s){s.innerHTML=`<div class="scene"><video class="ph rz" src="vid/r_noren.mp4" poster="img/real_noren.jpg" autoplay muted loop playsinline style="filter:blur(6px) brightness(.38) saturate(.8);transform:scale(1.15)"></video></div><div class="logoglow"></div><div class="c-center"><div class="logo-big ink" role="img" aria-label="第〇商店"><i style="--d:.2s">第</i><svg viewBox="0 0 100 100"><path d="M52 12C27 11 11 29 12 52c1 23 18 37 39 36 23-1 38-18 37-39C87 28 73 13 55 13" pathLength="100"/></svg><i style="--d:1.5s">商</i><i style="--d:1.75s">店</i><small>― 50年目の開店 ―</small></div></div><div class="dust warm">${Array.from({length:22},()=>`<i style="left:${Math.random()*100}%;top:${15+Math.random()*70}%;animation-delay:${Math.random()*5}s"></i>`).join('')}</div>`},
   book(s){s.innerHTML=`<div class="scene"><video class="ph rz" src="vid/r_book.mp4" poster="img/real_ledger.jpg" autoplay muted playsinline style="animation:rzin 10s ease-out both"></video></div>`},
   years(s){const Y=[['1976',40,'img/air_1970s.jpg'],['2026',150,'img/air_now.jpg'],['？',260,'']];s.innerHTML=`<div class="scene" style="background:radial-gradient(80% 50% at 50% 40%,#2a2016,#0d0a07)"></div><svg class="c-tl fade-in" viewBox="0 0 300 230" style="overflow:visible"><defs>${Y.map(([y,x,src],i)=>`<clipPath id="yc${i}"><circle cx="${x}" cy="80" r="38"/></clipPath>`).join('')}</defs><path d="M10 80H290" stroke="#5a4a38" stroke-width="2" stroke-dasharray="4 6"/>${Y.map(([y,x,src],i)=>`<g class="yr y${i}" style="opacity:.18;transition:opacity 1.2s">${src?`<image href="${src}" x="${x-60}" y="20" width="120" height="120" preserveAspectRatio="xMidYMid slice" clip-path="url(#yc${i})" style="filter:${i===0?'sepia(.35) contrast(.95)':'none'}"/>`:`<circle cx="${x}" cy="80" r="38" fill="#141b33"/><text x="${x}" y="92" text-anchor="middle" fill="#cfeff4" font-size="34" font-family="Shippori Mincho B1">？</text>`}<circle cx="${x}" cy="80" r="38" fill="none" stroke="#f3ead2" stroke-width="2.5"/><text x="${x}" y="150" text-anchor="middle" fill="#f3ead2" font-size="26" font-family="Shippori Mincho B1" font-weight="800">${y}</text><text x="${x}" y="170" text-anchor="middle" fill="#a99a84" font-size="12" font-family="BIZ UDPGothic" letter-spacing="2">年度</text>${i===1?`<g><rect x="${x-26}" y="184" width="52" height="22" rx="11" fill="#d33a2c"/><text x="${x}" y="200" text-anchor="middle" fill="#fff" font-size="12" font-family="BIZ UDPGothic" font-weight="700">今年</text></g>`:''}</g>`).join('')}${[95,205].map(x=>`<text class="gap50" x="${x}" y="70" text-anchor="middle" fill="#c79a3a" font-size="11" font-family="BIZ UDPGothic" style="opacity:0;transition:opacity 1s .6s">50年</text>`).join('')}<text x="150" y="226" text-anchor="middle" fill="#7d705e" font-size="9" font-family="BIZ UDPGothic">空中写真：国土地理院（1974〜78年撮影／現在）</text><path class="thr" d="M40 80Q95 0 150 80T260 80" stroke="#d33a2c" stroke-width="3" fill="none" stroke-dasharray="320" stroke-dashoffset="320" style="transition:stroke-dashoffset 2.6s ease"/></svg>`},
   air(s){s.innerHTML=`<div class="scene c-air"><img class="a0" src="img/air_now.jpg" alt=""><div class="a1"><img src="img/air_1970s.jpg" alt=""></div><i class="wipe"></i><b class="l0">1970年代</b><b class="l1">いま</b><small>空中写真：国土地理院（1974〜78年撮影／現在）</small></div>`},
@@ -2229,7 +2308,7 @@ function load(){try{const j=JSON.parse(localStorage.getItem(SKEY)||'null');if(j&
 /* 3時間より長く閉じていたら、その間は経過時間に入れない（別の日に続きを開いても、時計と救済の時間が狂わない） */
 function awayShift(){if(!st.t||!st.t.S2||st.t.S8)return;const now=Date.now(),lg=st.log&&st.log.length?st.log[st.log.length-1][1]:st.t.S2;const gap=now-(st.sv||lg);if(gap<3*3600e3)return;st.t.S2+=gap;if(st.fakeAt)st.fakeAt+=gap;if(st.callR)st.callR+=gap;save()}
 function save(){st.sv=Date.now();try{localStorage.setItem(SKEY,JSON.stringify(st))}catch(e){}}
-function mark(s){st.S=s;if(!st.t[s])st.t[s]=Date.now();st.log.push([s,Date.now()]);save()}
+function mark(s){st.S=s;if(!st.t[s])st.t[s]=Date.now();st.log.push([s,Date.now()]);save();netMark(s)}
 const ORD=['S0','S1','S2','S3','S4','S5','S6','S7','S8','S9','S10'];
 const at=s=>ORD.indexOf(st.S)>=ORD.indexOf(s);
 const need=()=>st.ver==='30'?['q3','q4','q5']:MEM.map(m=>m.id);
@@ -2267,7 +2346,7 @@ function renderChips(){$('#chips').innerHTML=chipsFor().concat(xChips()).map(([k
 function todo(){
   const n=need().filter(id=>st.solved[id]).length,N=need().length;
   if(st.S==='S2')return `注文書の思い出は【${N}つ】。${n?`呼び名が分かったのは、いま【${n}つ】です。`:'呼び名は、これからひとつずつ集めます。'}\n思い出の場所を${st.mode==='desk'?'写真カードで':'街で'}見つけて、注文主がつけた呼び名を、帳簿に書いてください。「思い出」の頁から、ひとつずつ開けます。順番は自由です。`;
-  if(st.S==='S3')return '呼び名が、そろいました。\n仕入れ帳の【1976年度の頁】から、注文の品を選んでください。「思い出」の頁のいちばん下からどうぞ。';
+  if(st.S==='S3')return '呼び名が、そろいました。\n仕入れ帳の【1976年度の頁】から、注文の品を選んでください。「思い出」の頁のいちばん下からどうぞ。'+(atShop()?'\n品は、【店でお渡しします】。答えは、のれんの前で書いてください。もどれないときは、その場でかまいません。':'');
   if(st.S==='S4')return 'お届けした品が、【返送】されてきました。\n注文主の「あの日」が、ほんとうはいつなのか。確かめなおして、届けなおしてください。\n手がかりは【調査メモ】に書きためていきます。';
   if(st.S==='S5'){const nx=memoNext();return '仕入れ受付が、開いています。記入は、仕入れ元の方にかぎります。\n'+(st.uke3?'2026年度の仕入れ帳に、五つの呼び名を書きこんで、丸の字を番号の順に読んでください。':nx?'手がかりは【調査メモ】に。つぎは、'+nx+'。':'【受付票】の三つの欄を、書いてください。')}
   if(st.S==='S6')return '原本を、仕入れ口へ。\n仕入れ口の番号を、この帳簿に書いてください。のれんの向こうの、2076年度の帳簿に届きます。';
@@ -2372,22 +2451,22 @@ function pullInit(){
 
 /* ===== 画面の切り替え ===== */
 let curTab='chat';
-function tab(t){const prev=curTab;curTab=t;$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));if(t==='chat'){$('#bdChat').classList.remove('on');const l=$('#ledger');l.scrollTop=l.scrollHeight}if(t==='mem'){$('#bdMem').classList.remove('on');renderMem();if(prev!=='mem'&&(st.S==='S4'||st.S==='S5'))$('#v-mem').scrollTop=0}if(t==='kit'){$('#bdKit').classList.remove('on');renderKit()}pageTurn(prev,t)}
+function tab(t){const prev=curTab;curTab=t;$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));if(t==='chat'){$('#bdChat').classList.remove('on');const l=$('#ledger');l.scrollTop=l.scrollHeight}if(t==='mem'){$('#bdMem').classList.remove('on');renderMem();if(prev!=='mem'&&(st.S==='S4'||st.S==='S5'))$('#v-mem').scrollTop=0}if(t==='kit'){$('#bdKit').classList.remove('on');renderKit()}if(t==='card'){$('#banner').classList.remove('on');renderCard()}pageTurn(prev,t)}
 function show(id){if(id==='s-top'&&typeof topKV==='function')topKV();$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
-function renderAll(){renderDots();renderChips();{const mb=$('#memoBar');if(mb){const h=memoBar();mb.innerHTML=h;mb.hidden=!h}}if(curTab==='mem')renderMem();if(curTab==='kit')renderKit();$('#s-main').classList.toggle('closed',st.S==='S4'||st.S==='S5');$('#hdSub').textContent=(st.S==='S4'||st.S==='S5')?(st.role?'仕入れ元　'+(st.team||'あなた')+' さま':'返送された注文 1件'):at('S7')?'本日の仕入れ 1件':(st.team?st.team+' さま':'臨時店員');xRender()}
+function renderAll(){renderDots();renderChips();{const mb=$('#memoBar');if(mb){const h=memoBar();mb.innerHTML=h;mb.hidden=!h}}if(curTab==='mem')renderMem();if(curTab==='kit')renderKit();if(curTab==='card')renderCard();$('#s-main').classList.toggle('closed',st.S==='S4'||st.S==='S5');$('#hdSub').textContent=(st.S==='S4'||st.S==='S5')?(st.role?'仕入れ元　'+(st.team||'あなた')+' さま':'返送された注文 1件'):at('S7')?'本日の仕入れ 1件':(st.team?st.team+' さま':'臨時店員');xRender()}
 function renderDots(){$('#dots').hidden=at('S8');$('#dots').innerHTML=need().map(id=>`<i class="${st.solved[id]?'on':''}"></i>`).join('')}
 /* 救済の待ち時間：偽エンドからの経過ではなく、残り時間で決める */
 function rescueWait(){const lim=(st.ver==='30'?30:60)*60000;const rem=lim-(Date.now()-(st.t.S2||Date.now()));let w=st.ver==='30'?(rem>10*60000?150000:rem>4*60000?90000:0):(rem>15*60000?360000:rem>5*60000?180000:0);if(w&&memoN()>=2)w+=60000;return w}
-function clockTick(){const s0=st.t.S2;if(!s0||st.S==='S0')return;if(!$('#s-main').classList.contains('on')){clkDraw();return}clockGlitch();if((st.S==='S4'||st.S==='S5')&&st.rescue>=1&&!st.calls.r&&st.callR&&Date.now()-st.callR>45000)rescueCall();const s=Math.floor(((st.t.S8||Date.now())-s0)/1000);clkDraw();timeNote(s);
+function clockTick(){const s0=st.t.S2;if(!s0||st.S==='S0')return;if(!$('#s-main').classList.contains('on')){clkDraw();return}clockGlitch();if((st.S==='S4'||st.S==='S5')&&st.rescue>=1&&!st.calls.r&&st.callR&&Date.now()-st.callR>45000)rescueCall();const s=Math.floor(((st.t.S8||Date.now())-s0)/1000);clkDraw();timeNote(s);spTick();
   if((st.S==='S4'||(st.S==='S5'&&!st.uke3&&!st.early))&&st.rescue>=1&&st.rescue<3&&Date.now()-st.fakeAt>rescueWait()){st.rescue=3;save();renderChips();$('#bdMem').classList.add('on');$('#bdMem').textContent='!';if(curTab==='mem')renderMem()}}
 /* 残り時間：60分版は60分、30分版は30分から数える。過ぎても遊べる（ゲームは終わらない）。真エンドの後は、かかった時間を出す */
 const limSec=()=>(st.ver==='30'?30:60)*60;
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 let clkHold=0;
 function clkSet(l,t,c){$$('#clock,#shClock').forEach(e=>{const a=e.firstElementChild,b=e.lastElementChild;if(a.textContent!==l)a.textContent=l;if(b.textContent!==t)b.textContent=t;e.classList.toggle('low',c==='low');e.classList.toggle('over',c==='over')})}
-function clkDraw(){const on=!!(st.t.S2&&st.S!=='S0');$('#shClock').hidden=!on||at('S8')||(st.S==='S4'&&!st.rescue);if(Date.now()<clkHold)return;const L=limSec();if(!on){clkSet('のこり',mmss(L));return}
+function clkDraw(){const on=!!(st.t.S2&&st.S!=='S0');$('#shClock').hidden=!on||at('S8')||(st.S==='S4'&&!st.rescue);if(Date.now()<clkHold)return;const L=limSec();if(!on){clkSet('目安まで',mmss(L));return}
   const s=Math.max(0,Math.floor(((st.t.S8||Date.now())-st.t.S2)/1000));
-  if(st.t.S8)clkSet('かかった時間',mmss(s));else if(s<L)clkSet('のこり',mmss(L-s),L-s<=300?'low':'');else clkSet('超過',mmss(s-L),'over')}
+  if(st.t.S8)clkSet('かかった時間',mmss(s));else if(s<L)clkSet('目安まで',mmss(L-s));else clkSet('目安から','＋'+mmss(s-L),'over')}
 /* 時計のいたずら（20:77）。見出しの字も消す */
 function clkFake(cls,ms){clkHold=Date.now()+ms;clkSet('',at('S4')?'20:77':'??:??');const c=$('#clock');c.classList.add('glitch',cls);setTimeout(()=>{c.classList.remove('glitch',cls);clkHold=0;clkDraw()},ms)}
 /* 時間のお知らせ：残り30・15・5・0分（30分版は15・5・0分）。演出・電話・返送の場面とは重ねず、終わってから出す */
@@ -2395,10 +2474,10 @@ const TN_AT=()=>st.ver==='30'?[15,5,0]:[30,15,5,0];
 function timeNote(s){if(at('S8')||!at('S2'))return;const rem=limSec()-s,due=TN_AT().filter(m=>rem<=m*60&&!st.seen['tn'+m]);if(!due.length)return;
   if(callBusy()||(st.S==='S4'&&!st.rescue)||$('#norenGo'))return;
   due.forEach(m=>st.seen['tn'+m]=1);save();const m=Math.min(...due),r=Math.max(0,Math.ceil(rem/60));
-  const T=m?`のこり、およそ${r}分です`:'お仕事の時間が、過ぎました';
+  const T=m?`目安まで、あと${r}分ほどです`:'目安の時間に、なりました';
   let t='';if(st.S==='S2'||st.S==='S3')t=m>15?'':m>5?'むずかしい所は、ヒントを開いてもかまいません。':m?'ヒントは、三つ目まで開いてだいじょうぶです。':'';
   else if(st.S==='S4'||st.S==='S5')t=m>5?'手がかりは、調査メモに。':m?'調査メモの「つぎ」を、先にどうぞ。':'';
-  const z=at('S6')?'あと少しです。このまま、最後までどうぞ。':st.mode==='desk'?'このまま最後まで、つづけられます。':'つづきは、このまま遊べます。店の中とのれんの前は、次の方にゆずってください。';
+  const z=at('S6')?'あと少しです。このまま、最後までどうぞ。':st.mode==='desk'?'最後まで、このまま遊べます。':'最後まで、このまま遊べます。店の中とのれんの前は、次の方にゆずってください。';
   tnote(T,m?t:z);sfx('gong');vib(m?[60,80,60]:[120,100,120]);bk(T+'。'+(m?(t?'\n'+t:''):'\n'+z),{q:1})}
 let tnT=null;
 function tnote(a,b){const e=$('#tnote');e.firstElementChild.textContent=a;e.lastElementChild.textContent=b||'';$('#banner').classList.remove('on');e.classList.add('on');clearTimeout(tnT);tnT=setTimeout(()=>e.classList.remove('on'),6500)}
@@ -2427,11 +2506,13 @@ document.addEventListener('click',e=>{const z=e.target.closest&&e.target.closest
 let sheetOnClose=null;
 function histPush(k){try{if(!history.state||!history.state.z)history.pushState({z:k},'')}catch(e){}}
 /* 閉じるときは履歴を戻さない。history.back() は遅れて届くので、続けて押すと店の外（トップ）まで戻ってしまう */
-function sheet(title,html,onClose){histPush('sh');$('#banner').classList.remove('on');$('#shTitle').textContent=title;$('#shBody').innerHTML=html;$('#sheet').classList.add('on');$('#shBody').scrollTop=0;ansBtn();sheetOnClose=onClose||null}
+function sheet(title,html,onClose){histPush('sh');$('#banner').classList.remove('on');$('#shTitle').textContent=title;$('#shBody').innerHTML=html;dock('');$('#sheet').classList.add('on');$('#shBody').scrollTop=0;ansBtn();sheetOnClose=onClose||null}
 /* 長い頁では、答えの欄までの近道を見出しに出す */
 let ansIO=null;
 function ansBtn(){const b=$('#shAns');if(!b)return;b.hidden=true;if(ansIO){ansIO.disconnect();ansIO=null}const f=$('#shBody .ans');if(!f||!('IntersectionObserver' in window))return;ansIO=new IntersectionObserver(es=>{const e=es[es.length-1];b.hidden=!f.isConnected||e.isIntersecting||e.boundingClientRect.top<e.rootBounds.top},{root:$('#shBody')});ansIO.observe(f);b.onclick=()=>{sfx('tap');f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{const i=f.querySelector('input');i&&i.focus({preventScroll:true})},420)}}
 function closeSheet(){nwClose();$('#sheet').classList.remove('on');const f=sheetOnClose;sheetOnClose=null;if(f)f();renderAll()}
+/* 思い出の頁の、下に固定する答えの欄 */
+function dock(h){const d=$('#shDock');d.innerHTML=h;d.hidden=!h}
 function hintsHtml(id,list){const n=st.hints[id]||0;return `<div class="hints" data-hints="${id}">${list.map((h,i)=>i<n?`<div class="hint open"><span><b>ひとりごと ${i+1}</b>${esc(h)}</span></div>`:`<button class="hint" data-hint="${id}:${i}" ${i>n?'disabled':''}><span>帳簿のひとりごと ${i+1} を聞く</span><span>›</span></button>`).join('')}</div>`}
 function ansHtml(id,ph){return `<form class="ans" data-ans="${id}" autocomplete="off"><input type="text" id="ans-${id}" placeholder="${ph||'呼び名を書く'}" aria-label="答え" enterkeyhint="done"><button class="btn">答える</button></form><p class="fb" id="fb-${id}"></p>`}
 function openMem(id,fromChat){
@@ -2442,8 +2523,8 @@ function openMem(id,fromChat){
   h+=`<div class="blk"><h3>手がかりの使いかた</h3><div class="place"><b class="tool">${esc(m.tool)}</b>${st.mode==='site'&&id==='q1'?`<span class="how1"><b>場所</b>　${esc(m.where)}</span>`:''}${how.includes('\n')?`<ol class="how">${how.split('\n').map(l=>`<li>${esc(l.replace(/^[①-⑨]\s*/,''))}</li>`).join('')}</ol>`:`<span class="how1">${esc(how)}</span>`}</div></div>`;
   h+=`<div class="blk"><h3>${st.mode==='desk'?'写真カードと道具':'封筒の紙（手元の紙と同じもの）'}</h3>${WID[id].html()}</div>`;
   if(st.mode==='site')h+=`<p style="font-size:13px;color:var(--ink3);margin:-8px 0 16px">現地では、手すりから身を乗り出す・車道に出る・駐輪場に入る必要はありません。端に寄って解きましょう。</p>`;
-  h+=`<div class="blk"><h3>帳簿に呼び名を書く</h3>${ansHtml(id)}</div><div class="blk"><h3>ヒント</h3>${hintsHtml(id,hintsOf(m))}${id==='q5'&&st.mode==='site'&&!st.k5free&&!X.tags.k5?'<button type="button" class="faint" id="bNoTag">札が、見つからないとき</button>':''}</div>`;
-  sheet(m.f+'\u00a0'+m.name,h);WID[id].bind&&WID[id].bind($('#shBody'));
+  h+=`<div class="blk" id="hintBlk"><h3>ヒント</h3>${hintsHtml(id,hintsOf(m))}${id==='q5'&&st.mode==='site'&&!st.k5free&&!X.tags.k5?'<button type="button" class="faint" id="bNoTag">札が、見つからないとき</button>':''}</div>`;
+  sheet(m.f+'\u00a0'+m.name,h);dock(`<div class="dkr"><button type="button" class="dkh" aria-label="ヒントへ">ヒント<small>${st.hints[id]||0}／3</small></button><div class="dka">${ansHtml(id)}</div></div>`);$('#shDock .dkh').onclick=()=>{sfx('tap');$('#hintBlk').scrollIntoView({behavior:'smooth',block:'start'})};WID[id].bind&&WID[id].bind($('#shBody'));
   const nt=$('#bNoTag');if(nt)nt.onclick=()=>{modal('<h2>札が、見つからないとき</h2><p style="font-size:15px;line-height:1.9;margin:0 0 16px">のれんの裾の裏を、左右の端まで見てください。<br>札がないときや、番号が読めないときは、ここから文字盤を出せます。</p><button type="button" class="btn ghost" id="ntNo">もう一度さがす</button><button type="button" class="btn" id="ntYes" style="margin-top:10px">文字盤を出す</button>');$('#ntNo').onclick=closeModal;$('#ntYes').onclick=()=>{st.k5free=Date.now();save();closeModal();sfx('page');openMem('q5')}};
   if(!st.t['open_'+id]){st.t['open_'+id]=Date.now();save()}
 }
@@ -2458,6 +2539,7 @@ function openHint(id,i){
   const list=id==='big1'?BIGH:id==='big2'?BIG2H:id==='exA'?EXAH:id==='exB'?EXBH:hintsOf(MEM.find(m=>m.id===id));
   st.hints[id]=Math.max(st.hints[id]||0,i+1);st.t['hint_'+id+'_'+(i+1)]=Date.now();save();sfx('page');
   const box=$(`[data-hints="${id}"]`);if(box)box.outerHTML=hintsHtml(id,list);
+  const k=$('#shDock .dkh small');if(k)k.textContent=st.hints[id]+'／3';if(id==='q4')spDraw();
 }
 const BIGH=['在庫は、呼び名ごとに2件ずつ。思い出の文章と合う方を選ぶ。','選んだ方の在庫の、印の文字だけを使う。','思い出の番号（①〜⑤）の順に読む。答えは5文字。'];
 const BIG2H=['注文書の日付の曜日を、店の壁のカレンダーとくらべてみよう。','店のきまり六。仕入れた景色は、50年後の注文に使う。2077年の注文なら、仕入れ元は何年度の、だれ？','2026年度の仕入れ帳のマスに、5つの呼び名を書きこもう。○の文字を、番号の順に。'];
@@ -2475,7 +2557,7 @@ function submit(id,raw,src){
   if(id==='big1'&&!ok&&H.big2===hash(norm(v))){closeSheetQuiet();st.early=1;save();bk('……！\nその名前は、1976年度の頁にはございません。\n……どちらで、お知りになりましたか。');setTimeout(()=>goShiire(),2400);return}
   if(!ok){sfx('ng');vib(60);
     const other=['q1','q2','q3','q4','q5'].find(k=>k!==id&&H[k]===hash(norm(v)));
-    const nv=norm(v),d4=id==='q4'?TURN.map(norm).indexOf(nv)+1:0;const decoy2=id==='q2'&&['とんがりぼうし','さんかくぼうし'].includes(norm(v));const msg=id==='exB'?exBMsg(v):d4===6?'通りの名前ではありますが……。曲がり角に立つ柱まで、数えていませんか。':d4===4?'おしい。柱が、もう1本ありそうです。屋根ではなくて、べつのものに見えていたそうですよ。':d4?'そこで曲がると、本物の通りとは形がちがうようです。柱の数を、もう一度。':id==='q3'&&nv.startsWith('しじてまん')?'のみこまれた自転車が、まだおなかの中です。':id==='q3'&&nv==='びへまし'?'しっぽから読んでいるようです。まんまるの頭は、どちらの端でしたか。':decoy2?'それは、別のとんがり屋根の影絵の字のようです。\n思い出の塔の屋根は、何色でしたか。':other?'それは、別の思い出の呼び名のようです。':id==='big2'?'その品は、まだどなたからも仕入れておりません。':id==='big1'?'その品は、仕入れ帳にございません。':id==='room'?'番号が、ちがうようです。':'その名前の品は、帳簿にございません。';
+    const nv=norm(v),d4=id==='q4'?TURN.map(norm).indexOf(nv)+1:0;const decoy2=id==='q2'&&['とんがりぼうし','さんかくぼうし'].includes(norm(v));const near=nearMiss(id,nv);const msg=id==='exB'?exBMsg(v):d4?q4Miss(d4):id==='q3'&&nv.startsWith('しじてまん')?'のみこまれた自転車が、まだおなかの中です。':id==='q3'&&nv==='びへまし'?'しっぽから読んでいるようです。まんまるの頭は、どちらの端でしたか。':near?near:decoy2?'それは、別のとんがり屋根の影絵の字のようです。\n思い出の塔の屋根は、何色でしたか。':other?'それは、別の思い出の呼び名のようです。':id==='big2'?'その品は、まだどなたからも仕入れておりません。':id==='big1'?'その品は、仕入れ帳にございません。':id==='room'?'番号が、ちがうようです。':'その名前の品は、帳簿にございません。';
     if(fb){fb.textContent=msg;const f=fb.previousElementSibling;f&&f.classList.remove('shake');f&&void f.offsetWidth;f&&f.classList.add('shake')}
     if(src==='chat'||!fb)bk(msg);
     return}
@@ -2493,15 +2575,15 @@ function closeSheetQuiet(){nwClose();$('#sheet').classList.remove('on');sheetOnC
 function devDone(m){const i=m&&m.querySelector('img');if(!i)return;const off=()=>m.classList.remove('developing');setTimeout(()=>{if(i.complete&&i.naturalWidth)off();else i.addEventListener('load',off,{once:true})},2900)}
 function solve(id){
   const m=MEM.find(x=>x.id===id);if(st.solved[id])return;st.solved[id]=Date.now();save();
-  const body=$('#shBody');if($('#sheet').classList.contains('on')&&$('#shTitle').textContent.startsWith(m.f)){const nl=need().filter(k=>st.solved[k]).length,NL=need().length;body.scrollTop=0;body.innerHTML=`<div class="dev"><p class="dev-k">思い出 ${m.f}</p><div class="pol big">${ART.mem(id,true,'developing')}<b class="hand">${[...m.call].map((c,i)=>`<i style="animation-delay:${(2.1+i*.09).toFixed(2)}s">${c}</i>`).join('')}</b><span class="dev-st">${ART.stamp(m.f,'照合済','第〇商店')}</span></div><p class="dev-r">${esc(m.react)}</p><div class="dev-n" aria-label="${nl}／${NL}">${need().map(k=>`<i class="${st.solved[k]?'on':''} ${k===id?'now':''}"></i>`).join('')}</div><button class="btn" id="bNextMem">${allSolved()?'注文の品を選ぶ':'思い出の頁にもどる'}</button></div>`;try{sfx('page')}catch(e){}setTimeout(()=>{sfx('stamp');vib(35)},1750);devDone(body.querySelector('.mph'));$('#bNextMem').onclick=()=>{closeSheet();if(allSolved())openBig();else tab('mem')}}
+  const body=$('#shBody');if($('#sheet').classList.contains('on')&&$('#shTitle').textContent.startsWith(m.f)){const nl=need().filter(k=>st.solved[k]).length,NL=need().length;dock('');body.scrollTop=0;body.innerHTML=`<div class="dev"><p class="dev-k">思い出 ${m.f}</p><div class="pol big">${ART.mem(id,true,'developing')}<b class="hand">${[...m.call].map((c,i)=>`<i style="animation-delay:${(2.1+i*.09).toFixed(2)}s">${c}</i>`).join('')}</b><span class="dev-st">${ART.stamp(m.f,'照合済','第〇商店')}</span></div><p class="dev-r">${esc(m.react)}</p><div class="dev-n" aria-label="${nl}／${NL}">${need().map(k=>`<i class="${st.solved[k]?'on':''} ${k===id?'now':''}"></i>`).join('')}</div><button class="btn" id="bNextMem">${allSolved()?'注文の品を選ぶ':'思い出の頁にもどる'}</button></div>`;try{sfx('page')}catch(e){}setTimeout(()=>{sfx('stamp');vib(35)},1750);devDone(body.querySelector('.mph'));$('#bNextMem').onclick=()=>{closeSheet();if(allSolved())openBig();else tab('mem')}}
   Q.push({w:'ph',t:id});bk(m.react,{q:1});
-  if(allSolved()&&st.S==='S2'){mark('S3');setTimeout(()=>{sys('― 呼び名が、そろいました ―');bk('仕入れ帳の【1976年度の頁】から、五つの呼び名に合う品を選んでください。\n選んだ品の印の文字を、思い出の順に読むと……注文の品の名前になります。')},400)}
+  if(allSolved()&&st.S==='S2'){mark('S3');setTimeout(()=>{sys('― 呼び名が、そろいました ―');bk('仕入れ帳の【1976年度の頁】から、五つの呼び名に合う品を選んでください。\n選んだ品の印の文字を、思い出の順に読むと……注文の品の名前になります。');shopSay()},400)}
   else{const n=need().filter(i=>st.solved[i]).length;if(n<need().length)bk(`のこりの思い出は、${need().length-n}つです。`,{q:1})}
   renderAll();
 }
 function openBig(){
   if(!allSolved()){toast('呼び名がそろうと開きます');return}
-  sheet('注文の品を選ぶ',`<div class="memo">ご注文の品：あの日の北坂戸を、もう一度見たい。</div><div class="blk"><h3>選び方</h3><div class="place">子どもがつける呼び名は、50年たっても、あまり変わりません。仕入れ帳の1976年度の頁にも、同じ呼び名の在庫が2件ずつ、ぜんぶで10件あります。<br>思い出の文章と合う方を選び、選んだ品の印の文字を、思い出の順（①〜⑤）に読みます。</div></div><div class="blk"><h3>そろった呼び名</h3><div class="place hand" style="font-size:17px">${MEM.map(m=>`${m.f}　${m.call}`).join('<br>')}</div></div><button class="btn ghost" data-kit="l76" style="margin-bottom:18px">仕入れ帳（1976年度）を開く</button><div class="blk"><h3>注文の品の名前</h3>${ansHtml('big1','注文の品の名前')}</div><div class="blk"><h3>ヒント</h3>${hintsHtml('big1',BIGH)}</div>`)}
+  sheet('注文の品を選ぶ',`<div class="memo">ご注文の品：あの日の北坂戸を、もう一度見たい。</div><div class="blk"><h3>選び方</h3><div class="place">子どもがつける呼び名は、50年たっても、あまり変わりません。仕入れ帳の1976年度の頁にも、同じ呼び名の在庫が2件ずつ、ぜんぶで10件あります。<br>思い出の文章と合う方を選び、選んだ品の印の文字を、思い出の順（①〜⑤）に読みます。</div></div><div class="blk"><h3>そろった呼び名</h3><div class="place hand" style="font-size:17px">${MEM.map(m=>`${m.f}　${m.call}`).join('<br>')}</div></div><button class="btn ghost" data-kit="l76" style="margin-bottom:18px">仕入れ帳（1976年度）を開く</button>${shopNote()}<div class="blk"><h3>注文の品の名前</h3>${ansHtml('big1','注文の品の名前')}</div><div class="blk"><h3>ヒント</h3>${hintsHtml('big1',BIGH)}</div>`)}
 
 /* ===== 偽エンド ===== */
 function fakeEnd(){
@@ -2532,13 +2614,13 @@ function showCert(first){
 function afterFake(){if(st.rescue>=1)return;st.rescue=1;st.callR=Date.now();save();if(st.calls.f)memoMark('b');sys('― 本日の営業は終了しました ―');sys('― お届けした品が、返送されてきました ―');bk('……お届けした品が、もどってきました。\n付箋に「今年の街に、この注文をした方はいらっしゃいませんでした」と。\nこの注文は、まだ終わっていません。注文書の日付を、もう一度たしかめてみましょう。');bk('それから、もうひとつ。\n本日の営業が終わったので、【あなたの店員のつとめも、ここまで】です。\nいまのあなたは、店員ではなくて、今日の北坂戸にいる、ひとりの方。\n……店員さんには書けなかったものが、書けるのかもしれませんね。');
   if(st.calls.f==='talk')bk('さっきの電話……「そちらは、何年の、何月何日ですか」。\nわたしにも、【日曜日】という声だけは、聞こえました。');else if(st.calls.f==='miss')bk('留守番電話が、一件。\n「……ザザ……そちらは、何年の……ザ……こちらは、日曜日の……」\n……ここで切れています。');
   const g0=qGen;setTimeout(()=>{if(g0!==qGen)return;const e=addMsg({w:'anon',t:'……ちがう。それは、わたしの「あの日」じゃない。'});setTimeout(()=>{e.w='del';e.t='……ちがう。それは、わたしの……（だれかが、送信を取り消しました）';save();renderChat();sfx('glitch');if(curTab!=='chat'||$('#sheet').classList.contains('on')){$('#bdChat').classList.add('on');$('#bdChat').textContent='!';toast('帳簿に、だれかが書いて……消しました')}},2600)},9000);if(st.mode==='desk'){$('#bdKit').classList.add('on');$('#bdKit').textContent='1'}renderAll();tab('chat')}
-function rescueHint(){if(st.rescue<3)return;if(st.rescue===3){st.rescue=4;st.rescueAt=st.rescueAt||{};st.rescueAt[4]=Date.now();save();if(st.memo&&st.memo.a)bk('……ひとりごとです。\n【注文書の「77年」は、1977年とはかぎりません】。\nこの店が開いている年度を、もう一度。');else bk('……ひとりごとです。\n【1977年3月21日は、月曜日でした】。');memoMark('a')}else{st.rescue=5;st.rescueAt=st.rescueAt||{};st.rescueAt[5]=Date.now();save();bk('……もうひとつ、ひとりごとです。\n【77年3月21日は、見たい日ではなくて、2077年に注文書を書いた日】。\n今日の北坂戸を、まだ持っているのは……だれでしょう。');memoMark('d');memoMark('e')}renderAll();tab('chat')}
+function rescueHint(){if(st.rescue<3)return;if(st.rescue===3){st.rescue=4;st.rescueAt=st.rescueAt||{};st.rescueAt[4]=Date.now();save();ivRead();if(st.memo&&st.memo.a)bk('……ひとりごとです。\n【注文書の「77年」は、1977年とはかぎりません】。\nこの店が開いている年度を、もう一度。');else bk('……ひとりごとです。\n【1977年3月21日は、月曜日でした】。');memoMark('a')}else{st.rescue=5;st.rescueAt=st.rescueAt||{};st.rescueAt[5]=Date.now();save();bk('……もうひとつ、ひとりごとです。\n【77年3月21日は、見たい日ではなくて、2077年に注文書を書いた日】。\n今日の北坂戸を、まだ持っているのは……だれでしょう。');memoMark('d');memoMark('e')}renderAll();tab('chat')}
 /* 受付票のあと：仕入れ元がだれなのかを、自分で選ぶ。店員から仕入れ元に変わる場面 */
 const ROLE=[['1976年度の子どもたち','その方たちが持っているのは、1976年度の北坂戸です。'],['この店の、臨時店員','店員は、読むだけ。仕入れ帳には書けないきまりです。\n……それに、店員のつとめは、営業終了で終わりました。'],['2077年の注文主','もう持っていないから、注文をくださったのです。'],['今日の北坂戸を見ている、わたし','']];
 function openRole(){sheet('仕入れ受付',`<div class="doc" style="background:#f6f9fb;border-color:#cfe0e6"><h3 style="letter-spacing:.1em">仕入れ元は、どなたですか</h3>${ukeSlipDone()}<p class="min" style="margin:12px 0 0;font-size:16px;line-height:1.9">注文主がほしいのは、2027年3月21日の北坂戸。<br>それを、いま、まだ持っているのは？</p></div><div class="roles">${ROLE.map((r,i)=>`<button type="button" class="btn ghost" data-role="${i}">${r[0]}</button>`).join('')}</div><p class="fb" id="fbRole" style="white-space:pre-line"></p>`);
   $$('#shBody [data-role]').forEach(b=>b.onclick=()=>{const i=+b.dataset.role;if(i<3){sfx('ng');vib(50);b.disabled=true;$('#fbRole').textContent=ROLE[i][1];return}st.role=1;save();roleCard()})}
 function roleCard(){const nm=esc(st.team||'あなた');sheet('仕入れ受付',`<div class="doc rolecard"><p class="rl a"><small>臨時店員</small><b>${nm}</b><i class="rst">終業</i></p><p class="rl b"><small>仕入れ元</small><b>${nm}</b><i class="rst">受付</i></p></div><p class="min rtx">店員のつとめは、もう終わりました。<br>ここからのあなたは、<b>仕入れ元</b>です。</p><p style="font-size:15px;line-height:1.9;color:var(--ink2);margin:0 0 16px">今日の北坂戸を、いま見ている人。50年後の注文主に、それを渡せる人。<br>店員には書けなかった、2026年度の仕入れ帳に、書きこめます。</p><button class="btn" id="bRole">仕入れ元として、書く</button>`);
-  setTimeout(()=>{sfx('stamp');vib(40)},900);setTimeout(()=>{sfx('stamp');vib([30,40,30])},2100);bk('……そうです。あなたです。\n店員さんは、書けないきまり。でも、つとめはもう終わりました。\n今日の北坂戸を、いま見ているあなたなら、【仕入れ元】になれます。');renderAll();$('#bRole').onclick=()=>openUketsuke()}
+  setTimeout(()=>{sfx('stamp');vib(40)},900);setTimeout(()=>{sfx('stamp');vib([30,40,30])},2100);bk('……そうです。あなたです。\n店員さんは、書けないきまり。でも、つとめはもう終わりました。\n今日の北坂戸を、いま見ているあなたなら、【仕入れ元】になれます。');ivFrom();renderAll();$('#bRole').onclick=()=>openUketsuke()}
 function openUketsuke(){
   if(st.S==='S4'){mark('S5');st.rescueStage=st.rescue;save()}
   if(!st.uke3&&!st.early)return openUkeSlip();
@@ -2577,7 +2659,7 @@ function trueEnd(){
   cine(B,SH,{amb:'vhs',onEnd:()=>{st.seen.c8=1;bk('お届け予定日は、2077年3月21日（日）。\nこの控えは、50年後も有効です。');bk('……帳簿の端に、もう一件だけ注文が残っています。\n時間のある方は、帰り道にどうぞ。');renderAll();showProof(true)}});
 }
 function creditsHtml(){const kids=LEDGER76.flatMap(r=>[r.a.who,r.b.who]);return `<div class="t">北坂戸 第〇商店</div><div>― 50年目の開店 ―</div><h4>1976年度の仕入れ元</h4>${kids.map(esc).join('<br>')}<h4>2026年度の仕入れ元</h4>${esc(shName()+' さま')}<br>今日ここにいた、あなた<h4>注文主</h4>2077年の、だれか<h4>帳簿</h4>第〇商店${st.line26?`<h4>50年後のだれかへ</h4><span class="hand">「${esc(st.line26)}」</span>`:''}<h4>会場</h4>北坂戸駅西口 ふれあい広場<br>北坂戸団地商店街<h4>祭りの映像</h4>第1回 弥生祭の記録より<h4>&nbsp;</h4>この物語はフィクションです。<br>1976年度の仕入れ帳の中身は、すべて創作です。<br>北坂戸駅の開業　1973年8月21日<br>坂戸市の市制施行　1976年9月1日<h4>お届け予定日</h4><div class="t" style="font-size:24px">2077年3月21日（日）</div><div style="height:30vh"></div>`}
-function proofHtml(){return `<div class="doc" style="border:2px solid #7f8fb3"><h3 style="letter-spacing:.15em">仕入れ証明（控え）</h3><div class="row"><span>仕入れ元</span><span>${esc(shName()+' さま')}</span></div><div class="row"><span>仕入れ日</span><span>2027年3月21日（日）</span></div><div class="row"><span>仕入れた品</span><span class="hw">いまのまち</span></div><div class="row"><span>お届け予定日</span><span><b>2077年3月21日（日）</b></span></div>${st.line26?`<div class="row"><span>50年後へ</span><span class="hw">${esc(st.line26)}</span></div>`:''}<div style="display:flex;justify-content:center;gap:18px;margin:14px 0 4px"><div style="width:96px">${ART.stamp('仕入済',shName(),'第〇商店',null,true)}</div><div style="width:96px">${ART.dater('77.3.21','受領')}</div></div><p style="text-align:center;font-size:12px;color:var(--ink3);margin:0">右の判子は、2076年度の第〇商店の受領印</p>${st.photo?`<div class="row" style="display:block"><span>仕入れた品の写し</span><img src="${st.photo}" alt="" style="width:100%;margin-top:6px;border-radius:3px;display:block"></div>`:''}<p class="foot">この控えは、50年後も有効です。</p></div>`}
+function proofHtml(){return `<div class="doc" style="border:2px solid #7f8fb3"><h3 style="letter-spacing:.15em">仕入れ証明（控え）</h3><div class="row"><span>仕入れ元</span><span>${esc(shName()+' さま')}</span></div><div class="row"><span>仕入れ日</span><span>2027年3月21日（日）</span></div><div class="row"><span>仕入れた品</span><span class="hw">いまのまち</span></div><div class="row"><span>お届け予定日</span><span><b>2077年3月21日（日）</b></span></div>${st.line26?`<div class="row"><span>50年後へ</span><span class="hw">${esc(st.line26)}</span></div>`:''}${ivProof()}<div style="display:flex;justify-content:center;gap:18px;margin:14px 0 4px"><div style="width:96px">${ART.stamp('仕入済',shName(),'第〇商店',null,true)}</div><div style="width:96px">${ART.dater('77.3.21','受領')}</div></div><p style="text-align:center;font-size:12px;color:var(--ink3);margin:0">右の判子は、2076年度の第〇商店の受領印</p>${st.photo?`<div class="row" style="display:block"><span>仕入れた品の写し</span><img src="${st.photo}" alt="" style="width:100%;margin-top:6px;border-radius:3px;display:block"></div>`:''}<p class="foot">この控えは、50年後も有効です。</p></div>`}
 function showProof(first){sheet('仕入れ証明',`${proofHtml()}${photoBlk()}${YOHAKU}<p style="font-size:14px;color:var(--ink2);margin:14px 0 8px">今日のお仕事は、これでおしまいです。<br>帳簿の端に、もう一件だけ注文が残っています。時間のある方は、帰り道にどうぞ。</p><button class="btn" id="bExtra">帰り道の謎　もう一件の注文</button><button class="btn ghost" id="bSurvey" style="margin-top:10px">おわりにする（アンケート）</button>`);$('#bExtra').onclick=()=>{closeSheetQuiet();openExtra()};$('#bSurvey').onclick=()=>{closeSheetQuiet();openSurvey()};bindPhoto(()=>{closeSheetQuiet();showProof(false)})}
 
 /* ===== 大人向けの追加謎 ===== */
@@ -2602,7 +2684,7 @@ function openSurvey(){if(!at('S10'))mark('S10');const mins=st.t.S8&&st.t.S2?Math
 
 /* ===== 現実侵食：通知・着信・投稿 ===== */
 let bnT=null;
-function banner(who,tx){if($('#tnote').classList.contains('on')||$('#sheet').classList.contains('on')||st.S==='S0'||$('#cine').classList.contains('on')||$('#call').classList.contains('on'))return;const b=$('#banner');$('#bnWho').textContent=who;$('#bnTx').textContent=tx;b.classList.add('on');vib(30);clearTimeout(bnT);bnT=setTimeout(()=>b.classList.remove('on'),4200)}
+function banner(who,tx){if(curTab==='card'||$('#tnote').classList.contains('on')||$('#sheet').classList.contains('on')||st.S==='S0'||$('#cine').classList.contains('on')||$('#call').classList.contains('on'))return;const b=$('#banner');$('#bnWho').textContent=who;$('#bnTx').textContent=tx;b.classList.add('on');vib(30);clearTimeout(bnT);bnT=setTimeout(()=>b.classList.remove('on'),4200)}
 function callBusy(){return $('#cine').classList.contains('on')||$('#call').classList.contains('on')||$('#modal').classList.contains('on')}
 function callUI(o){
   const c=$('#call'),ok=$('#callOk'),ng=$('#callNg'),sub=$('#callSub'),stt=$('#callSt'),wave=$('#callWave');
@@ -2786,18 +2868,6 @@ WID.q3={html:()=>`${st.mode==='desk'?`${bigPh('site_tunnel_d','デッキの上�
    const o=$('#snOut',b);o.hidden=!s.h;if(s.h){const L=SNAKE.map((c,k)=>[c,k]);if(s.h==='L')L.reverse();o.innerHTML='<small>頭から読むと</small>'+L.map(([c,k])=>`<i class="${eat.has(k)?'x':''}">${c}</i>`).join('')}};
   draw();const act=e=>{const h=e.target.closest('[data-head]'),n=e.target.closest('[data-sn]');if(h){s.h=h.dataset.head;sfx('stamp')}else if(n){const k=+n.dataset.sn;eat.has(k)?eat.delete(k):eat.add(k);sfx('page')}else return;draw()};
   const bx=$('#snBox',b);bx.onclick=act;bx.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}}}};
-/* ④ 上から見た通り。右の端から柱を n 本すぎた所で曲げる。どの列も言葉なので、本物の柱の数で決まる */
-function turnSvg(n){const X=k=>346-k*36,cx=k=>X(k)-18;let s='<rect x="8" y="34" width="336" height="40" class="ev0"/>';
-  if(n)s+=`<path class="ev" d="M346 34H${cx(n)-17}V292H${cx(n)+17}V74H346z"/>`+Array.from({length:Math.ceil((346-cx(n)+17)/6)},(_,i)=>`<path class="rl" d="M${346-i*6} 35V73"/>`).join('')+Array.from({length:35},(_,i)=>`<path class="rl" d="M${cx(n)-16} ${80+i*6}h32"/>`).join('');
-  for(let k=1;k<=8;k++)s+=`<rect class="pl ${n&&k<=n?'on':''}" x="${X(k)-4}" y="44" width="8" height="20" rx="1"/>`;
-  TURN.forEach((w,i)=>{[...w].forEach((c,j)=>{s+=`<text class="${n===i+1?'on':''}" x="${cx(i+1)}" y="${108+j*40}">${c}</text>`})});
-  s+=[353,366,379].map(x=>`<path class="tri" d="M${x-6} 62l6-22 6 22z"/>`).join('')+'<text class="lm" x="386" y="24">白い三角屋根</text><path class="ar" d="M292 19H238m8-6-8 6 8 6"/>';
-  for(let k=1;k<=8;k++)s+=`<rect class="hit" data-turn="${k}" role="button" tabindex="0" aria-label="柱を${k}本すぎて曲がる" x="${cx(k)-18}" y="30" width="36" height="268"/>`;
-  return `<svg class="turn" viewBox="0 0 388 300">${s}</svg>`}
-WID.q4={html:()=>`${st.mode==='desk'?`${bigPh('site_eave_front','正面から。左が角、右が白い三角屋根の端','1700/340','50% 100%',1)}<div style="height:8px"></div>${bigPh('site_eave_side','端の側から、角のほうを見る','1700/533','',1)}<div style="height:8px"></div>${drawPh('同じ通りの絵。写真で木にかくれた柱も、かいてあります','0 0 400 220',Q4ROW())}<div style="height:10px"></div>`:''}<div class="widget q4w"><p class="cap" style="margin:0 0 2px;text-align:left;color:var(--ink)"><b>カード④：上から見た通り</b>　茶色の四角が柱です。柱は多めにかいてあります。どこで曲がるかは、本物の通りで。</p><div id="tnBox"></div><div class="pc"><button type="button" class="pcb" data-pc="-1" aria-label="1本へらす">−</button><span class="pct">柱を <output id="pcN">？</output> 本すぎて、曲がる</span><button type="button" class="pcb" data-pc="1" aria-label="1本ふやす">＋</button></div></div>`,
- bind:b=>{let n=st.tn4||0;const draw=()=>{st.tn4=n;save();$('#tnBox',b).innerHTML=turnSvg(n);$('#pcN',b).textContent=n||'？'};draw();
-  $$('[data-pc]',b).forEach(x=>x.onclick=()=>{n=Math.max(1,Math.min(8,n+(+x.dataset.pc)));sfx('page');draw()});
-  const go=e=>{const t=e.target.closest('[data-turn]');if(!t)return;n=+t.dataset.turn;sfx('page');draw()};const bx=$('#tnBox',b);bx.onclick=go;bx.onkeydown=e=>{if(e.key==='Enter')go(e)}}};
 /* ⑤ のれんの裾の〇の穴 × 文字盤（12/11 作り直し） */
 const BAN=['ほるけぬとへ','すいろゆむそ','ふへもなえひ','めくよわこせ','ちおてあれや','うつさらまの','かゆきりみた'];
 const HOLE=[4,1,5,2,6,3];/* 列ごとの穴の段（上から0） */
@@ -2855,7 +2925,7 @@ function menuAct(k){if(k==='fetchall'){fetchAll();return}
   if(k==='spine'){closeModal();openSpine();return}
   if(k==='big'){st.big=!st.big;document.body.classList.toggle('big',st.big);save();openMenu();return}
   if(k==='mode'){st.mode=st.mode==='desk'?'site':'desk';save();renderAll();openMenu();toast(st.mode==='desk'?'机上版にしました':'現地版にしました');return}
-  if(k==='about'){modal(`<h2>この試作について</h2><p style="font-size:15px">北坂戸 第〇商店 ver.0.4 のスマホ用アプリの試作です（${VERSION}）。</p><ul style="font-size:14px;padding-left:1.2em;line-height:1.8"><li>答えは端末の中で照合し、通信しません。進み具合はこの端末に保存され、再読み込みしても続きから遊べます。</li><li>セリフの声は Qwen3-TTS（Apache License 2.0）で作った合成音声で、実在の方の声ではありません。本番は教員・生徒の録音に差し替えられます。BGMと効果音は端末の中で作曲・合成しています。</li><li>真エンドの祭りの映像は、第1回 弥生祭の記録です。写っている方の顔が分からないように、ぼかしています。</li><li>オープニングの空中写真は国土地理院の地図・空中写真（1974〜78年撮影と現在）を加工して使っています。</li><li>リンク先の坂戸市・北坂戸駅のページは実在のサイトで、このゲームとは関係ありません。</li><li>絵地図と、①の輪・③の形・④の柱の本数は、現地の写真から起こしたものです。本番の前に、現地でもう一度たしかめます。</li><li>「机上版」は雨天用と、制作側の確認用です。</li></ul><button class="btn ai" data-m="close">閉じる</button>`);return}
+  if(k==='about'){modal(`<h2>この試作について</h2><p style="font-size:15px">北坂戸 第〇商店 ver.0.4 のスマホ用アプリの試作です（${VERSION}）。</p><ul style="font-size:14px;padding-left:1.2em;line-height:1.8"><li>答えは端末の中で照合し、通信しません。進み具合はこの端末に保存され、再読み込みしても続きから遊べます。${NET_API?'会場で遊ぶときは、どこまで進んだかと時刻だけを、運営にも送ります（名前や答えは送りません）。':''}</li><li>セリフの声は Qwen3-TTS（Apache License 2.0）で作った合成音声で、実在の方の声ではありません。本番は教員・生徒の録音に差し替えられます。BGMと効果音は端末の中で作曲・合成しています。</li><li>真エンドの祭りの映像は、第1回 弥生祭の記録です。写っている方の顔が分からないように、ぼかしています。</li><li>オープニングの空中写真は国土地理院の地図・空中写真（1974〜78年撮影と現在）を加工して使っています。</li><li>リンク先の坂戸市・北坂戸駅のページは実在のサイトで、このゲームとは関係ありません。</li><li>絵地図と、①の輪・③の形・④の柱の本数は、現地の写真から起こしたものです。本番の前に、現地でもう一度たしかめます。</li><li>「机上版」は雨天用と、制作側の確認用です。</li></ul><button class="btn ai" data-m="close">閉じる</button>`);return}
   if(k==='staff'){staffGate();return}
   if(k==='close'){closeModal();return}
 }
@@ -2873,7 +2943,7 @@ function staff(){
   ${st.survey?`<h3 style="font-size:15px;margin:0 0 6px">アンケート</h3><p style="font-size:13px">${esc(JSON.stringify(st.survey))}</p>`:''}
   <p style="font-size:12px;color:var(--ink3)">QRの読み取り先：このページのURLの末尾に <code>#shiire</code> をつけたもの。試作では、記録はこの端末の中だけです。本番で全組を集計するには、アンケートの送り先（フォームなど）が必要です。</p>
   <button class="btn ghost" id="bReset">最初からやり直す（記録を消す）</button><button class="btn ai" data-m="close" style="margin-top:10px">閉じる</button></div>`);
-  let armed=false;$('#bReset').onclick=()=>{if(!armed){armed=true;$('#bReset').textContent='もう一度押すと消します';return}try{localStorage.removeItem(SKEY)}catch(e){}st=DEF();X.finds={};X.tags={};xsave();closeModal();$('#banner').classList.remove('on');qReset();$('#ledger').innerHTML='';clkDraw();$('#bCont').hidden=true;$('#s-top').scrollTop=0;show('s-top');toast('記録を消しました')};
+  let armed=false;$('#bReset').onclick=()=>{if(!armed){armed=true;$('#bReset').textContent='もう一度押すと消します';return}try{localStorage.removeItem(SKEY);localStorage.removeItem(IVKEY)}catch(e){}st=DEF();X.finds={};X.tags={};xsave();closeModal();$('#banner').classList.remove('on');qReset();$('#ledger').innerHTML='';clkDraw();$('#bCont').hidden=true;$('#s-top').scrollTop=0;show('s-top');toast('記録を消しました')};
 }
 function jump(k){
   closeModal();closeSheetQuiet();
@@ -2901,16 +2971,16 @@ function opBeats(){if(st.ver!=='30')return OP;const out=[];let pre=[],ch;OP.forE
 function startGame(e){
   e.preventDefault();audioInit();
   const o={team:$('#team').value.trim().slice(0,16),ver:$('#segVer [aria-pressed=true]').dataset.v,mode:$('#segMode [aria-pressed=true]').dataset.m,ak:$('#aikotoba').value};
-  openContract(r=>startWith(r),o);
+  interview(()=>openContract(r=>startWith(r),o));
 }
 function startWith(o){
   try{audioInit()}catch(e){}
   st=DEF();st.team=o.team||'';st.ver=o.ver||'60';st.mode=o.mode||'site';st.snd=SND.on;st.voice=VOICE.on;st.big=document.body.classList.contains('big');
   if(o.ak&&hash(norm(o.ak))===H.aiko)st.aiko=true;
   if(st.ver==='30'){st.solved.q1=st.solved.q2=1}
-  if(o.sig)st.sig=o.sig;save();
+  if(o.sig)st.sig=o.sig;st.iv=ivTake();save();
   preload();mark('S1');qReset();$('#ledger').innerHTML='';clkDraw();
-  cine(opBeats(),SH,{amb:'room',onEnd:startMain});
+  let sk=0;cine(opBeats(),SH,{amb:'room',onSkip:()=>{sk=1;CINE.run.end()},onEnd:()=>{startMain();if(sk)opGist()}});
 }
 function startMain(){
   if(!at('S2')){mark('S2');KIT.forEach(x=>{try{if(x.show())st.seen['kit_'+x.k]=1}catch(e){}});save()}show('s-main');renderAll();tab('chat');
@@ -3070,7 +3140,7 @@ function bgmToggle(on){BGM.on=on;st.bgm=on;save();if(on){BGM.kind='';bgmAuto()}e
 function duckWatch(){const f=()=>{const d=$('#cine').classList.contains('on')||$('#call').classList.contains('on');if(d!==BGM.duck){BGM.duck=d;BGM.retarget&&BGM.retarget()}};const mo=new MutationObserver(f);mo.observe($('#cine'),{attributes:true,attributeFilter:['class']});mo.observe($('#call'),{attributes:true,attributeFilter:['class']})}
 
 /* ---------- ページめくり ---------- */
-const TABN={chat:0,mem:1,kit:2};
+const TABN={chat:0,mem:1,kit:2,card:3};
 function pageTurn(prev,t){if(prev===t)return;const v=$('#v-'+t);if(!v)return;v.classList.remove('turnL','turnR');void v.offsetWidth;v.classList.add(TABN[t]>TABN[prev]?'turnR':'turnL');sfx('page');setTimeout(()=>v.classList.remove('turnL','turnR'),600)}
 
 /* ---------- 発見の記録（背表紙） ---------- */
@@ -3110,7 +3180,7 @@ function memoMark(k){st.memo=st.memo||{};if(st.memo[k]||!at('S4'))return;st.memo
   if(n===2&&!st.seen.memo2){st.seen.memo2=1;save();setTimeout(()=>{if(!(st.memo&&st.memo.d))bk('……調査メモが、埋まってきましたね。\n日付の上二けたが【19】でないとしたら、どうでしょう。\n帳簿に日付を書いてくだされば、曜日をお調べします。');bk('それと……「思い出」の頁の日報の下。【仕入れ受付】の札が、表に出ています。')},900)}
   if(k==='a'&&!st.seen.memoA&&!st.memo.d){st.seen.memoA=1;save();setTimeout(()=>bk('……1977年3月21日は、月曜日。注文書の（日）と、合いませんね。\n注文書には「77年」としか書いてありません。\nその字のまま、帳簿に「77年3月21日」と書いてみてくださいますか。'),900)}
   if(k==='d'&&!st.seen.memoD){st.seen.memoD=1;save();setTimeout(()=>{if(st.memo.e)return;bk('2077年3月21日は、日曜日。……ぴたりと合いました。\nでも、その日は、まだ来ていません。\nまだ見ていない日を、「もう一度見たい」と言えるでしょうか。');bk('この日付は、【何の日付】なんでしょう。\n調査メモに、書くところをつくっておきました。')},900)}
-  if(k==='e'&&!st.seen.memoE){st.seen.memoE=1;save();setTimeout(()=>{bk('書いた日。……わたし、「見たい日」だと、すっかり思いこんでいました。\nこの注文は、【2077年】に書かれて、帳簿づたいに今年へ届いたんですね。\nその方の50年前の「あの日」は、2027年3月21日。……【今日】です。');bk('50年後の人がなくした「今日の北坂戸」を、【まだ持っている】のは、だれでしょう。\n2026年度の仕入れ帳が、書いてくれる人を待っています。\n調査メモの下に、仕入れ受付をはさんでおきます。')},900)}
+  if(k==='e'&&!st.seen.memoE){st.seen.memoE=1;save();setTimeout(()=>{bk('書いた日。……わたし、「見たい日」だと、すっかり思いこんでいました。\nこの注文は、【2077年】に書かれて、帳簿づたいに今年へ届いたんですね。\nその方の50年前の「あの日」は、2027年3月21日。……【今日】です。');ivReadLate();bk('50年後の人がなくした「今日の北坂戸」を、【まだ持っている】のは、だれでしょう。\n2026年度の仕入れ帳が、書いてくれる人を待っています。\n調査メモの下に、仕入れ受付をはさんでおきます。')},900)}
   renderAll()}
 /* 2077年と分かったあと：何の日付なのかを、自分で選ぶ */
 const WHATDAY=[['もう一度見たい日','まだ来ていない日は、まだだれも見ていません。\n「もう一度」とは、言えないはずです。'],['注文書を書いた日',''],['注文書が届いた日','注文書が店に届いたのは、今年の3月14日です。']];
@@ -3338,7 +3408,7 @@ function eggInit(){
   document.addEventListener('pointerdown',e=>{const av=e.target.closest('.msg.bk .av');if(!av)return;const t=setTimeout(()=>{av.classList.add('flip76');sfx('page');egg('avatar');toast('帳簿の裏表紙：1976年度');setTimeout(()=>av.classList.toggle('flip76',false),2200)},650);const no=()=>{clearTimeout(t);document.removeEventListener('pointerup',no)};document.addEventListener('pointerup',no)});
   let lastShake=0;window.addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity||{};const m=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);if(m>38&&Date.now()-lastShake>8000&&$('#s-main.on')){lastShake=Date.now();fx('shake',900);egg('shake');bk('ゆらさないでください。字が、ずれます。')}});
   const h=new Date().getHours();if((h>=20||h<5)&&st.S!=='S0'&&!st.seen.night){st.seen.night=1;save();setTimeout(()=>{bk('……こんな時間に帳簿を開く人は、めずらしいです。\n夜の帳簿は、少しだけおしゃべりになります。');egg('latenight')},2500)}
-  let seq=[],seqT=0;$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{const now=Date.now();if(now-seqT>1500)seq=[];seqT=now;seq.push(b.dataset.t);if(seq.slice(-4).join()==='chat,kit,mem,chat'){seq=[];egg('tabs');fx('confetti',3500);bk('くるりと一周。……帳簿の頁は、全部で三つです。')}}));
+  let seq=[],seqT=0;$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{const now=Date.now();if(now-seqT>1500)seq=[];seqT=now;seq.push(b.dataset.t);if(seq.slice(-4).join()==='chat,kit,mem,chat'){seq=[];egg('tabs');fx('confetti',3500);bk('くるりと一周。……帳簿の頁は、店員証も入れて、全部で四つです。')}}));
 }
 
 /* ---------- のれんのゲート（12/11） ---------- */
@@ -3357,7 +3427,7 @@ function gateInit(){const g=$('#bEnter');if(!g)return;const stg=g.querySelector(
 function askFresh(yes){modal('<h2>途中の記録が、あります</h2><p style="font-size:15px;line-height:1.9;margin:0 0 16px">はじめから遊ぶと、いままでの記録は消えます。</p><button type="button" class="btn" id="fCont">つづきから</button><button type="button" class="btn ghost" id="fNew" style="margin-top:10px">はじめから遊ぶ</button><button type="button" class="faint" id="fNo">閉じる</button>');
   $('#fNo').onclick=closeModal;$('#fCont').onclick=()=>{closeModal();$('#bCont').click()};$('#fNew').onclick=()=>{closeModal();yes()}}
 /* ---------- 臨時店員の契約書（手書きの署名）12/11 ---------- */
-function reception(){try{audioInit()}catch(e){}prepGate(()=>openContract(o=>startWith(o),null))}
+function reception(){try{audioInit()}catch(e){}prepGate(()=>interview(()=>openContract(o=>startWith(o),null)))}
 /* アプリ内ブラウザ（LINE・Instagramなど）では、NFCの札が別のブラウザで開いて進み具合が引きつげない */
 function inAppBrowser(){return /\bLine\/|FBAN|FBAV|Instagram|Twitter|BytedanceWebview|musical_ly|KAKAOTALK|YJApp/i.test(navigator.userAgent||'')}
 /* 開店の準備：写真・動画・声を先に読みこんでから契約書へ（祭りの人ごみで回線が細くなるため） */
@@ -3425,7 +3495,7 @@ function prepScene(next,inapp,line){
     if(done&&p>=1&&cp>=1&&sat&&!arrived)ready();
     requestAnimationFrame(tick)};
   line1('……だれか、来ましたか。暗くて、すみません。');requestAnimationFrame(tick);
-  loadAll((n,L)=>{real=n/L},bad=>{ng=bad;real=1;done=true;clearTimeout(skT);sk.hidden=true;if(!go.isConnected)return;go.disabled=false;go.textContent='契約書へ'});
+  loadAll((n,L)=>{real=n/L},bad=>{ng=bad;real=1;done=true;clearTimeout(skT);sk.hidden=true;if(!go.isConnected)return;go.disabled=false;go.textContent='面接へ'});
 }
 /* 起動：〇の中の目が閉じて、〇がひらくと店の前 */
 function bootOut(){const b=$('#boot');if(!b)return;const w=t=>new Promise(r=>setTimeout(r,t));const im=$('.tcover .kv');
@@ -3463,7 +3533,7 @@ function openContract(done,pre){
   <details class="aik"><summary>常連さんは、合言葉をこちらに</summary><input id="ctAk" maxlength="12" autocomplete="off" aria-label="常連さんの合言葉"></details></div>`}
   <div class="pad" id="ctPad"><span class="lb">署名（代表の人が、指で）</span><div class="gs">ここに、名前を手書きで</div><div class="ph"></div><canvas></canvas></div>
   <div class="row2"><button class="btn ghost" type="button" id="ctClear">書き直す</button><button class="btn" type="button" id="ctOk" disabled>署名する</button></div>
-  <p class="note">署名は、この端末の中だけに残ります。今日のおわりに、もう一度会えます。${pre?'':'<br>音が出ます（字幕つき）。位置情報・写真・個人情報は集めません。この物語はフィクションです。'}</p>
+  <p class="note">署名は、この端末の中だけに残ります。今日のおわりに、もう一度会えます。${NET_API?'<br>会場で遊ぶときは、進み具合だけを運営に送ります。名前、署名、答えは送りません。':''}${pre?'':'<br>音が出ます（字幕つき）。位置情報・写真・個人情報は集めません。この物語はフィクションです。'}</p>
   <div class="seal">${ART.stamp('採用','臨時店員','第〇商店')}</div></div>`;
   ($('#modal')||document.body).parentNode.appendChild(el);
   el.querySelectorAll('.ck').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));try{sfx('tap')}catch(_){}}));
@@ -3492,6 +3562,189 @@ function openContract(done,pre){
 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dtag]');if(!b)return;e.preventDefault();e.stopPropagation();giveTag(b.dataset.dtag,'desk')},true);
 document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.ighe');if(!h)return;const on=h.getAttribute('aria-pressed')!=='true';h.setAttribute('aria-pressed',on);const n=h.closest('.igp').querySelector('.lkn');if(n)n.textContent=+n.textContent+(on?1:-1);sfx('tap')});
+
+/* 進み具合を運営へ送る（第〇商店のアプリ用）。app.js と同じスコープに入れ、mark(s) の最後で netMark(s) を呼ぶ。
+   使うもの: st（進行の記録）, save()。番号が届くと st.no に入り、netDraw() があれば呼ぶ。
+   送るのは、端末ごとの乱数・何分版か・段階・何ミリ秒前か だけ。名前、答え、場所は送らない。 */
+const NET_API=window.ZERO_API||'',NET_ORD=['S1','S2','S3','S4','S5','S6','S7','S8','S9','S10'];
+let netB=false,netT=null,netFail=0;
+/* おうち版は送らない。公開ページなので、送ると会場にいない人にも番号が出てしまう */
+/* 始めて8時間たった記録も送らない。前の日の続きを開いた端末が、当日の一覧に出るのを防ぐ */
+const netOn=()=>!!NET_API&&st.S!=='S0'&&st.mode==='site'&&!st.nstop&&Date.now()-(st.t.S1||st.t.S2||Date.now())<288e5;
+const netWaiting=()=>netOn()&&!st.no; // true の間、店員証は「番号を発行中」
+function netId(){
+  if(st.cid)return;
+  st.cid=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+  delete st.no; // 送信を始める前の仮の番号は使わない
+  st.nq=NET_ORD.filter(s=>st.t[s]).map(s=>({s,at:st.t[s]}));
+}
+function netMark(s){
+  if(!netOn())return;
+  const had=!!st.cid;netId();
+  if(had&&!(st.nq||[]).some(e=>e.s===s))st.nq=(st.nq||[]).concat([{s,at:Date.now()}]);
+  save();netSend();
+}
+async function netSend(){
+  if(netB||!netOn())return;
+  if(!st.cid){netId();save()}
+  else if(st.S==='S10'&&st.no&&!(st.nq||[]).length)return; // 終わった組は、定期の送信をやめる
+  netB=true;clearTimeout(netT);
+  /* 毎回、通った段階を全部送る。シートの行が消えても次の送信でもどる（同じ段階は、先に届いた時刻が残る） */
+  const cid=st.cid,q=NET_ORD.filter(s=>st.t[s]).map(s=>({s,at:st.t[s]})),c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+  let ok=false;
+  try{
+    const r=await fetch(NET_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:c.signal,
+      body:JSON.stringify({action:'report',client:cid,ver:st.ver,q:q.map(e=>({s:e.s,ago:Date.now()-e.at}))})});
+    const j=await r.json();
+    if(st.cid===cid){ // 送っている間に「最初からやり直す」が押されたら、返事は捨てる
+      if(j.ok){ok=true;st.no=j.no;st.nq=(st.nq||[]).filter(e=>!q.some(x=>x.s===e.s));save();if(typeof netDraw==='function')netDraw()}
+      else if(j.error==='full'){st.nstop=1;save();if(typeof netDraw==='function')netDraw()}
+    }
+  }catch(e){}
+  clearTimeout(t);netB=false;
+  if(ok)netFail=0;else netFail++;
+  /* 送っている間に進んだ分はすぐ、失敗したら 5秒→最長2分 の間をあけて送り直す */
+  if(netOn()&&(st.cid!==cid||ok&&(st.nq||[]).length))netT=setTimeout(netSend,50);
+  else if(!ok)netT=setTimeout(netSend,Math.min(120000,5000*2**Math.min(netFail-1,5)));
+}
+if(NET_API){
+  setInterval(netSend,120000);addEventListener('online',netSend);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)netSend()});
+  setTimeout(netSend,1500); // 読みこみ直したとき
+}
+
+/* ===== 演劇部が入る所：店員証、④の角の店員、2077年の部屋の写真、送信の口 ===== */
+
+/* ---- 店員証 ---- */
+/* 番号は、送信（net.js）が届いたとき st.no に入る。送らないとき（おうち版、送り先が空）は番号なし */
+function netDraw(){if(curTab==='card')renderCard();const m=$('#modal .idm');if(m)m.innerHTML=cardHtml()}
+/* 帯の色と印の数：役者が、話してよい範囲を見分ける（藍・一つ＝お届けの前／黄・二つ＝返送の後／朱・三つ＝仕入れの後）。
+   黄に変わるのは、返送されたと本人が知ってから。偽エンドの演出中は藍のまま */
+function cardHtml(){const p=at('S6')?3:st.rescue>=1?2:1,w=netWaiting();
+  return `<div class="idc p${p}"><i class="idh"></i><div class="idt"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="4.5"/></svg><b>第〇商店</b><small>2026年度</small></div><p class="idk">${st.role?'仕入れ元':'臨時店員'}</p><div class="idn" data-idn>${st.no?`<b>${esc(st.no)}</b><small>番</small>`:w?'<em>番号を発行中</em>':'<i class="idz" role="img" aria-label="店の印"></i>'}</div>${st.no||w?'':`<p class="ids">${st.mode==='desk'?'おうち版には、番号がありません':'番号は、当日ここに出ます'}</p>`}<div class="idw">${st.sig?`<span class="sigd" style="--sig:url('${st.sig}')"></span>`:''}<strong>${esc(st.team||'本日の店員')}</strong></div><div class="idb" aria-label="印 ${p}つ"><span>本日の印</span>${'<i></i>'.repeat(p)}</div></div>`}
+function renderCard(){$('#v-card').innerHTML=`<div class="idv">${cardHtml()}<p>店の人に声をかけられたら、この頁を見せてください。</p></div>`}
+/* 番号を1.5秒長く押すと、お店の人の欄が開く */
+{let t=null;const no=()=>{clearTimeout(t);t=null};
+  document.addEventListener('pointerdown',e=>{no();if(!e.target.closest||!e.target.closest('[data-idn]'))return;t=setTimeout(()=>{vib(40);staffCard()},1500)});
+  ['pointerup','pointercancel','scroll'].forEach(x=>document.addEventListener(x,no,true));
+  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.idc'))e.preventDefault()})}
+function staffCard(){
+  const N={S2:'思い出をさがし中',S3:'注文の品を選び中',S4:'返送の後',S5:'仕入れ受付を記入中',S6:'仕入れの後',S7:'奥の部屋',S8:'お届け完了',S9:'帰り道の謎',S10:'おわり'};
+  const n=need().filter(i=>st.solved[i]).length,m=st.t.S2?Math.floor(((st.t.S8||Date.now())-st.t.S2)/60000):0;
+  const sp=st.solved.q4?'<p>この組は、④を解き終わっています。</p>':st.voice4||st.mode==='desk'?'<p>④のせりふは、もうアプリで聞けます。</p>':'<p>④の役者がいないときは、せりふをアプリで聞けるようにします。</p><button type="button" class="btn" data-sp="staff">④のせりふを届ける</button>';
+  modal(`<h2>お店の人へ</h2><dl class="stf"><dt>番号</dt><dd>${st.no?esc(st.no)+'番':netWaiting()?'発行中':'なし'}</dd><dt>いま</dt><dd>${N[st.S]||'準備中'}（呼び名 ${n}／${need().length}）</dd><dt>始めてから</dt><dd>${m}分（${st.ver}分版）</dd></dl>${sp}<button type="button" class="btn ghost" data-m="close" style="margin-top:10px">閉じる</button>`)}
+
+/* ---- ④の角の店員。現地では役者が話す。おうち版と、役者がいないときは、同じせりふをアプリで聞く ---- */
+const SENPAI=['あ、新しい店員さん。\n……店員証、おそろいですね。','わたしも、きょう一日だけの店員です。\n朝いちばんに、のれんをくぐって。','白い三角屋根のほうから、\n柱を数えて、歩いてきたんです。\nその紙だと……右の端から。','この角の柱だけは、数えていません。\nわたしが、よりかかっていたので。'];
+/* 役者から聞いたか、二つ目のヒントまで開いた組には、図にも数え方を出す */
+const q4Known=()=>!!(st.heard4||(st.hints.q4||0)>=2);
+const spLate=()=>st.mode==='site'&&!st.voice4&&!st.solved.q4&&st.t.open_q4&&Date.now()-st.t.open_q4>(st.ver==='30'?120000:300000);
+function spHtml(){const can=st.mode==='desk'||st.voice4;
+  return `<div class="spc"><img src="img/ig_eave.jpg" alt=""><div><b>角にいる、店員さん</b><p>${st.heard4?'「紙だと、右の端から。角の柱だけは、数えていません」':can?'柱の数え方を、知っているようです。':'赤いひさしの角にいます。店員証を見せて、話しかけてみましょう。'}</p>${can?`<button type="button" class="btn small" data-sp="play">${st.heard4?'もう一度聞く':'話しかける'}</button>`:'<button type="button" class="btn ai small" data-sp="card">店員証を出す</button><button type="button" class="spl" data-sp="open">見つからないとき、声をかけにくいときは</button>'}</div></div>`}
+function spDraw(){const b=$('#spBox');if(b)b.innerHTML=spHtml();const s=$('#shBody');if(b&&s._q4draw)s._q4draw()}
+function spPlay(){cine(SENPAI.map((t,i)=>({who:'角の店員',sub:t,d:2600+t.length*110,shot:i?'spk':'senpai'})),SH,{amb:'room',onSkip:()=>CINE.run.end(),onEnd:()=>{const f=!st.heard4;st.heard4=1;save();spDraw();if(f)bk('角の店員さんから、数え方を聞きましたね。\n「紙だと、右の端から。角の柱だけは、数えていません」。',{q:1})}})}
+function spOpen(){if(st.voice4)return;st.voice4=1;save();sfx('chime');spDraw();bk('角の店員さんから、ことづけを預かりました。\n思い出④の頁で、お聞きになれます。',{q:1})}
+/* ④の頁を開いてから、60分版は5分、30分版は2分たっても解けていないとき */
+function spTick(){if(st.S!=='S2'||st.seen.spst||!spLate()||callBusy())return;st.seen.spst=1;save();bk('角の店員さんは、席を外しているかもしれません。\n見つからないときは、思い出④の頁から、ことづけをお聞きになれます。')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sp]');if(!b)return;sfx('tap');const k=b.dataset.sp;
+  if(k==='play')spPlay();
+  else if(k==='open'){spOpen();spPlay()}
+  else if(k==='staff'){closeModal();spOpen();toast('思い出④の頁に、ことづけを届けました')}
+  else if(k==='card')modal(`<div class="idm">${cardHtml()}</div><button type="button" class="btn ghost" data-m="close">しまう</button>`)});
+
+/* ---- ④の図。数え始める端を自分で選ぶ。col は、曲がる列（右から1〜8） ---- */
+const q4Col=(e,n)=>e==='R'?n:e==='L'?8-n:0;
+function turnSvg(e,n){
+  const X=k=>346-k*36,cx=k=>X(k)-18,c=n?q4Col(e,n):0,k0=q4Known();let s='<rect x="8" y="34" width="336" height="40" class="ev0"/>';
+  if(c){const a=e==='R'?cx(c)-17:8,b=e==='R'?346:cx(c)+17;
+    s+=`<path class="ev" d="M${a} 34H${b}V74H${a}z"/><path class="ev" d="M${cx(c)-17} 72h34v220h-34z"/>`;
+    for(let x=a+4;x<b;x+=6)s+=`<path class="rl" d="M${x} 35V73"/>`;
+    for(let i=0;i<35;i++)s+=`<path class="rl" d="M${cx(c)-16} ${80+i*6}h32"/>`}
+  for(let k=1;k<=8;k++)s+=`<rect class="pl ${c&&(e==='R'?k<=n:k>8-n)?'on':''}" x="${X(k)-4}" y="44" width="8" height="20" rx="1"/>`;
+  TURN.forEach((w,i)=>[...w].forEach((ch,j)=>{s+=`<text class="${c===i+1?'on':''}" x="${cx(i+1)}" y="${108+j*40}">${ch}</text>`}));
+  if(k0)s+=[353,366,379].map(x=>`<path class="tri" d="M${x-6} 62l6-22 6 22z"/>`).join('')+'<text class="lm" x="386" y="24">白い三角屋根</text>';
+  if(e)s+=e==='R'?'<path class="ar" d="M292 19H238m8-6-8 6 8 6"/>':'<path class="ar" d="M12 19H66m-8-6 8 6-8 6"/>';
+  if(e)for(let k=1;k<=(e==='R'?8:7);k++){const c2=q4Col(e,k);s+=`<rect class="hit" data-turn="${k}" role="button" tabindex="0" aria-label="柱を${k}本すぎて曲がる" x="${cx(c2)-18}" y="30" width="36" height="268"/>`}
+  return `<svg class="turn" viewBox="0 0 388 300" role="img" aria-label="上から見た通り。柱が8本、曲がった先の列が8つ">${s}</svg>`}
+const Q4PIC=()=>q4Known()?Q4ROW():Q4ROW().replace('<text x="60" y="211">（数えない）</text>','');
+WID.q4={html:()=>`<div id="spBox">${spHtml()}</div>${st.mode==='desk'?`${bigPh('site_eave_front','正面から。左が角、右が白い三角屋根の端','1700/340','50% 100%',1)}<div style="height:8px"></div>${bigPh('site_eave_side','端の側から、角のほうを見る','1700/533','',1)}<div style="height:8px"></div>${drawPh('同じ通りの絵。写真で木にかくれた柱も、かいてあります','0 0 400 220',Q4PIC())}<div style="height:10px"></div>`:''}<div class="widget q4w"><p class="cap" style="margin:0 0 2px;text-align:left;color:var(--ink)"><b>カード④：上から見た通り</b>　茶色の四角が柱です。柱は多めにかいてあります。どちらの端から数えて、どこで曲がるかは、本物の通りで。</p><div class="q4e" role="group" aria-label="数え始める端"><button type="button" data-end="L">左の端から →</button><button type="button" data-end="R">← 右の端から</button></div><div id="tnBox"></div><div class="pc"><button type="button" class="pcb" data-pc="-1" aria-label="1本へらす">−</button><span class="pct">柱を <output id="pcN">？</output> 本すぎて、曲がる</span><button type="button" class="pcb" data-pc="1" aria-label="1本ふやす">＋</button></div></div>`,
+ bind:b=>{let n=st.tn4||0,e=st.en4||'';
+  const draw=()=>{if(e==='L'&&n>7)n=7;st.tn4=n;st.en4=e;save();$('#tnBox',b).innerHTML=turnSvg(e,n);$('#pcN',b).textContent=n||'？';$$('[data-end]',b).forEach(x=>x.setAttribute('aria-pressed',x.dataset.end===e));$$('[data-pc]',b).forEach(x=>x.disabled=!e)};
+  b._q4draw=()=>{if($('#tnBox',b))draw()};draw();
+  $$('[data-end]',b).forEach(x=>x.onclick=()=>{e=x.dataset.end;sfx('stamp');draw()});
+  $$('[data-pc]',b).forEach(x=>x.onclick=()=>{n=Math.max(1,Math.min(e==='L'?7:8,n+(+x.dataset.pc)));sfx('page');draw()});
+  const go=v=>{const t=v.target.closest('[data-turn]');if(!t)return;n=+t.dataset.turn;sfx('page');draw()};const bx=$('#tnBox',b);bx.onclick=go;bx.onkeydown=v=>{if(v.key==='Enter')go(v)}}};
+/* ④の惜しい答え。どの列を読んだかで、何がずれたかを返す。d は右から何列目か */
+function q4Miss(d){
+  if(d===6)return q4Known()?'通りの名前ではありますが……。曲がり角に立つ柱まで、数えていませんか。':'通りの名前ではありますが……。\n柱の数え方は、角の店員さんが知っています。';
+  if(d===4)return 'おしい。柱が、もう1本ありそうです。屋根ではなくて、べつのものに見えていたそうですよ。';
+  if(d===3||d===2)return '反対の端から、数えていませんか。\nどちらの端からかは、角の店員さんが知っています。';
+  return 'そこで曲がると、本物の通りとは形がちがうようです。柱の数を、もう一度。'}
+
+/* ---- 字は合っていて、順番だけちがう答え ---- */
+function nearMiss(id,n){const m=MEM.find(x=>x.id===id),so=t=>[...t].sort().join('');if(!m||so(n)!==so(norm(m.call)))return '';
+  return '字は、合っています。\n'+({q1:'……すわる順ばんが、ちがうようです。入口は、どこでしたか。',q5:'……左から、順に。'}[id]||'……読む順ばんを、もう一度。')}
+
+/* ---- オープニングをとばした組に、要点を1枚で ---- */
+function opGist(){modal(`<h2>今日のおしごと</h2><ol class="gist"><li>${st.mode==='desk'?'写真で':'街で'}、注文主の<b>思い出の場所</b>をさがす</li><li>注文主がつけた<b>呼び名</b>を、帳簿に書く</li><li>${st.ver==='30'?'三つ':'五つ'}そろったら、<b>注文の品</b>を選ぶ</li></ol><p class="gistr">店のきまり：なくした景色は、それを<b>まだ持っている人</b>からしか仕入れられない。</p><p class="gistn">オープニングは、メニューからいつでも見られます。</p><button type="button" class="btn" data-m="close">お仕事をはじめる</button>`)}
+
+/* ---- 場面の追加 ---- */
+Object.assign(SH,{
+  senpai(s,b){s.innerHTML='<div class="scene spg"><img class="ph" src="img/ig_eave.jpg" alt=""></div>';babble(b.sub,'bk')},
+  spk(s,b){babble(b.sub,'bk')},
+  /* 2077年の部屋の写真。灯る順＝注文主の話の順 */
+  rph(s,on,dim){let w=s.querySelector('.rph');
+    if(!w){w=document.createElement('div');w.className='rph';w.innerHTML=[['fest_wide','弥生祭'],...MEM.map(m=>['m_'+m.id,m.call])].map(([f,t],i)=>`<span class="rp p${i}"><img src="img/${f}.jpg" alt=""><b>${t}</b></span>`).join('');s.appendChild(w);void w.offsetWidth}
+    w.querySelectorAll('.rp').forEach((e,i)=>{const o=on.includes(i);e.style.transitionDelay=o&&!e.classList.contains('on')?(on.indexOf(i)%2*1.1)+'s':'0s';e.classList.toggle('on',o);e.classList.toggle('dim',dim.includes(i))})},
+  rp0(s){SH.rph(s,[0],[])},rp1(s){SH.rph(s,[1,2],[0])},rp2(s){SH.rph(s,[3,4],[0,1,2])},rp3(s){SH.rph(s,[0],[1,2,3,4])},rp4(s){SH.rph(s,[],[0,1,2,3,4])},rp5(s){SH.rph(s,[1,2,3,4],[0]);sfx('chime')},rp6(s){SH.rph(s,[1,2,3,4,5],[0])}
+});
+/* 注文主の七つのせりふに、写真を一つずつ合わせる（room2 の次の行から） */
+{const i=ROOM.findIndex(b=>b.shot==='room2');for(let k=0;k<7;k++){const b=ROOM[i+1+k];if(b&&b.who==='注文主'&&!b.shot)b.shot='rp'+k}}
+
+/* ---- 採用の面接。契約書の前（時計が動く前）に3問。答えはこの端末だけに残し、送らない（net.js には渡さない） ---- */
+const IVKEY='zero-iv';
+const IVQ=[
+  {k:'from',q:'今日は、どちらから\nいらっしゃいましたか。',a:[['here','この街に住んでいる'],['visit','今日、遊びに来た']],r:'ありがとうございます。\nどちらの方でも、はたらけます。'},
+  {k:'read',q:'お客さまの注文書に、\n読めない字がありました。\nどうしますか。',a:[['guess','たぶんこうだろう、<br>と考えて進める'],['check','わかるまで、たしかめる']],r:'なるほど。'},
+  {k:'place',q:'なくなったら、\nさみしい場所は、どこですか。',ph:'例：駅前の広場、いつもの帰り道'}];
+function ivLoad(){try{const v=JSON.parse(localStorage.getItem(IVKEY)||'null');if(v&&v.done&&Date.now()-v.at<3*3600e3)return v}catch(e){}return null}
+/* 始めるときに記録へうつし、控えを消す */
+function ivTake(){const v=ivLoad();try{localStorage.removeItem(IVKEY)}catch(e){}return v?{from:v.from,read:v.read,place:v.place||''}:null}
+function interview(next){
+  $$('#iv').forEach(e=>e.remove());
+  const el=document.createElement('div');el.id='iv';el.setAttribute('role','dialog');el.setAttribute('aria-label','採用の面接');el.innerHTML='<div class="ivc"></div>';
+  $('#modal').parentNode.appendChild(el);
+  const c=el.firstChild,old=ivLoad();let v=old||{},busy=false;
+  const put=h=>{c.classList.remove('in');void c.offsetWidth;c.innerHTML=h;c.classList.add('in');el.scrollTop=0;busy=false};
+  const hired=()=>{put(`<div class="ivs">${ART.stamp('採用','臨時店員','第〇商店')}</div><h2>採用です</h2><p class="ivt">今日一日、この店をおねがいします。</p><button class="btn" type="button" data-iv="go">契約書へ</button><p class="ivn">お並びの方は、この画面のまま、お待ちください。<br>順番が来たら、契約書へどうぞ。</p><button type="button" class="ivb" data-iv="again">面接をやりなおす</button>`);setTimeout(()=>{if(el.isConnected){sfx('stamp');vib(25)}},350)};
+  const ask=i=>{const q=IVQ[i];
+    put(`<p class="ivk">採用の面接<span role="img" aria-label="${i+1}問目、全部で3問">${IVQ.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span></p>${i?'':'<p class="ivt">はたらいていただく前に、かんたんな面接をします。3つだけです。</p>'}<h2 class="ivq">${q.q.split('\n').map(esc).join('<br>')}</h2>${q.a?`<div class="iva">${q.a.map(([k,t])=>`<button type="button" class="btn ghost${v[q.k]===k?' sel':''}" data-a="${k}">${t}</button>`).join('')}</div>`:`<textarea id="ivP" maxlength="40" rows="2" placeholder="${q.ph}" aria-label="さみしい場所">${esc(v.place||'')}</textarea><p class="ivn">人の名前は、書かないでください。答えは、この端末の中だけに残ります。</p><button class="btn" type="button" data-iv="ok">答える</button><button type="button" class="ivb" data-iv="skip">書かずに進む</button>`}${i?`<button type="button" class="ivb" data-back="${i-1}">前の質問にもどる</button>`:'<button type="button" class="ivb" data-iv="out">のれんの外へもどる</button>'}`)};
+  const fin=t=>{v.place=t.replace(/\s+/g,' ').trim().slice(0,40);v.done=1;v.at=Date.now();try{localStorage.setItem(IVKEY,JSON.stringify(v))}catch(e){}hired()};
+  c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset;sfx('tap');
+    if(d.a){busy=true;const i=IVQ.findIndex(q=>q.a&&q.a.some(a=>a[0]===d.a)),q=IVQ[i];v[q.k]=d.a;c.querySelectorAll('[data-a]').forEach(x=>x.classList.toggle('sel',x===b));
+      const p=document.createElement('p');p.className='ivr';p.textContent=q.r;c.querySelector('.iva').after(p);babble(q.r,'bk');setTimeout(()=>ask(i+1),i?1000:1700);return}
+    if(d.back!==undefined){if($('#ivP'))v.place=$('#ivP').value;ask(+d.back);return}
+    if(d.iv==='ok')fin($('#ivP').value);else if(d.iv==='skip')fin('');
+    else if(d.iv==='out'){delete st.fresh;el.remove()}
+    else if(d.iv==='again'){v={};try{localStorage.removeItem(IVKEY)}catch(_){}ask(0)}
+    else if(d.iv==='go'){busy=true;next();el.classList.add('bye');setTimeout(()=>el.remove(),400)}});
+  if(old)hired();else ask(0)}
+/* 面接の答えに合わせた、帳簿の返事。面接の記録がないとき（前の版の続き）は、何も言わない */
+function ivFrom(){const f=st.iv&&st.iv.from;if(!f)return;
+  bk(f==='here'?'面接で、この街に住んでいる、とおっしゃいましたね。\n50年後の方がほしいのは、あなたが毎日見ている、その街です。'
+    :'面接で、今日は遊びに来た、とおっしゃいましたね。\nそれで、じゅうぶんです。'+(st.mode==='desk'?'今日の北坂戸を、見てくださったのですから。':'今日、ここにいらっしゃるのですから。'))}
+function ivRead(){const r=st.iv&&st.iv.read;if(!r||st.seen.ivr||(st.memo&&st.memo.e))return;st.seen.ivr=1;save();
+  bk(r==='guess'?'面接で、たぶんで進める、とおっしゃいましたね。\n……わたしも、そうでした。にじんで読めない所を、「たぶん、見たい日」と決めていました。'
+    :'面接で、わかるまでたしかめる、とおっしゃいましたね。\n……注文書に、にじんで読めない所が、ひとつありました。')}
+/* ヒントを見ずに「書いた日」まで来た組には、ここで2問目を返す */
+function ivReadLate(){const r=st.iv&&st.iv.read;if(!r||st.seen.ivr)return;st.seen.ivr=1;save();
+  bk(r==='guess'?'面接で、たぶんで進める、とおっしゃいましたね。\n……わたしも、そうでした。おあいこです。':'面接で、わかるまでたしかめる、とおっしゃいましたね。\n……ほんとうに、たしかめてくださいました。')}
+function ivProof(){const p=st.iv&&st.iv.place;return p?`<div class="row ivp"><span>面接の答え</span><p>なくなったら、さみしい場所は、どこですか。</p><b class="hw">${esc(p)}</b></div>`:''}
+
+/* ---- 呼び名がそろったら、品は店で渡す（会場版だけ。もどれない組は、その場で続けられる） ---- */
+const atShop=()=>st.mode==='site';
+function shopNote(){return atShop()?'<div class="stoback"><b>品は、店でお渡しします</b><p>答えが分かったら、のれんの前にもどって、書いてください。もどるのがむずかしいときは、ここで書いてもかまいません。</p></div>':''}
+function shopSay(){if(atShop())bk('品は、【店でお渡しします】。\n答えが分かったら、のれんの前にもどって、書いてください。\nもどるのがむずかしいときは、その場で書いてもかまいません。')}
 
 boot();bootOut();
 })();

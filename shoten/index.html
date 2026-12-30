@@ -1248,7 +1248,7 @@ input,textarea{word-break:normal}
 .dev .pol.big{animation:polin .7s cubic-bezier(.2,.9,.3,1.100) both}
 @keyframes polin{from{opacity:0;transform:translateY(34px) rotate(5deg) scale(.94)}to{opacity:1;transform:rotate(-1.800deg)}}
 .mph.developing .bl{display:block}
-.mph.developing img{animation:devel 2.300s .35s cubic-bezier(.4,0,.3,1) both}
+.mph.developing img{animation:devel 1.500s .25s cubic-bezier(.4,0,.3,1) both}
 @keyframes devel{0%{opacity:0;filter:sepia(1) blur(9px) contrast(.5) brightness(1.500)}45%{opacity:.8;filter:sepia(.8) blur(4px) contrast(.75) brightness(1.200)}100%{opacity:1;filter:none}}
 .dev-st{position:absolute;right:-19px;bottom:38px;width:98px;animation:hslam2 .42s 1.750s cubic-bezier(.2,1.500,.4,1) both;mix-blend-mode:multiply}
 .dev-st .stamp{width:100%;display:block}
@@ -1655,6 +1655,17 @@ body.big .dev:only-child .pol.big{width:min(72%,calc((100dvh - 416px)*.82))}
 .exk b{display:block;font-size:16px}.exk small{display:block;font-size:12.5px;line-height:1.5;color:var(--ink2)}.exk em{font:700 15px/28px 'BIZ UDPGothic',sans-serif;font-style:normal;width:28px;height:28px;border-radius:50%;border:1.5px dashed #cdbd95;text-align:center}
 .exk .on{background:#fff1cf;border-color:#c8382a}.exk .on em{background:#c8382a;border-color:#c8382a;color:#fff}
 .exl{margin:12px 0;background:#fffdf6;border:1px solid #cdbd95;border-radius:8px;padding:14px 16px}.exl b{display:block;font:700 17px 'Shippori Mincho B1',serif}.exl span{font:600 15px/1.6 'Klee One',cursive}.exl>i{display:block;width:0;height:34px;border-left:3px dotted #c8382a;margin:6px 0 6px 12px}.exl .q u{font-size:24px;color:#c8382a;text-decoration:none;padding:0 .2em}
+
+/* 12/31 レビューの直し：仕入れ帳の並べ方・契約書の注意・⑤ののれん */
+.tbl tr.kh td{font:600 15px "Klee One",cursive;background:#efe6cf;color:#1d1b18;padding:7px 10px}
+.tbl tr[data-pick]{cursor:pointer}.tbl tr.pk td{background:#ffe9b8}
+.pkl{margin:12px 0 0;text-align:center;font-size:13px;color:var(--ink2)}
+.pkl span{display:inline-block;margin:0 3px;white-space:nowrap}
+.pkl b{display:inline-block;min-width:1.5em;margin-left:2px;border-bottom:1.5px solid #b9a479;font:600 18px "Klee One",cursive;color:#1d1b18}
+.ctnote{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:#6b3a22}
+#ctOk.okd:disabled{background:#b5302a;color:#fff;opacity:1}
+#banw .ban.near{outline:4px solid #d33a2c;outline-offset:2px}
+.pkl i{display:block;font-style:normal;margin-bottom:2px}
 
 /* ===== 店員証・角の店員・答え欄の固定・部屋の写真・古いテレビ ===== */
 #shDock{flex:none;position:relative;z-index:4;padding:9px 12px calc(9px + var(--safe-b));background:linear-gradient(rgba(255,240,205,.12),transparent 12px),url(img/tx_wood.jpg) 50% 30%/cover,#3a2415;box-shadow:0 -1px 0 rgba(255,220,160,.25),0 -8px 20px -6px rgba(50,25,0,.5)}
@@ -2293,7 +2304,7 @@ const SH={
   crt(s){const c=s.firstElementChild;s.querySelectorAll('.scene').forEach(e=>e.classList.add('crt'));sfx('glitch')},
   black(s){s.innerHTML='<div style="inset:0;background:#000"></div>'},
   noren(s){s.innerHTML=`<div class="scene"><video class="ph rz" src="vid/r_noren.mp4" poster="img/real_noren.jpg" autoplay muted loop playsinline style="animation:rzin 9s ease-out both"></video></div><div class="scene" style="background:radial-gradient(60% 45% at 50% 55%,rgba(255,190,110,.18),transparent 70%);mix-blend-mode:screen;animation:flick 3.2s infinite"></div>`},
-  logo(s){s.innerHTML=`<div class="scene"><video class="ph rz" src="vid/r_noren.mp4" poster="img/real_noren.jpg" autoplay muted loop playsinline style="filter:blur(6px) brightness(.38) saturate(.8);transform:scale(1.15)"></video></div><div class="logoglow"></div><div class="c-center"><div class="logo-big ink" role="img" aria-label="第〇商店"><i style="--d:.2s">第</i><svg viewBox="0 0 100 100"><path d="M52 12C27 11 11 29 12 52c1 23 18 37 39 36 23-1 38-18 37-39C87 28 73 13 55 13" pathLength="100"/></svg><i style="--d:1.5s">商</i><i style="--d:1.75s">店</i><small>― 50年目の開店 ―</small></div></div><div class="dust warm">${Array.from({length:22},()=>`<i style="left:${Math.random()*100}%;top:${15+Math.random()*70}%;animation-delay:${Math.random()*5}s"></i>`).join('')}</div>`},
+  logo(s){s.innerHTML=`<div class="scene"><video class="ph rz" src="vid/r_noren.mp4" poster="img/real_noren.jpg" autoplay muted loop playsinline style="filter:blur(9px) brightness(.24) saturate(.8);transform:scale(1.15)"></video></div><div class="logoglow"></div><div class="c-center"><div class="logo-big ink" role="img" aria-label="第〇商店"><i style="--d:.2s">第</i><svg viewBox="0 0 100 100"><path d="M52 12C27 11 11 29 12 52c1 23 18 37 39 36 23-1 38-18 37-39C87 28 73 13 55 13" pathLength="100"/></svg><i style="--d:1.5s">商</i><i style="--d:1.75s">店</i><small>― 50年目の開店 ―</small></div></div><div class="dust warm">${Array.from({length:22},()=>`<i style="left:${Math.random()*100}%;top:${15+Math.random()*70}%;animation-delay:${Math.random()*5}s"></i>`).join('')}</div>`},
   book(s){s.innerHTML=`<div class="scene"><video class="ph rz" src="vid/r_book.mp4" poster="img/real_ledger.jpg" autoplay muted playsinline style="animation:rzin 10s ease-out both"></video></div>`},
   years(s){const Y=[['1976',40,'img/air_1970s.jpg'],['2026',150,'img/air_now.jpg'],['？',260,'']];s.innerHTML=`<div class="scene" style="background:radial-gradient(80% 50% at 50% 40%,#2a2016,#0d0a07)"></div><svg class="c-tl fade-in" viewBox="0 0 300 230" style="overflow:visible"><defs>${Y.map(([y,x,src],i)=>`<clipPath id="yc${i}"><circle cx="${x}" cy="80" r="38"/></clipPath>`).join('')}</defs><path d="M10 80H290" stroke="#5a4a38" stroke-width="2" stroke-dasharray="4 6"/>${Y.map(([y,x,src],i)=>`<g class="yr y${i}" style="opacity:.18;transition:opacity 1.2s">${src?`<image href="${src}" x="${x-60}" y="20" width="120" height="120" preserveAspectRatio="xMidYMid slice" clip-path="url(#yc${i})" style="filter:${i===0?'sepia(.35) contrast(.95)':'none'}"/>`:`<circle cx="${x}" cy="80" r="38" fill="#141b33"/><text x="${x}" y="92" text-anchor="middle" fill="#cfeff4" font-size="34" font-family="Shippori Mincho B1">？</text>`}<circle cx="${x}" cy="80" r="38" fill="none" stroke="#f3ead2" stroke-width="2.5"/><text x="${x}" y="150" text-anchor="middle" fill="#f3ead2" font-size="26" font-family="Shippori Mincho B1" font-weight="800">${y}</text><text x="${x}" y="170" text-anchor="middle" fill="#a99a84" font-size="12" font-family="BIZ UDPGothic" letter-spacing="2">年度</text>${i===1?`<g><rect x="${x-26}" y="184" width="52" height="22" rx="11" fill="#d33a2c"/><text x="${x}" y="200" text-anchor="middle" fill="#fff" font-size="12" font-family="BIZ UDPGothic" font-weight="700">今年</text></g>`:''}</g>`).join('')}${[95,205].map(x=>`<text class="gap50" x="${x}" y="70" text-anchor="middle" fill="#c79a3a" font-size="11" font-family="BIZ UDPGothic" style="opacity:0;transition:opacity 1s .6s">50年</text>`).join('')}<text x="150" y="226" text-anchor="middle" fill="#7d705e" font-size="9" font-family="BIZ UDPGothic">空中写真：国土地理院（1974〜78年撮影／現在）</text><path class="thr" d="M40 80Q95 0 150 80T260 80" stroke="#d33a2c" stroke-width="3" fill="none" stroke-dasharray="320" stroke-dashoffset="320" style="transition:stroke-dashoffset 2.6s ease"/></svg>`},
   air(s){s.innerHTML=`<div class="scene c-air"><img class="a0" src="img/air_now.jpg" alt=""><div class="a1"><img src="img/air_1970s.jpg" alt=""></div><i class="wipe"></i><b class="l0">1970年代</b><b class="l1">いま</b><small>空中写真：国土地理院（1974〜78年撮影／現在）</small></div>`},
@@ -2583,7 +2594,7 @@ function openHint(id,i){
   const box=$(`[data-hints="${id}"]`);if(box)box.outerHTML=hintsHtml(id,list);
   const k=$('#shDock .dkh small');if(k)k.textContent=st.hints[id]+'／3';if(id==='q4')spDraw();
 }
-const BIGH=['在庫は、呼び名ごとに2件ずつ。思い出の文章と合う方を選ぶ。','選んだ方の在庫の、印の文字だけを使う。','思い出の番号（①〜⑤）の順に読む。答えは5文字。'];
+const BIGH=['在庫は、呼び名ごとに2件ずつ。上と下のどちらかが、注文主の思い出の文章と合う。「どこにあったか」を読みくらべる。','選んだ方の在庫の、印の文字だけを使う。','思い出の番号（①〜⑤）の順に読む。答えは5文字。'];
 const BIG2H=['注文書の日付の曜日を、店の壁のカレンダーとくらべてみよう。','店のきまり六。仕入れた景色は、50年後の注文に使う。2077年の注文なら、ゆずり主は何年度の、だれ？','2026年度の仕入れ帳のマスに、5つの呼び名を書きこもう。○の文字を、番号の順に。'];
 const EXBH=['カードの日付は、2077年3月21日。注文主は、その日に60さいになった人。','今日は、2027年3月21日。カードの日付の、ちょうど何年前だろう。','60さいになった日の、50年前。60から50をひく。'];
 const exBMsg=v=>{const n=exBnorm(v);return !/^\d+$/.test(n)?'年齢を、数字で書いてください。':n==='60'?'それは、2077年の年齢です。\n今日は、その50年前。':n==='9'||n==='11'?'おしい。1つちがいです。\nカードの日付は、ちょうど60さいになった日です。':'年齢が、合わないようです。\nカードの日付と今日のあいだは、ちょうど50年です。'};
@@ -2599,7 +2610,7 @@ function submit(id,raw,src){
   if(id==='big1'&&!ok&&H.big2===hash(norm(v))){closeSheetQuiet();st.early=1;save();bk('……！\nその名前は、1976年度の頁にはございません。\n……どちらで、お知りになりましたか。');setTimeout(()=>goShiire(),2400);return}
   if(!ok){sfx('ng');vib(60);
     const other=['q1','q2','q3','q4','q5'].find(k=>k!==id&&H[k]===hash(norm(v)));
-    const nv=norm(v),d4=id==='q4'?TURN.map(norm).indexOf(nv)+1:0;const decoy2=id==='q2'&&['とんがりぼうし','さんかくぼうし'].includes(norm(v));const near=nearMiss(id,nv);const msg=id==='exB'?exBMsg(v):d4?q4Miss(d4):id==='q3'&&nv.startsWith('しじてまん')?'のみこまれた自転車が、まだおなかの中です。':id==='q3'&&nv==='びへまし'?'しっぽから読んでいるようです。まんまるの頭は、どちらの端でしたか。':near?near:decoy2?'それは、別のとんがり屋根の影絵の字のようです。\n思い出の塔の屋根は、何色でしたか。':other?'それは、別の思い出の呼び名のようです。':id==='big2'?'その品は、まだどなたからも仕入れておりません。':id==='big1'?'その品は、仕入れ帳にございません。':id==='room'?'番号が、ちがうようです。':'その名前の品は、帳簿にございません。';
+    const nv=norm(v),d4=id==='q4'?TURN.map(norm).indexOf(nv)+1:0;const decoy2=id==='q2'&&['とんがりぼうし','さんかくぼうし'].includes(norm(v));const b1=id==='big1'&&[...nv].length===5&&[...nv].every((c,i)=>c===norm(LEDGER76[i].a.m)||c===norm(LEDGER76[i].b.m));const near=nearMiss(id,nv);const msg=b1?'印の読み方は、合っています。ただ、思い出の文章と合わない品が、まじっているようです。「どこにあったか」を、もう一度読みくらべてください。':id==='exB'?exBMsg(v):d4?q4Miss(d4):id==='q3'&&nv.startsWith('しじてまん')?'のみこまれた自転車が、まだおなかの中です。':id==='q3'&&nv==='びへまし'?'しっぽから読んでいるようです。まんまるの頭は、どちらの端でしたか。':near?near:decoy2?'それは、別のとんがり屋根の影絵の字のようです。\n思い出の塔の屋根は、何色でしたか。':other?'それは、別の思い出の呼び名のようです。':id==='big2'?'その品は、まだどなたからも仕入れておりません。':id==='big1'?'その品は、仕入れ帳にございません。':id==='room'?'番号が、ちがうようです。':'その名前の品は、帳簿にございません。';
     if(fb){fb.textContent=msg;const f=fb.previousElementSibling;f&&f.classList.remove('shake');f&&void f.offsetWidth;f&&f.classList.add('shake')}
     if(src==='chat'||!fb)bk(msg);
     return}
@@ -2614,18 +2625,18 @@ function submit(id,raw,src){
 }
 function closeSheetQuiet(){nwClose();$('#sheet').classList.remove('on');sheetOnClose=null}
 /* 現像が終わったら、ぼかしの下絵をはずす。写真がまだ届いていなければ、届いたときに */
-function devDone(m){const i=m&&m.querySelector('img');if(!i)return;const off=()=>m.classList.remove('developing');setTimeout(()=>{if(i.complete&&i.naturalWidth)off();else i.addEventListener('load',off,{once:true})},2900)}
+function devDone(m){const i=m&&m.querySelector('img');if(!i)return;const off=()=>m.classList.remove('developing');setTimeout(()=>{if(i.complete&&i.naturalWidth)off();else i.addEventListener('load',off,{once:true})},2100)}
 function solve(id){
   const m=MEM.find(x=>x.id===id);if(st.solved[id])return;st.solved[id]=Date.now();save();
   const body=$('#shBody');if($('#sheet').classList.contains('on')&&$('#shTitle').textContent.startsWith(m.f)){const nl=need().filter(k=>st.solved[k]).length,NL=need().length;dock('');body.scrollTop=0;body.innerHTML=`<div class="dev"><p class="dev-k">思い出 ${m.f}</p><div class="pol big">${ART.mem(id,true,'developing')}<b class="hand">${[...m.call].map((c,i)=>`<i style="animation-delay:${(2.1+i*.09).toFixed(2)}s">${c}</i>`).join('')}</b><span class="dev-st">${ART.stamp(m.f,'照合済','第〇商店')}</span></div><p class="dev-r">${esc(m.react)}</p><div class="dev-n" aria-label="${nl}／${NL}">${need().map(k=>`<i class="${st.solved[k]?'on':''} ${k===id?'now':''}"></i>`).join('')}</div><button class="btn" id="bNextMem">${allSolved()?'注文の品を選ぶ':'思い出の頁にもどる'}</button></div>`;try{sfx('page')}catch(e){}setTimeout(()=>{sfx('stamp');vib(35)},1750);devDone(body.querySelector('.mph'));$('#bNextMem').onclick=()=>{closeSheet();if(allSolved())openBig();else tab('mem')}}
   Q.push({w:'ph',t:id});bk(m.react,{q:1});
-  if(allSolved()&&st.S==='S2'){mark('S3');setTimeout(()=>{sys('― 呼び名が、そろいました ―');bk('仕入れ帳の【1976年度の頁】から、五つの呼び名に合う品を選んでください。\n選んだ品の印の文字を、思い出の順に読むと……注文の品の名前になります。');shopSay()},400)}
+  if(allSolved()&&st.S==='S2'){mark('S3');setTimeout(()=>{sys('― 呼び名が、そろいました ―');bk('仕入れ帳の【1976年度の頁】をごらんください。\n同じ呼び名の品が、2件ずつあります。注文主の思い出の文章と【合うほう】を、1件ずつ選んでください。\n選んだ品の印の文字を、①から⑤の順に読むと……注文の品の名前になります。');shopSay()},400)}
   else{const n=need().filter(i=>st.solved[i]).length;if(n<need().length)bk(`のこりの思い出は、${need().length-n}つです。`,{q:1})}
   renderAll();
 }
 function openBig(){
   if(!allSolved()){toast('呼び名がそろうと開きます');return}
-  sheet('注文の品を選ぶ',`<div class="memo">ご注文の品：あの日の北坂戸を、もう一度見たい。</div><div class="blk"><h3>選び方</h3><div class="place">子どもがつける呼び名は、50年たっても、あまり変わりません。仕入れ帳の1976年度の頁にも、同じ呼び名の在庫が2件ずつ、ぜんぶで10件あります。<br>思い出の文章と合う方を選び、選んだ品の印の文字を、思い出の順（①〜⑤）に読みます。</div></div><div class="blk"><h3>そろった呼び名</h3><div class="place hand" style="font-size:17px">${MEM.map(m=>`${m.f}　${m.call}`).join('<br>')}</div></div><button class="btn ghost" data-kit="l76" style="margin-bottom:18px">仕入れ帳（1976年度）を開く</button>${shopNote()}<div class="blk"><h3>注文の品の名前</h3>${ansHtml('big1','注文の品の名前')}</div><div class="blk"><h3>ヒント</h3>${hintsHtml('big1',BIGH)}</div>`)}
+  sheet('注文の品を選ぶ',`<div class="memo">ご注文の品：あの日の北坂戸を、もう一度見たい。</div><div class="blk"><h3>選び方</h3><div class="place">子どもがつける呼び名は、50年たっても、あまり変わりません。仕入れ帳の1976年度の頁にも、同じ呼び名の在庫が2件ずつ、ぜんぶで10件あります。<br>1. 呼び名ごとに、注文主の思い出の文章と<b>合うほうの品</b>を、1件ずつ選びます。<br>2. 選んだ品の印の文字を、①から⑤の順に読みます。</div></div><div class="blk"><h3>そろった呼び名</h3><div class="place hand" style="font-size:17px">${MEM.map(m=>`${m.f}　${m.call}`).join('<br>')}</div></div><button class="btn ghost" data-kit="l76" style="margin-bottom:18px">仕入れ帳（1976年度）を開く</button>${shopNote()}<div class="blk"><h3>注文の品の名前</h3>${ansHtml('big1','注文の品の名前')}</div><div class="blk"><h3>ヒント</h3>${hintsHtml('big1',BIGH)}</div>`)}
 
 /* ===== 偽エンド ===== */
 function fakeEnd(){
@@ -2772,7 +2783,7 @@ let TITLE0='';
 document.addEventListener('visibilitychange',()=>{if(!TITLE0)TITLE0=document.title;if(document.hidden&&st&&st.S!=='S0')document.title=at('S8')?'お届け予定日：2077年3月21日（日）':'……お帰りを、お待ちしております';else document.title=TITLE0});
 /* 時計のゆらぎ（偽エンド後） */
 let glT=0;
-function clockGlitch(){if(!(st.S==='S4'||st.S==='S5')||st.rescue<3)return;glT++;if(glT%9!==0)return;clkFake('g77',700);if(glT<=27)sfx('glitch')}
+function clockGlitch(){if(!(st.S==='S4'||st.S==='S5')||st.rescue<3)return;glT++;if(glT%9!==0)return;clkFake('g77',900);if(glT<=27)sfx('glitch');if(!st.seen.clk77){st.seen.clk77=1;save();bk('……いま、時計が一瞬、ちがう数字をさしました。\nこわれたのでは、ないと思います。')}}
 /* 帳簿の投稿（事前公開アカウントの再現） */
 const FEED=[
  {d:'3/20',img:'real_ledger',c:'2026年度の仕入れ帳。まだ、一行も書かれていません。\n書いてくれる人を、待っています。',cm:[['やよい実行委員','明日です。'],['kitasaka_1976','この帳簿、いちばん上の頁で、さらに下へ引っぱってごらん。前の頁が出てくるよ。']]},
@@ -2850,8 +2861,9 @@ function openKit(k){const back=kitBack;
   if(k==='l76')bindL76();
   if(curTab==='kit')renderKit();
 }
-function l76Html(){return `<div class="doc" style="position:relative"><span style="position:absolute;right:10px;top:8px;width:58px;opacity:.85">${ART.dater('76.9.1','開店')}</span><h3 style="letter-spacing:.1em">1976年度 仕入れ帳</h3><p style="font-size:12px;color:var(--ink3);margin:-6px 0 10px;text-align:center">（仕入れ済み）　行をタップすると印がつきます</p><table class="tbl"><thead><tr><th>呼び名</th><th>在庫</th><th>印</th></tr></thead><tbody>${LEDGER76.map((r,i)=>{const mid=(MEM.find(m=>m.call===r.call)||{}).id;const open=at('S3')||st.solved[mid]||(st.ver==='30'&&(mid==='q1'||mid==='q2'));if(!open)return `<tr class="seal"><td colspan="3"><span class="sealk">封</span>この行は、まだ封がしてあります。<small>思い出の呼び名を帳簿に書くと、開きます。</small></td></tr>`;return ['a','b'].map((s,j)=>{const e=r[s];const o=(s===r.ok)||!at('S4');const key=i+s;return `<tr data-pick="${key}" style="${st.pick76[key]?'background:#fff2d6':''}">${j===0?`<td class="k" rowspan="2">${r.call}</td>`:''}<td>${esc(e.t)}<br><span style="font-size:12px;color:var(--ink3)">ゆずり主：${esc(e.who)}</span></td><td class="m">${o?`<span class="mk o">${e.m}</span>`:`<svg viewBox="0 0 30 28" width="30" height="28" aria-label="三角の印 ${e.m}"><path d="M15 2 28 26H2z" fill="none" stroke="#1d1b18" stroke-width="1.5"/><text x="15" y="22" text-anchor="middle" font-family="Klee One" font-weight="600" font-size="12">${e.m}</text></svg>`}</td></tr>`}).join('')}).join('')}</tbody></table><p class="foot">この頁は■■26年度のご注文のために仕入れたものです</p></div>`}
-function bindL76(){$$('#shBody [data-pick]').forEach(tr=>tr.onclick=()=>{const k=tr.dataset.pick;st.pick76[k]=!st.pick76[k];save();tr.style.background=st.pick76[k]?'#fff2d6':'';sfx('tap')})}
+function l76Html(){return `<div class="doc" style="position:relative"><span style="position:absolute;right:10px;top:8px;width:58px;opacity:.85">${ART.dater('76.9.1','開店')}</span><h3 style="letter-spacing:.1em">1976年度 仕入れ帳</h3><p style="font-size:12px;color:var(--ink3);margin:-6px 0 10px;text-align:center">（仕入れ済み）　同じ呼び名の品が、2件ずつ。<br>タップで、どちらかを選べます</p><table class="tbl"><thead><tr><th>在庫</th><th>印</th></tr></thead><tbody>${LEDGER76.map((r,i)=>{const mid=(MEM.find(m=>m.call===r.call)||{}).id;const open=at('S3')||st.solved[mid]||(st.ver==='30'&&(mid==='q1'||mid==='q2'));if(!open)return `<tr class="seal"><td colspan="2"><span class="sealk">封</span>この行は、まだ封がしてあります。<small>思い出の呼び名を帳簿に書くと、開きます。</small></td></tr>`;return `<tr class="kh"><td colspan="2">${MEM[i].f}　${r.call}</td></tr>`+['a','b'].map((s,j)=>{const e=r[s];const o=(s===r.ok)||!at('S4');const key=i+s;return `<tr data-pick="${key}" class="${st.pick76[key]?'pk':''}"><td>${esc(e.t)}<br><span style="font-size:12px;color:var(--ink3)">ゆずり主：${esc(e.who)}</span></td><td class="m">${o?`<span class="mk o">${e.m}</span>`:`<svg viewBox="0 0 30 28" width="30" height="28" aria-label="三角の印 ${e.m}"><path d="M15 2 28 26H2z" fill="none" stroke="#1d1b18" stroke-width="1.5"/><text x="15" y="22" text-anchor="middle" font-family="Klee One" font-weight="600" font-size="12">${e.m}</text></svg>`}</td></tr>`}).join('')}).join('')}</tbody></table>${st.S==='S3'?`<p class="pkl" id="pkl">${pkLine()}</p>`:''}<p class="foot">この頁は■■26年度のご注文のために仕入れたものです</p></div>`}
+function pkLine(){return '<i>選んだ印</i>'+LEDGER76.map((r,i)=>{const k=['a','b'].find(x=>st.pick76[i+x]);return `<span>${MEM[i].f}<b>${k?r[k].m:'　'}</b></span>`}).join('')}
+function bindL76(){$$('#shBody [data-pick]').forEach(tr=>tr.onclick=()=>{const k=tr.dataset.pick,o=k[0]+(k[1]==='a'?'b':'a'),on=!st.pick76[k];st.pick76[k]=on;if(on)st.pick76[o]=false;save();$$('#shBody [data-pick]').forEach(x=>x.classList.toggle('pk',!!st.pick76[x.dataset.pick]));const l=$('#pkl');if(l)l.innerHTML=pkLine();sfx('tap')})}
 function g26Html(anim){return `<div class="grid26">${G26.map((g,i)=>{const w=anim?'':(st.g26[i]||'');const cells=Array.from({length:g.n},(_,j)=>`<span class="cell ${j+1===g.c?'c':''} ${w[j]?'f':''}">${anim?'':esc([...w][j]||'')}${j+1===g.c?`<sup>${g.num}</sup>`:''}</span>`);let body;if(g.bend){body=`<span style="display:inline-grid;grid-template-columns:repeat(${g.bend},34px);gap:3px">${cells.slice(0,g.bend).join('')}${Array.from({length:g.n-g.bend},(_,j)=>`${'<span></span>'.repeat(g.bend-1)}${cells[g.bend+j]}`).join('')}</span>`}else body=`<span class="cells">${cells.join('')}</span>`;return `${i===0?'<div class="lbl" style="font:700 12px BIZ UDPGothic;color:#7f8fb3;border-bottom:1px dashed #b9c4dc">上段</div>':''}${i===2?'<div class="lbl" style="font:700 12px BIZ UDPGothic;color:#7f8fb3;border-bottom:1px dashed #b9c4dc;margin-top:6px">下段</div>':''}<div class="g-row" data-g="${i}" role="button" tabindex="0" style="cursor:pointer">${body}</div>`}).join('')}</div>`}
 function l26Html(){return `<div class="doc" style="background:#fbfcff;border-color:#cfd8ea"><h3 style="letter-spacing:.1em">2026年度 仕入れ帳</h3><p style="font-size:13px;text-align:center;margin:-6px 0 4px">${at('S6')?'（仕入れ済み）':'（仕入れ前）'}</p><p class="min" style="text-align:center;margin:0 0 14px;font-size:15px">記入はゆずり主にかぎります。</p>${g26Html(false)}<div style="margin-top:18px"><label for="line26" style="font-size:13px;color:var(--ink2)">50年後のだれかへ、一行（書かなくてもかまいません。名前は書きません）</label><input id="line26" type="text" maxlength="40" value="${esc(st.line26)}" style="width:100%;height:46px;border:0;border-bottom:1.5px solid #7f8fb3;background:transparent;font:18px Klee One;padding:0 4px"></div><p class="foot">複写式：原本は仕入れ口へ／控えは「道具」の頁へ</p></div><p style="font-size:12px;color:var(--ink3)">マスの列をタップすると、書きこめます。</p>`}
 function bindL26(){
@@ -2945,13 +2957,13 @@ function pullHem(src,e){const bw=$('#banw');if(!bw||$('#hemfly'))return;$$('.hem
   const fly=document.createElement('div');fly.id='hemfly';fly.style.setProperty('--c',C+'px');fly.innerHTML=hemSvg().replace(' id="hem"','')+'<button type="button" class="hemx">のれんをもどす</button>';const hx=fly.querySelector('.hemx');hx.onpointerdown=ev=>ev.stopPropagation();hx.onclick=()=>{nwClose();sfx('noren')};document.body.appendChild(fly);
   fly.style.left=(e.clientX-gx)+'px';fly.style.top=(e.clientY-gy)+'px';fly.style.transformOrigin=`${gx}px ${gy}px`;fly.style.transform=`scale(${s0})`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{fly.style.transition='transform .35s ease-out';fly.style.transform='scale(1)'}));
-  const nh=$('#nwHem');if(nh)nh.classList.add('gone');sfx('noren');vib(20);dragFly(fly,gx,gy,C);
+  const nh=$('#nwHem');if(nh)nh.classList.add('gone');sfx('noren');vib(20);bw.scrollIntoView({block:'center',behavior:'smooth'});dragFly(fly,gx,gy,C);
   fly.onpointerdown=ev=>{ev.preventDefault();const fr=fly.getBoundingClientRect();dragFly(fly,ev.clientX-fr.left,ev.clientY-fr.top,C)}}
 function dragFly(fly,gx,gy,C){fly.classList.add('drag');
-  const mv=ev=>{fly.style.left=(ev.clientX-gx)+'px';fly.style.top=(ev.clientY-gy)+'px'};
+  const mv=ev=>{fly.style.left=(ev.clientX-gx)+'px';fly.style.top=(ev.clientY-gy)+'px';const b=$('#banw .ban');if(b){const q=b.getBoundingClientRect(),n=Math.abs(ev.clientX-gx-q.left)<C*.75&&Math.abs(ev.clientY-gy-q.top)<C*.75;if(n!==b.classList.contains('near')){b.classList.toggle('near',n);if(n)vib(10)}}};
   const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);fly.classList.remove('drag');
-    const ban=$('#banw .ban');if(!ban)return;const br=ban.getBoundingClientRect();const x=parseFloat(fly.style.left),y=parseFloat(fly.style.top);
-    if(Math.abs(x-br.left)<C*.42&&Math.abs(y-br.top)<C*.42){fly.remove();const bw=$('#banw');bw.insertAdjacentHTML('beforeend',hemSvg());const h=$('#hem',bw);h.classList.add('ok');h.style.transform='translate(0,0)';h.style.cursor='default';bw.insertAdjacentHTML('afterend','<button type="button" class="btn small ghost hemback">のれんをもどす</button>');$('.hemback').onclick=()=>{nwClose();sfx('noren')};sfx('stamp');vib(30);const nw=$('#nwin');if(nw)nw.remove()}};
+    const ban=$('#banw .ban');if(!ban)return;ban.classList.remove('near');const br=ban.getBoundingClientRect();const x=parseFloat(fly.style.left),y=parseFloat(fly.style.top);
+    if(Math.abs(x-br.left)<C*.75&&Math.abs(y-br.top)<C*.75){fly.remove();const bw=$('#banw');bw.insertAdjacentHTML('beforeend',hemSvg());const h=$('#hem',bw);h.classList.add('ok');h.style.transform='translate(0,0)';h.style.cursor='default';bw.insertAdjacentHTML('afterend','<button type="button" class="btn small ghost hemback">のれんをもどす</button>');$('.hemback').onclick=()=>{nwClose();sfx('noren')};sfx('stamp');vib(30);const nw=$('#nwin');if(nw)nw.remove()}};
   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)}
 
 /* ===== モーダル（メニュー・運営） ===== */
@@ -3604,6 +3616,7 @@ function openContract(done,pre){
   ${pre?`<div class="who"><span>店員の名前</span><strong>${esc(pre.team||'（空欄）')}</strong></div>`:`<div class="cf"><label class="who"><span>店員の名前</span><input id="ctTeam" maxlength="16" placeholder="チーム名・ニックネーム" autocomplete="off"></label>
   <div class="ck" id="ctVer"><span>はたらく時間</span><button type="button" data-v="60" aria-pressed="true">60分<small>街の5か所</small></button><button type="button" data-v="30" aria-pressed="false">30分<small>地上の3か所</small></button></div>
   <div class="ck" id="ctMode"><span>はたらく場所</span><button type="button" data-v="site" aria-pressed="true">弥生祭の会場<small>北坂戸の商店街</small></button><button type="button" data-v="desk" aria-pressed="false">雨の日・おうち<small>写真で</small></button></div>
+  <p class="ctnote" id="ctNote" aria-live="polite"></p>
   <details class="aik"><summary>常連さんは、合言葉をこちらに</summary><input id="ctAk" maxlength="12" autocomplete="off" aria-label="常連さんの合言葉"></details></div>`}
   <div class="pad" id="ctPad"><span class="lb">署名（代表の人が、指で）</span><div class="gs">ここに、名前を手書きで</div><div class="ph"></div><canvas></canvas></div>
   <div class="row2"><button class="btn ghost" type="button" id="ctClear">書き直す</button><button class="btn" type="button" id="ctOk" disabled>署名する</button></div>
@@ -3611,6 +3624,7 @@ function openContract(done,pre){
   <div class="seal">${ART.stamp('採用','臨時店員','第〇商店')}</div></div>`;
   ($('#modal')||document.body).parentNode.appendChild(el);
   el.querySelectorAll('.ck').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));try{sfx('tap')}catch(_){}}));
+  const note=()=>{const n=el.querySelector('#ctNote');if(n)n.textContent=el.querySelector('#ctMode [aria-pressed=true]').dataset.v==='site'?'会場にある札と、店ののれんを使います。家で遊ぶときは「雨の日・おうち」を選んでください。':'写真を使って、家でも最後まで遊べます。'};note();el.querySelectorAll('.ck').forEach(g=>g.addEventListener('click',note));
   const pad=el.querySelector('#ctPad'),cv=pad.querySelector('canvas'),ok=el.querySelector('#ctOk');
   const dpr=Math.min(3,window.devicePixelRatio||1);let W=0,H=0,ctx;
   const size=()=>{const r=pad.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.lineCap='round';ctx.lineJoin='round';redraw()};
@@ -3624,7 +3638,7 @@ function openContract(done,pre){
   const end=()=>{cur=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   const cb=el.querySelector('#ctBack');if(cb)cb.onclick=()=>{sfx('tap');delete st.fresh;el.remove()};
   el.querySelector('#ctClear').onclick=()=>{strokes=[];len=0;ok.disabled=true;pad.classList.remove('inked');redraw()};
-  ok.onclick=()=>{if(ok.disabled)return;ok.disabled=true;
+  ok.onclick=()=>{if(ok.disabled)return;ok.disabled=true;ok.classList.add('okd');ok.textContent='受け付けました';
     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;strokes.flat().forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)});
     const m=6;x0-=m;y0-=m;x1+=m;y1+=m;const bw=x1-x0,bh=y1-y0,sc=Math.min(3,420/bw,180/bh);
     const o=document.createElement('canvas');o.width=Math.max(1,Math.round(bw*sc));o.height=Math.max(1,Math.round(bh*sc));const c=o.getContext('2d');c.lineCap='round';c.lineJoin='round';c.setTransform(sc,0,0,sc,-x0*sc,-y0*sc);strokes.forEach(s=>drawStroke(c,s,'#fff'));
